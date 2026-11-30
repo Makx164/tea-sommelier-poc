@@ -52,8 +52,11 @@ describe('Markdown für Assistenten', () => {
 
     const about = markdownFor('/ueber-uns');
     const kontakt = markdownFor('/kontakt');
-    expect(about).toContain('Illgnerstraße 35');
+    expect(about).not.toContain('Illgnerstraße 35');
+    expect(kontakt).not.toContain('Illgnerstraße 35');
     expect(kontakt).toContain('maximilianhillert@mail.grokbot.com');
+    const impressum = markdownFor('/impressum') ?? '';
+    expect(impressum.split('Illgnerstraße 35').length - 1).toBe(1);
     const finden = markdownFor('/finden') ?? '';
     expect(finden).toContain(teas[0]?.temperature);
     expect(finden).not.toContain('teelotse-21');

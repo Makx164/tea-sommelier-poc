@@ -87,13 +87,6 @@ function organization(): Record<string, unknown> {
       contactType: 'customer support',
       availableLanguage: 'de',
     },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: facts.street,
-      postalCode: facts.postalCode,
-      addressLocality: facts.locality,
-      addressCountry: 'DE',
-    },
   };
 }
 

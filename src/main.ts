@@ -1,4 +1,5 @@
 import './analytics';
+import { bindFavorites, favButtonHtml } from './favorites';
 import { initHeader } from './header';
 import { initMixer } from './mixer-ui';
 import { MOMENT_LINE } from './tea-copy';
@@ -201,6 +202,8 @@ function renderCard(item: Recommendation): HTMLElement {
   card.className = 'tea-card';
   card.dataset.type = tea.type;
   card.dataset.tea = tea.id;
+  card.insertAdjacentHTML('afterbegin', favButtonHtml(tea.id, tea.name));
+  bindFavorites(card);
 
   const heading = document.createElement('h3');
   heading.className = 'tea-heading';
@@ -284,7 +287,7 @@ function bindTeaCards(root: ParentNode): void {
     card.dataset.bound = '1';
     card.addEventListener('click', (event) => {
       const target = event.target;
-      if (target instanceof Element && target.closest('a')) return;
+      if (target instanceof Element && target.closest('a, .fav-toggle, .merkliste-remove')) return;
       const open = card.classList.contains('is-open');
       if (open) {
         closeTeaCard(card);

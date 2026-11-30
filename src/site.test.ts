@@ -561,8 +561,18 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       '/blog/gaiwan',
     ]) {
       expect(home, href).toContain(`href="${href}"`);
+    }
+    for (const href of [
+      '/blog/wasserkocher-fuer-tee',
+      '/blog/matcha-starterset',
+      '/blog/teesieb-oder-teekanne',
+      '/blog/welche-teekanne-kaufen',
+      '/blog/thermoskanne-fuer-tee',
+    ]) {
       expect(zubehoer, href).toContain(`href="${href}"`);
     }
+    expect(zubehoer).toContain('class="gear-card"');
+    expect(zubehoer).not.toContain('Ratgeber:');
     expect(indexHtml).toContain(
       'name="google-site-verification" content="qvQoba0fqIVe060UDYl-ltFRo2lQi76GWaGBifwHYfY"',
     );
@@ -635,21 +645,16 @@ describe('Vertrauen und strukturierte Daten', () => {
       contactType: 'customer support',
       availableLanguage: 'de',
     });
-    expect(org?.address).toEqual({
-      '@type': 'PostalAddress',
-      streetAddress: facts.street,
-      postalCode: facts.postalCode,
-      addressLocality: facts.locality,
-      addressCountry: 'DE',
-    });
-    for (const file of ['kontakt.html', 'ueber-uns.html']) {
+    expect(org?.address).toBeUndefined();
+    for (const file of ['kontakt.html', 'ueber-uns.html', 'datenschutz.html']) {
       const text = visibleTextFromHtml(readFileSync(file, 'utf8'));
       expect(text.length, file).toBeGreaterThanOrEqual(500);
-      expect(text, file).toContain(facts.name);
-      expect(text, file).toContain(facts.street);
-      expect(text, file).toContain(`${facts.postalCode} ${facts.locality}`);
       expect(text, file).toContain(facts.email);
+      expect(text, file).not.toContain(facts.street);
     }
+    const impressum = readFileSync('impressum.html', 'utf8');
+    expect(impressum.split(facts.street).length - 1).toBe(1);
+    expect(impressum).toContain('Anschrift wie oben');
     const vercel = readFileSync('vercel.json', 'utf8');
     expect(vercel).toContain('"Vary": "Accept"');
     expect(indexHtml).toContain('name="google-site-verification" content="qvQoba0fqIVe060UDYl-ltFRo2lQi76GWaGBifwHYfY"');

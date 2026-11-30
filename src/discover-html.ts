@@ -1,4 +1,5 @@
 import { DISCOVER_LISTS, teasForList } from './collections';
+import { favButtonHtml } from './favorites';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
 import { caffeineFact, preparationFact } from './types';
@@ -37,6 +38,7 @@ function teaCardHtml(
   const moreId = `mehr-${noteId}-${teaId}`;
   const idAttr = anchor ? ` id="tee-${escapeHtml(teaId)}"` : '';
   return `<article class="tea-card"${idAttr} data-tea="${escapeHtml(teaId)}" data-type="${escapeHtml(type)}">
+            ${favButtonHtml(teaId, name)}
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="${escapeHtml(moreId)}">
                 ${teaPhotoMarkup({ id: teaId })}

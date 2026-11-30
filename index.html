@@ -211,11 +211,17 @@
     <section id="entdecken" class="area" aria-labelledby="entdecken-titel">
       <div class="wrap">
         <h2 id="entdecken-titel" class="area-title">Entdecken</h2>
+        <section id="merkliste" class="merkliste" hidden>
+          <h3 id="merkliste-titel">Merkliste</h3>
+          <p class="merkliste-empty">Noch kein Tee gemerkt.</p>
+          <div class="merkliste-list"></div>
+        </section>
         <!-- discover:start -->
 <section class="discover-list" aria-labelledby="liste-fokus" data-list="fokus">
           <h3 id="liste-fokus">Für den fokussierten Start</h3>
           <div class="discover-grid">
             <article class="tea-card" id="tee-assam" data-tea="assam" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="assam" aria-pressed="false" aria-label="Assam merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-assam">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="5rem"><img src="/bilder/tees/assam-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -235,6 +241,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-ceylon" data-tea="ceylon" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="ceylon" aria-pressed="false" aria-label="Ceylon merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-ceylon">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ceylon-320.avif 320w, /bilder/tees/ceylon-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ceylon-320.webp 320w, /bilder/tees/ceylon-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ceylon-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -254,6 +261,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-darjeeling" data-tea="darjeeling" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="darjeeling" aria-pressed="false" aria-label="Darjeeling First Flush merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-darjeeling">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/darjeeling-320.avif 320w, /bilder/tees/darjeeling-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/darjeeling-320.webp 320w, /bilder/tees/darjeeling-640.webp 640w" sizes="5rem"><img src="/bilder/tees/darjeeling-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -276,6 +284,7 @@
           <div class="discover-rest" id="rest-fokus">
           <div class="discover-grid">
             <article class="tea-card" id="tee-english-breakfast" data-tea="english-breakfast" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="english-breakfast" aria-pressed="false" aria-label="English Breakfast merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-english-breakfast">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/english-breakfast-320.avif 320w, /bilder/tees/english-breakfast-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/english-breakfast-320.webp 320w, /bilder/tees/english-breakfast-640.webp 640w" sizes="5rem"><img src="/bilder/tees/english-breakfast-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -295,6 +304,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-matcha" data-tea="matcha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="matcha" aria-pressed="false" aria-label="Matcha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-matcha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/matcha-320.avif 320w, /bilder/tees/matcha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/matcha-320.webp 320w, /bilder/tees/matcha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/matcha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -314,6 +324,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-mate" data-tea="mate" data-type="Mate">
+            <button type="button" class="fav-toggle" hidden data-tea="mate" aria-pressed="false" aria-label="Mate merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-mate">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/mate-320.avif 320w, /bilder/tees/mate-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/mate-320.webp 320w, /bilder/tees/mate-640.webp 640w" sizes="5rem"><img src="/bilder/tees/mate-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -333,6 +344,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-sencha" data-tea="sencha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="sencha" aria-pressed="false" aria-label="Sencha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-sencha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/sencha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -352,6 +364,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-earl-grey" data-tea="earl-grey" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="earl-grey" aria-pressed="false" aria-label="Earl Grey merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-earl-grey">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="5rem"><img src="/bilder/tees/earl-grey-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -371,6 +384,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-gunpowder" data-tea="gunpowder" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="gunpowder" aria-pressed="false" aria-label="Gunpowder merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-gunpowder">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/gunpowder-320.avif 320w, /bilder/tees/gunpowder-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/gunpowder-320.webp 320w, /bilder/tees/gunpowder-640.webp 640w" sizes="5rem"><img src="/bilder/tees/gunpowder-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -390,6 +404,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-tie-guan-yin" data-tea="tie-guan-yin" data-type="Oolong">
+            <button type="button" class="fav-toggle" hidden data-tea="tie-guan-yin" aria-pressed="false" aria-label="Tie Guan Yin merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-tie-guan-yin">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/tie-guan-yin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -416,6 +431,7 @@
           <h3 id="liste-feierabend">Für den Feierabend</h3>
           <div class="discover-grid">
             <article class="tea-card" id="tee-silver-needle" data-tea="silver-needle" data-type="Weißtee">
+            <button type="button" class="fav-toggle" hidden data-tea="silver-needle" aria-pressed="false" aria-label="Bai Hao Yinzhen merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-silver-needle">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/silver-needle-320.avif 320w, /bilder/tees/silver-needle-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/silver-needle-320.webp 320w, /bilder/tees/silver-needle-640.webp 640w" sizes="5rem"><img src="/bilder/tees/silver-needle-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -435,6 +451,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-jasmin" data-tea="jasmin" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="jasmin" aria-pressed="false" aria-label="Jasmintee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-jasmin">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jasmin-320.avif 320w, /bilder/tees/jasmin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/jasmin-320.webp 320w, /bilder/tees/jasmin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/jasmin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -454,6 +471,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-jin-xuan" data-tea="jin-xuan" data-type="Oolong">
+            <button type="button" class="fav-toggle" hidden data-tea="jin-xuan" aria-pressed="false" aria-label="Jin Xuan merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-jin-xuan">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jin-xuan-320.avif 320w, /bilder/tees/jin-xuan-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/jin-xuan-320.webp 320w, /bilder/tees/jin-xuan-640.webp 640w" sizes="5rem"><img src="/bilder/tees/jin-xuan-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -476,6 +494,7 @@
           <div class="discover-rest" id="rest-feierabend">
           <div class="discover-grid">
             <article class="tea-card" id="tee-kamille" data-tea="kamille" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="kamille" aria-pressed="false" aria-label="Kamillentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-kamille">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="5rem"><img src="/bilder/tees/kamille-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -495,6 +514,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-lavendel" data-tea="lavendel" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="lavendel" aria-pressed="false" aria-label="Lavendeltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-lavendel">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lavendel-320.avif 320w, /bilder/tees/lavendel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/lavendel-320.webp 320w, /bilder/tees/lavendel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/lavendel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -514,6 +534,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-rooibos" data-tea="rooibos" data-type="Rooibos">
+            <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-rooibos">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -533,6 +554,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-bai-mu-dan" data-tea="bai-mu-dan" data-type="Weißtee">
+            <button type="button" class="fav-toggle" hidden data-tea="bai-mu-dan" aria-pressed="false" aria-label="Bai Mu Dan merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-bai-mu-dan">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/bai-mu-dan-320.avif 320w, /bilder/tees/bai-mu-dan-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/bai-mu-dan-320.webp 320w, /bilder/tees/bai-mu-dan-640.webp 640w" sizes="5rem"><img src="/bilder/tees/bai-mu-dan-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -552,6 +574,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-fenchel" data-tea="fenchel" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-fenchel">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -571,6 +594,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-genmaicha" data-tea="genmaicha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="genmaicha" aria-pressed="false" aria-label="Genmaicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-genmaicha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/genmaicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -590,6 +614,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-hojicha" data-tea="hojicha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="hojicha" aria-pressed="false" aria-label="Hojicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-hojicha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hojicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -609,6 +634,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-ingwer" data-tea="ingwer" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="ingwer" aria-pressed="false" aria-label="Ingwertee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-ingwer">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ingwer-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -628,6 +654,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="tie-guan-yin" data-type="Oolong">
+            <button type="button" class="fav-toggle" hidden data-tea="tie-guan-yin" aria-pressed="false" aria-label="Tie Guan Yin merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-tie-guan-yin">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/tie-guan-yin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -654,6 +681,7 @@
           <h3 id="liste-nach-essen">Nach dem Essen</h3>
           <div class="discover-grid">
             <article class="tea-card" data-tea="fenchel" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-fenchel">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -673,6 +701,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-pfefferminze" data-tea="pfefferminze" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="pfefferminze" aria-pressed="false" aria-label="Pfefferminztee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-pfefferminze">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pfefferminze-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -692,6 +721,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-pu-erh" data-tea="pu-erh" data-type="Pu-Erh">
+            <button type="button" class="fav-toggle" hidden data-tea="pu-erh" aria-pressed="false" aria-label="Reifer Pu-Erh merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-pu-erh">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pu-erh-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -714,6 +744,7 @@
           <div class="discover-rest" id="rest-nach-essen">
           <div class="discover-grid">
             <article class="tea-card" data-tea="genmaicha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="genmaicha" aria-pressed="false" aria-label="Genmaicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-genmaicha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/genmaicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -733,6 +764,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-masala-chai" data-tea="masala-chai" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="masala-chai" aria-pressed="false" aria-label="Masala Chai merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-masala-chai">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="5rem"><img src="/bilder/tees/masala-chai-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -759,6 +791,7 @@
           <h3 id="liste-kalte-tage">Für kalte Tage</h3>
           <div class="discover-grid">
             <article class="tea-card" id="tee-apfel-zimt" data-tea="apfel-zimt" data-type="Früchtetee">
+            <button type="button" class="fav-toggle" hidden data-tea="apfel-zimt" aria-pressed="false" aria-label="Apfel-Zimt-Tee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-apfel-zimt">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="5rem"><img src="/bilder/tees/apfel-zimt-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -778,6 +811,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-lapsang-souchong" data-tea="lapsang-souchong" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="lapsang-souchong" aria-pressed="false" aria-label="Lapsang Souchong merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-lapsang-souchong">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lapsang-souchong-320.avif 320w, /bilder/tees/lapsang-souchong-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/lapsang-souchong-320.webp 320w, /bilder/tees/lapsang-souchong-640.webp 640w" sizes="5rem"><img src="/bilder/tees/lapsang-souchong-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -797,6 +831,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="masala-chai" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="masala-chai" aria-pressed="false" aria-label="Masala Chai merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-masala-chai">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="5rem"><img src="/bilder/tees/masala-chai-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -819,6 +854,7 @@
           <div class="discover-rest" id="rest-kalte-tage">
           <div class="discover-grid">
             <article class="tea-card" data-tea="assam" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="assam" aria-pressed="false" aria-label="Assam merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-assam">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="5rem"><img src="/bilder/tees/assam-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -838,6 +874,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-da-hong-pao" data-tea="da-hong-pao" data-type="Oolong">
+            <button type="button" class="fav-toggle" hidden data-tea="da-hong-pao" aria-pressed="false" aria-label="Da Hong Pao merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-da-hong-pao">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/da-hong-pao-320.avif 320w, /bilder/tees/da-hong-pao-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/da-hong-pao-320.webp 320w, /bilder/tees/da-hong-pao-640.webp 640w" sizes="5rem"><img src="/bilder/tees/da-hong-pao-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -857,6 +894,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="hojicha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="hojicha" aria-pressed="false" aria-label="Hojicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-hojicha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hojicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -876,6 +914,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="ingwer" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="ingwer" aria-pressed="false" aria-label="Ingwertee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-ingwer">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ingwer-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -895,6 +934,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="pu-erh" data-type="Pu-Erh">
+            <button type="button" class="fav-toggle" hidden data-tea="pu-erh" aria-pressed="false" aria-label="Reifer Pu-Erh merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-pu-erh">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pu-erh-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -914,6 +954,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="rooibos" data-type="Rooibos">
+            <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-rooibos">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -940,6 +981,7 @@
           <h3 id="liste-training">Beliebt nach dem Training</h3>
           <div class="discover-grid">
             <article class="tea-card" id="tee-hibiskus" data-tea="hibiskus" data-type="Früchtetee">
+            <button type="button" class="fav-toggle" hidden data-tea="hibiskus" aria-pressed="false" aria-label="Hibiskustee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-hibiskus">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hibiskus-320.avif 320w, /bilder/tees/hibiskus-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hibiskus-320.webp 320w, /bilder/tees/hibiskus-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hibiskus-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -959,6 +1001,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="pfefferminze" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="pfefferminze" aria-pressed="false" aria-label="Pfefferminztee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-pfefferminze">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pfefferminze-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -978,6 +1021,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-zitronenverbene" data-tea="zitronenverbene" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="zitronenverbene" aria-pressed="false" aria-label="Zitronenverbene merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-zitronenverbene">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/zitronenverbene-320.avif 320w, /bilder/tees/zitronenverbene-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/zitronenverbene-320.webp 320w, /bilder/tees/zitronenverbene-640.webp 640w" sizes="5rem"><img src="/bilder/tees/zitronenverbene-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1000,6 +1044,7 @@
           <div class="discover-rest" id="rest-training">
           <div class="discover-grid">
             <article class="tea-card" data-tea="earl-grey" data-type="Schwarztee">
+            <button type="button" class="fav-toggle" hidden data-tea="earl-grey" aria-pressed="false" aria-label="Earl Grey merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-earl-grey">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="5rem"><img src="/bilder/tees/earl-grey-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1019,6 +1064,7 @@
             </div>
           </article>
 <article class="tea-card" id="tee-hagebutte" data-tea="hagebutte" data-type="Früchtetee">
+            <button type="button" class="fav-toggle" hidden data-tea="hagebutte" aria-pressed="false" aria-label="Hagebuttentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-hagebutte">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hagebutte-320.avif 320w, /bilder/tees/hagebutte-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hagebutte-320.webp 320w, /bilder/tees/hagebutte-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hagebutte-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1038,6 +1084,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="sencha" data-type="Grüntee">
+            <button type="button" class="fav-toggle" hidden data-tea="sencha" aria-pressed="false" aria-label="Sencha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-sencha">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/sencha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1064,6 +1111,7 @@
           <h3 id="liste-suesses">Etwas Süßes</h3>
           <div class="discover-grid">
             <article class="tea-card" data-tea="apfel-zimt" data-type="Früchtetee">
+            <button type="button" class="fav-toggle" hidden data-tea="apfel-zimt" aria-pressed="false" aria-label="Apfel-Zimt-Tee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-apfel-zimt">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="5rem"><img src="/bilder/tees/apfel-zimt-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1083,6 +1131,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="rooibos" data-type="Rooibos">
+            <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-rooibos">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1102,6 +1151,7 @@
             </div>
           </article>
 <article class="tea-card" data-tea="fenchel" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-fenchel">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1124,6 +1174,7 @@
           <div class="discover-rest" id="rest-suesses">
           <div class="discover-grid">
             <article class="tea-card" data-tea="kamille" data-type="Kräutertee">
+            <button type="button" class="fav-toggle" hidden data-tea="kamille" aria-pressed="false" aria-label="Kamillentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-kamille">
                 <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="5rem"><img src="/bilder/tees/kamille-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
@@ -1186,144 +1237,15 @@
     <section id="zubehoer" class="area" aria-labelledby="zubehoer-titel">
       <div class="wrap">
         <h2 id="zubehoer-titel" class="area-title">Zubehör</h2>
-        <p class="area-lead">Ratgeber: <a href="/blog/wasserkocher-fuer-tee">Welcher Wasserkocher für Tee</a>, <a href="/blog/teethermometer">Teethermometer</a>, <a href="/blog/matcha-starterset">Matcha-Starterset</a>, <a href="/blog/teesieb-oder-teekanne">Teesieb oder Teekanne mit Sieb</a>, <a href="/blog/welche-teekanne-kaufen">Welche Teekanne kaufen</a>, <a href="/blog/thermoskanne-fuer-tee">Thermoskanne für Tee</a>, <a href="/blog/cold-brew-flasche">Cold-Brew-Flasche</a>, <a href="/blog/gaiwan">Gaiwan</a>, <a href="/blog/loser-tee-oder-teebeutel">Loser Tee oder Teebeutel</a>, <a href="/blog/teedose-fuer-losen-tee">Teedose für losen Tee</a>.</p>
-        <div class="discover-grid">
-          <article class="tea-card" data-accessory="teesieb" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-teesieb">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teesieb-320.avif 320w, /bilder/zubehoer/teesieb-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/teesieb-320.webp 320w, /bilder/zubehoer/teesieb-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/teesieb-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Teesieb</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Hält lose Blätter beim Ausgießen zurück.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-teesieb">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/teesieb" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="teekanne" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-teekanne">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teekanne-320.avif 320w, /bilder/zubehoer/teekanne-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/teekanne-320.webp 320w, /bilder/zubehoer/teekanne-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/teekanne-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Teekanne</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Nimmt den Aufguss auf, wenn mehrere Tassen aus demselben Ziehen kommen.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-teekanne">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/teekanne" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="thermokanne" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-thermokanne">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/thermokanne-320.avif 320w, /bilder/zubehoer/thermokanne-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/thermokanne-320.webp 320w, /bilder/zubehoer/thermokanne-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/thermokanne-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Thermoskanne</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Hält den Aufguss heiß für unterwegs. Gemeint ist eine Isolierflasche für Tee.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-thermokanne">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/thermokanne" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="teebecher" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-teebecher">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teebecher-320.avif 320w, /bilder/zubehoer/teebecher-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/teebecher-320.webp 320w, /bilder/zubehoer/teebecher-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/teebecher-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Teebecher und Teetasse</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Für eine Tasse unterwegs oder am Tisch.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-teebecher">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/teebecher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="teefilter" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-teefilter">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teefilter-320.avif 320w, /bilder/zubehoer/teefilter-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/teefilter-320.webp 320w, /bilder/zubehoer/teefilter-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/teefilter-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Teefilter</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Nimmt feine Blätter auf, wenn kein Sieb zur Hand ist.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-teefilter">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/teefilter" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="wasserkocher" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-wasserkocher">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/wasserkocher-320.avif 320w, /bilder/zubehoer/wasserkocher-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/wasserkocher-320.webp 320w, /bilder/zubehoer/wasserkocher-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/wasserkocher-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Wasserkocher</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Stellt das Wasser auf eine gewählte Temperatur.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-wasserkocher">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/wasserkocher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="waage" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-waage">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/waage-320.avif 320w, /bilder/zubehoer/waage-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/waage-320.webp 320w, /bilder/zubehoer/waage-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/waage-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Waage</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Wiegt lose Blätter in Schritten von 0,1 g.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-waage">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/waage" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="tea-card" data-accessory="bambusbesen" data-type="Zubehör">
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-zubehoer-bambusbesen">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/bambusbesen-320.avif 320w, /bilder/zubehoer/bambusbesen-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/zubehoer/bambusbesen-320.webp 320w, /bilder/zubehoer/bambusbesen-640.webp 640w" sizes="5rem"><img src="/bilder/zubehoer/bambusbesen-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
-                <span class="tea-copy">
-                  <span class="tea-name">Bambusbesen</span>
-                  <span class="tea-kind">Zubehör</span>
-                  <span class="tea-line">Rührt Matcha in der Schale an.</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="mehr-zubehoer-bambusbesen">
-              <div class="tea-more-inner">
-                <p class="tea-buy"><a class="tea-shop" href="/go/bambusbesen" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
-              </div>
-            </div>
-          </article>
+        <div class="gear-grid">
+          <a class="gear-card" href="/blog/teesieb-oder-teekanne"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teesieb-320.avif 320w, /bilder/zubehoer/teesieb-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teesieb-320.webp 320w, /bilder/zubehoer/teesieb-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teesieb-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Teesieb</span><span class="gear-line">Hält lose Blätter beim Ausgießen zurück.</span></span></a>
+          <a class="gear-card" href="/blog/welche-teekanne-kaufen"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teekanne-320.avif 320w, /bilder/zubehoer/teekanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teekanne-320.webp 320w, /bilder/zubehoer/teekanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teekanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Teekanne</span><span class="gear-line">Nimmt den Aufguss auf, wenn mehrere Tassen aus demselben Ziehen kommen.</span></span></a>
+          <a class="gear-card" href="/blog/thermoskanne-fuer-tee"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/thermokanne-320.avif 320w, /bilder/zubehoer/thermokanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/thermokanne-320.webp 320w, /bilder/zubehoer/thermokanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/thermokanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Thermoskanne</span><span class="gear-line">Hält den Aufguss heiß für unterwegs. Gemeint ist eine Isolierflasche für Tee.</span></span></a>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teebecher-320.avif 320w, /bilder/zubehoer/teebecher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teebecher-320.webp 320w, /bilder/zubehoer/teebecher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teebecher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teebecher und Teetasse</span><span class="gear-line">Für eine Tasse unterwegs oder am Tisch.</span><p class="tea-buy"><a class="tea-shop" href="/go/teebecher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teefilter-320.avif 320w, /bilder/zubehoer/teefilter-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teefilter-320.webp 320w, /bilder/zubehoer/teefilter-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teefilter-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teefilter</span><span class="gear-line">Nimmt feine Blätter auf, wenn kein Sieb zur Hand ist.</span><p class="tea-buy"><a class="tea-shop" href="/go/teefilter" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
+          <a class="gear-card" href="/blog/wasserkocher-fuer-tee"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/wasserkocher-320.avif 320w, /bilder/zubehoer/wasserkocher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/wasserkocher-320.webp 320w, /bilder/zubehoer/wasserkocher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/wasserkocher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Wasserkocher</span><span class="gear-line">Stellt das Wasser auf eine gewählte Temperatur.</span></span></a>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/waage-320.avif 320w, /bilder/zubehoer/waage-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/waage-320.webp 320w, /bilder/zubehoer/waage-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/waage-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Waage</span><span class="gear-line">Wiegt lose Blätter in Schritten von 0,1 g.</span><p class="tea-buy"><a class="tea-shop" href="/go/waage" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
+          <a class="gear-card" href="/blog/matcha-starterset"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/bambusbesen-320.avif 320w, /bilder/zubehoer/bambusbesen-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/bambusbesen-320.webp 320w, /bilder/zubehoer/bambusbesen-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/bambusbesen-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Bambusbesen</span><span class="gear-line">Rührt Matcha in der Schale an.</span></span></a>
         </div>
         <details class="photo-credits" id="bildnachweis-zubehoer"><summary>Bildnachweis</summary><ul><li>Teesieb: <a href="https://www.pexels.com/photo/close-up-photograph-of-a-tea-infuser-4780859/" rel="noopener noreferrer">Lucas Oliveira</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teekanne: <a href="https://www.pexels.com/photo/close-up-of-kettle-8640382/" rel="noopener noreferrer">Misa S.</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Thermoskanne: <a href="https://www.pexels.com/photo/person-holding-stainless-steel-vacuum-flask-7879984/" rel="noopener noreferrer">Tima Miroshnichenko</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teebecher und Teetasse: <a href="https://www.pexels.com/photo/green-tea-in-white-ceramic-cup-12338992/" rel="noopener noreferrer">Cihan Yüce</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teefilter: <a href="https://www.pexels.com/photo/close-up-of-a-silver-kitchen-sieve-20558794/" rel="noopener noreferrer">Olga Kovalski</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Wasserkocher: <a href="https://www.pexels.com/photo/stylish-black-electric-kettle-on-marble-surface-30946793/" rel="noopener noreferrer">Mohammad abasi</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Waage: <a href="https://www.pexels.com/photo/close-up-of-weighing-coffee-beans-12176062/" rel="noopener noreferrer">Cihan Yüce</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Bambusbesen: <a href="https://www.pexels.com/photo/bamboo-whisk-in-close-up-photography-8329648/" rel="noopener noreferrer">Anna Pou</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li></ul></details>
       </div>

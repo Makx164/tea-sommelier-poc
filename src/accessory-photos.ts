@@ -86,10 +86,10 @@ export function accessoryPhotoFor(slug: string): AccessoryPhoto {
   return photo;
 }
 
-export function accessoryPhotoMarkup(slug: string): string {
+export function accessoryPhotoMarkup(slug: string, sizes = '5rem'): string {
   accessoryPhotoFor(slug);
   const base = `/bilder/zubehoer/${slug}`;
-  return `<span class="tea-photo"><picture><source type="image/avif" srcset="${base}-320.avif 320w, ${base}-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="${base}-320.webp 320w, ${base}-640.webp 640w" sizes="5rem"><img src="${base}-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>`;
+  return `<span class="gear-photo"><picture><source type="image/avif" srcset="${base}-320.avif 320w, ${base}-640.avif 640w" sizes="${sizes}"><source type="image/webp" srcset="${base}-320.webp 320w, ${base}-640.webp 640w" sizes="${sizes}"><img src="${base}-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>`;
 }
 
 function escapeHtml(value: string): string {
