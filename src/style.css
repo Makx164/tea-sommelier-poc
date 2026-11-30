@@ -1165,7 +1165,24 @@ legend {
   height: 100%;
 }
 
-.gear-photo img { object-fit: cover; }
+.gear-photo img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.gear-card .tea-buy { margin: auto 0 0; }
+.gear-card .tea-shop {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: rgba(90, 96, 92, 0.4);
+  text-underline-offset: 0.22em;
+}
+.gear-card .tea-shop:hover {
+  color: var(--teeblatt);
+  text-decoration-color: var(--teeblatt);
+}
 
 .gear-body {
   display: flex;
@@ -1183,35 +1200,6 @@ legend {
 .gear-line {
   color: var(--muted);
   line-height: 1.45;
-}
-
-.shop-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  width: 100%;
-  margin-top: auto;
-  padding: 0.85rem 1rem;
-  border-radius: 999px;
-  background: var(--teeblatt);
-  color: var(--creme);
-  font-weight: 680;
-  text-decoration: none;
-}
-
-.shop-btn:hover { background: #163024; }
-
-.shop-btn:active { transform: translateY(1px); }
-
-.shop-btn-icon { width: 0.9rem; height: 0.9rem; display: block; }
-
-.shop-note {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-align: center;
 }
 
 .tea-card { position: relative; }

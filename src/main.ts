@@ -345,30 +345,20 @@ function initDiscover(): void {
 
 function renderBuyLink(tea: Tea): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.className = 'shop-btn';
+  link.className = 'btn btn-primary';
   link.href = `/go/${tea.id}`;
+  link.textContent = 'Hier kaufen';
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'sponsored noopener');
-  link.setAttribute('aria-label', `Bei Amazon ansehen: ${tea.name}`);
+  link.setAttribute('aria-label', `Hier kaufen: ${tea.name}`);
   link.setAttribute('aria-describedby', 'affiliate-hinweis');
-  link.append('Bei Amazon ansehen');
-  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  icon.setAttribute('class', 'shop-btn-icon');
-  icon.setAttribute('viewBox', '0 0 16 16');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.setAttribute('focusable', 'false');
-  icon.innerHTML = '<path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
-  link.append(icon);
   return link;
 }
 
 function renderPurchase(tea: Tea): HTMLElement {
-  const block = document.createElement('div');
+  const block = document.createElement('p');
   block.className = 'tea-buy';
-  const note = document.createElement('span');
-  note.className = 'shop-note';
-  note.textContent = 'Partnerlink';
-  block.append(renderBuyLink(tea), note);
+  block.append(renderBuyLink(tea));
   return block;
 }
 

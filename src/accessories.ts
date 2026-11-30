@@ -1,7 +1,5 @@
 import { accessoryPhotoMarkup } from './accessory-photos';
 import accessoryData from './accessories.json';
-import { shopButtonHtml } from './shop-button';
-
 export type Accessory = {
   slug: string;
   name: string;
@@ -41,7 +39,7 @@ export function accessoryCardsHtml(): string {
     if (guide) {
       return `          <a class="gear-card" href="${escapeHtml(guide)}">${photo}${body}</span></a>`;
     }
-    const buy = shopButtonHtml(`/go/${item.slug}`, item.name);
+    const buy = `<p class="tea-buy"><a class="tea-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>`;
     return `          <article class="gear-card">${photo}<div class="gear-body"><span class="gear-name">${escapeHtml(item.name)}</span><span class="gear-line">${escapeHtml(item.line)}</span>${buy}</div></article>`;
   });
   return `<div class="gear-grid">\n${cards.join('\n')}\n        </div>`;

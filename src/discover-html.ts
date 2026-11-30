@@ -1,6 +1,5 @@
 import { DISCOVER_LISTS, teasForList } from './collections';
 import { favButtonHtml } from './favorites';
-import { shopButtonHtml } from './shop-button';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
 import { caffeineFact, preparationFact } from './types';
@@ -54,7 +53,7 @@ function teaCardHtml(
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> ${escapeHtml(preparation)}</p>
                 <p class="tea-caffeine">${escapeHtml(caffeine)}</p>${ingredientBlock}
-                ${shopButtonHtml(`/go/${teaId}`, name)}
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/${escapeHtml(teaId)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
               </div>
             </div>
           </article>`;
