@@ -1,4 +1,5 @@
 import './analytics';
+import { bindFavorites, favButtonHtml } from './favorites';
 import { initHeader } from './header';
 import { initMixer } from './mixer-ui';
 import { MOMENT_LINE } from './tea-copy';
@@ -201,6 +202,8 @@ function renderCard(item: Recommendation): HTMLElement {
   card.className = 'tea-card';
   card.dataset.type = tea.type;
   card.dataset.tea = tea.id;
+  card.insertAdjacentHTML('afterbegin', favButtonHtml(tea.id, tea.name));
+  bindFavorites(card);
 
   const heading = document.createElement('h3');
   heading.className = 'tea-heading';
@@ -284,7 +287,7 @@ function bindTeaCards(root: ParentNode): void {
     card.dataset.bound = '1';
     card.addEventListener('click', (event) => {
       const target = event.target;
-      if (target instanceof Element && target.closest('a')) return;
+      if (target instanceof Element && target.closest('a, .fav-toggle, .merkliste-remove')) return;
       const open = card.classList.contains('is-open');
       if (open) {
         closeTeaCard(card);
@@ -342,20 +345,30 @@ function initDiscover(): void {
 
 function renderBuyLink(tea: Tea): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.className = 'btn btn-primary';
+  link.className = 'shop-btn';
   link.href = `/go/${tea.id}`;
-  link.textContent = 'Hier kaufen';
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'sponsored noopener');
-  link.setAttribute('aria-label', `Hier kaufen: ${tea.name}`);
+  link.setAttribute('aria-label', `Bei Amazon ansehen: ${tea.name}`);
   link.setAttribute('aria-describedby', 'affiliate-hinweis');
+  link.append('Bei Amazon ansehen');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('class', 'shop-btn-icon');
+  icon.setAttribute('viewBox', '0 0 16 16');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  icon.innerHTML = '<path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  link.append(icon);
   return link;
 }
 
 function renderPurchase(tea: Tea): HTMLElement {
-  const block = document.createElement('p');
+  const block = document.createElement('div');
   block.className = 'tea-buy';
-  block.append(renderBuyLink(tea));
+  const note = document.createElement('span');
+  note.className = 'shop-note';
+  note.textContent = 'Partnerlink';
+  block.append(renderBuyLink(tea), note);
   return block;
 }
 

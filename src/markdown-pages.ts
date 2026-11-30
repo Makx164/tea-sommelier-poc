@@ -122,7 +122,7 @@ function findenMarkdown(): string {
     .join('\n');
   return `# Finden
 
-Tee für den Moment vorschlagen lassen. Pflicht ist ein Moment, mehrere sind möglich. Geschmack kann leer bleiben. Koffein steht vorausgewählt auf Egal. Die Auswahl bleibt im Browser, es gibt kein Konto und keine Speicherung. Die Vorschläge sind ein bis drei Tees, nach denselben Regeln wie auf der Seite.
+Tee für den Moment vorschlagen lassen. Pflicht ist ein Moment, mehrere sind möglich. Geschmack kann leer bleiben. Koffein steht vorausgewählt auf Egal. Die Finder-Auswahl wird nicht gespeichert. Eine Merkliste bleibt nur in diesem Browser. Es gibt kein Konto. Die Vorschläge sind ein bis drei Tees, nach denselben Regeln wie auf der Seite.
 
 ## Momente
 
@@ -170,8 +170,19 @@ ${MIXER_TEXT.empty} ${MIXER_TEXT.sum} ${MIXER_TEXT.preview}
 `;
 }
 
+const ACCESSORY_GUIDE: Record<string, string> = {
+  teesieb: '/blog/teesieb-oder-teekanne',
+  teekanne: '/blog/welche-teekanne-kaufen',
+  thermokanne: '/blog/thermoskanne-fuer-tee',
+  wasserkocher: '/blog/wasserkocher-fuer-tee',
+  bambusbesen: '/blog/matcha-starterset',
+};
+
 function zubehoerMarkdown(posts: readonly Post[]): string {
-  const cards = ACCESSORIES.map((item) => `- [${item.name}](/go/${item.slug}): ${item.line}`).join('\n');
+  const cards = ACCESSORIES.map((item) => {
+    const href = ACCESSORY_GUIDE[item.slug] ?? `/go/${item.slug}`;
+    return `- [${item.name}](${href}): ${item.line}`;
+  }).join('\n');
   const guides = posts.map((post) => `- [${post.title}](/blog/${post.slug})`).join('\n');
   return `# Zubehör
 

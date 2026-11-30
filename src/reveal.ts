@@ -7,6 +7,7 @@ const SELECTOR = [
   '.area-lead',
   '.soon',
   '.tea-card',
+  '.gear-card',
   '.blog-card',
   '.post-figure',
   '.prose > p',

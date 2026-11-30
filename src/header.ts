@@ -1,3 +1,4 @@
+import { initFavorites } from './favorites';
 import { initReveal } from './reveal';
 import { initWebMcp } from './webmcp';
 
@@ -14,3 +15,4 @@ export function initHeader(): void {
 
 initWebMcp();
 initReveal();
+initFavorites();
