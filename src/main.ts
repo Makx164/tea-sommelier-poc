@@ -350,7 +350,7 @@ function renderBuyLink(tea: Tea): HTMLAnchorElement {
   link.textContent = 'Hier kaufen';
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'sponsored noopener');
-  link.setAttribute('aria-label', `Hier kaufen: ${tea.name}`);
+  link.setAttribute('aria-label', `${tea.name} bei Amazon kaufen`);
   link.setAttribute('aria-describedby', 'affiliate-hinweis');
   return link;
 }

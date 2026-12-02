@@ -11,8 +11,7 @@ export function initFavorites(): void {
   ensureMerklisteLink();
   bindFavorites(document);
   renderMerkliste();
-  const panel = document.querySelector<HTMLElement>('#merkliste');
-  if (panel) panel.hidden = false;
+  window.addEventListener('hashchange', renderMerkliste);
 }
 
 function escapeAttr(value: string): string {
@@ -102,6 +101,8 @@ function renderMerkliste(): void {
   const list = panel.querySelector<HTMLElement>('.merkliste-list');
   if (!list) return;
   const ids = readIds();
+  const open = ids.length > 0 || location.hash === '#merkliste';
+  panel.hidden = !open;
   list.replaceChildren();
   if (empty) empty.hidden = ids.length > 0;
   for (const id of ids) {

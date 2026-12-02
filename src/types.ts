@@ -153,7 +153,7 @@ export const CAFFEINE_CHOICE_LABEL: Record<CaffeineChoice, string> = {
 
 /** Einmal im Footer, statt der früheren drei Absätze. */
 export const AFFILIATE_NOTE =
-  'Keine medizinische Beratung. „Hier kaufen“-Links sind Affiliate-Links (Amazon-Partnerprogramm): Bei einem Kauf erhalten wir ggf. eine Provision, der Preis bleibt gleich.';
+  'Keine medizinische Beratung. Kauf-Links sind Amazon-Partnerlinks, bei einem Kauf erhalten wir ggf. eine Provision.';
 
 /** Nicht auf der Karte. Die Zutatenzeile erscheint nur bei befülltem `ingredients`. */
 export const INGREDIENTS_GAP = 'liegt nicht vor';

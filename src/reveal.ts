@@ -36,8 +36,15 @@ export function initReveal(): void {
         .filter((entry) => entry.isIntersecting)
         .map((entry) => entry.target as HTMLElement)
         .sort(byDocumentOrder);
-      hit.forEach((el, index) => {
-        el.style.setProperty('--reveal-delay', `${Math.min(index, 8) * STAGGER_MS}ms`);
+      let row = 0;
+      let rowTop = Number.NEGATIVE_INFINITY;
+      hit.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        if (top - rowTop > 40) {
+          if (rowTop !== Number.NEGATIVE_INFINITY) row += 1;
+          rowTop = top;
+        }
+        el.style.setProperty('--reveal-delay', `${Math.min(row, 8) * STAGGER_MS}ms`);
         el.classList.add('is-in');
         observer.unobserve(el);
         el.addEventListener('transitionend', (event) => {
