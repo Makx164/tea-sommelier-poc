@@ -267,7 +267,7 @@ export function photoFor(tea: { id: string }): TeaPhoto {
 export function teaPhotoMarkup(tea: { id: string }): string {
   const photo = photoFor(tea);
   const base = `/bilder/tees/${photo.key}`;
-  return `<span class="tea-photo"><picture><source type="image/avif" srcset="${base}-320.avif 320w, ${base}-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="${base}-320.webp 320w, ${base}-640.webp 640w" sizes="5rem"><img src="${base}-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>`;
+  return `<span class="tea-photo"><picture><source type="image/avif" srcset="${base}-320.avif 320w, ${base}-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="${base}-320.webp 320w, ${base}-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="${base}-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>`;
 }
 
 function escapeHtml(value: string): string {

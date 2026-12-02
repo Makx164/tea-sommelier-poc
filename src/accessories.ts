@@ -34,13 +34,13 @@ export function accessoryCardsHtml(): string {
   const cards = ACCESSORIES.map((item) => {
     if (!SLUG.test(item.slug)) throw new Error(`Ungültiger Zubehör-Slug: ${item.slug}`);
     const photo = accessoryPhotoMarkup(item.slug, '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw');
-    const body = `<span class="gear-body"><span class="gear-name">${escapeHtml(item.name)}</span><span class="gear-line">${escapeHtml(item.line)}</span>`;
+    const name = escapeHtml(item.name);
     const guide = GUIDE[item.slug];
-    if (guide) {
-      return `          <a class="gear-card" href="${escapeHtml(guide)}">${photo}${body}</span></a>`;
-    }
-    const buy = `<p class="tea-buy"><a class="tea-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>`;
-    return `          <article class="gear-card">${photo}<div class="gear-body"><span class="gear-name">${escapeHtml(item.name)}</span><span class="gear-line">${escapeHtml(item.line)}</span>${buy}</div></article>`;
+    const title = guide
+      ? `<a class="gear-name" href="${escapeHtml(guide)}">${name}</a>`
+      : `<span class="gear-name">${name}</span>`;
+    const buy = `<p class="tea-buy"><a class="tea-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="${name} bei Amazon kaufen">Hier kaufen</a></p>`;
+    return `          <article class="gear-card">${photo}<div class="gear-body">${title}<span class="gear-line">${escapeHtml(item.line)}</span>${buy}</div></article>`;
   });
   return `<div class="gear-grid">\n${cards.join('\n')}\n        </div>`;
 }

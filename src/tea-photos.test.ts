@@ -17,7 +17,7 @@ describe('Teebilder', () => {
       const photo = photoFor(tea);
       expect(photo.key).toBe(tea.id);
       const markup = teaPhotoMarkup(tea);
-      expect(markup).toContain(`src="/bilder/tees/${tea.id}-320.webp"`);
+      expect(markup).toContain(`src="/bilder/tees/${tea.id}-640.webp"`);
       expect(markup).toContain('loading="lazy"');
       expect(markup).toContain('type="image/avif"');
       expect(markup).toContain('alt=""');

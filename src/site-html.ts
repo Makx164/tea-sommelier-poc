@@ -595,7 +595,7 @@ Sitemap: ${SITE}/sitemap.xml
 
 export function renderLlms(posts: readonly Post[] = []): string {
   const articles = visiblePosts(posts, false)
-    .map((post) => `- ${SITE}/blog/${post.slug} — ${post.title}`)
+    .map((post) => `- [${post.title}](${SITE}/blog/${post.slug})`)
     .join('\n');
   const articleBlock = articles.length > 0 ? `\n## Beiträge\n\n${articles}\n` : '';
   return `# Teelotse
@@ -616,15 +616,15 @@ Wofür Teelotse nicht gedacht ist: keine Beratung zu Gesundheit und keine Heilau
 
 ## Seiten
 
-- Start: ${SITE}/
-- Finden: ${SITE}/finden
-- Entdecken: ${SITE}/entdecken
-- Create: ${SITE}/create
-- Zubehör: ${SITE}/zubehoer
-- Blog: ${SITE}/blog
-- Über uns: ${SITE}/ueber-uns
-- Impressum: ${SITE}/impressum
-- Datenschutz: ${SITE}/datenschutz
-- Kontakt: ${SITE}/kontakt
+- [Start](${SITE}/)
+- [Finden](${SITE}/finden)
+- [Entdecken](${SITE}/entdecken)
+- [Create](${SITE}/create)
+- [Zubehör](${SITE}/zubehoer)
+- [Blog](${SITE}/blog)
+- [Über uns](${SITE}/ueber-uns)
+- [Impressum](${SITE}/impressum)
+- [Datenschutz](${SITE}/datenschutz)
+- [Kontakt](${SITE}/kontakt)
 ${articleBlock}`;
 }

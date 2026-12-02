@@ -63,8 +63,8 @@ export const ACCESSORY_PHOTOS: readonly AccessoryPhoto[] = [
   {
     slug: 'waage',
     label: 'Waage',
-    creditName: 'Cihan Yüce',
-    creditUrl: 'https://www.pexels.com/photo/close-up-of-weighing-coffee-beans-12176062/',
+    creditName: 'Bimbim Sindu',
+    creditUrl: 'https://www.pexels.com/photo/black-and-gray-digital-device-10009678/',
     licenseName: 'Pexels',
     licenseUrl: PEXELS_LICENSE,
   },

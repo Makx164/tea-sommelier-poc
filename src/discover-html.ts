@@ -53,7 +53,7 @@ function teaCardHtml(
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> ${escapeHtml(preparation)}</p>
                 <p class="tea-caffeine">${escapeHtml(caffeine)}</p>${ingredientBlock}
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/${escapeHtml(teaId)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/${escapeHtml(teaId)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="${escapeHtml(name)} bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>`;

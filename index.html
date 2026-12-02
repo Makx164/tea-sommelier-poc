@@ -115,8 +115,8 @@
               <p id="progress-text" class="visually-hidden" aria-live="polite">Schritt 1 von 3: Moment</p>
             </div>
 
-            <fieldset id="anlass" tabindex="-1" aria-required="true">
-              <legend>Moment</legend>
+            <fieldset id="anlass" tabindex="-1">
+              <legend>Moment<span class="visually-hidden">, Pflicht</span></legend>
               <p class="hint" id="anlass-hinweis">Mehrere möglich.</p>
               <div class="chip-grid" role="group" aria-describedby="anlass-hinweis">
                 <label class="chip">
@@ -224,7 +224,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="assam" aria-pressed="false" aria-label="Assam merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-assam">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="5rem"><img src="/bilder/tees/assam-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/assam-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Assam</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -236,7 +236,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/assam" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/assam" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Assam bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -244,7 +244,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="ceylon" aria-pressed="false" aria-label="Ceylon merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-ceylon">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ceylon-320.avif 320w, /bilder/tees/ceylon-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ceylon-320.webp 320w, /bilder/tees/ceylon-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ceylon-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ceylon-320.avif 320w, /bilder/tees/ceylon-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/ceylon-320.webp 320w, /bilder/tees/ceylon-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/ceylon-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Ceylon</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -256,7 +256,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/ceylon" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/ceylon" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Ceylon bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -264,7 +264,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="darjeeling" aria-pressed="false" aria-label="Darjeeling First Flush merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-darjeeling">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/darjeeling-320.avif 320w, /bilder/tees/darjeeling-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/darjeeling-320.webp 320w, /bilder/tees/darjeeling-640.webp 640w" sizes="5rem"><img src="/bilder/tees/darjeeling-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/darjeeling-320.avif 320w, /bilder/tees/darjeeling-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/darjeeling-320.webp 320w, /bilder/tees/darjeeling-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/darjeeling-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Darjeeling First Flush</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -276,7 +276,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 85–90 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/darjeeling" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/darjeeling" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Darjeeling First Flush bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -287,7 +287,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="english-breakfast" aria-pressed="false" aria-label="English Breakfast merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-english-breakfast">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/english-breakfast-320.avif 320w, /bilder/tees/english-breakfast-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/english-breakfast-320.webp 320w, /bilder/tees/english-breakfast-640.webp 640w" sizes="5rem"><img src="/bilder/tees/english-breakfast-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/english-breakfast-320.avif 320w, /bilder/tees/english-breakfast-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/english-breakfast-320.webp 320w, /bilder/tees/english-breakfast-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/english-breakfast-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">English Breakfast</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -299,7 +299,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/english-breakfast" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/english-breakfast" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="English Breakfast bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -307,7 +307,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="matcha" aria-pressed="false" aria-label="Matcha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-matcha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/matcha-320.avif 320w, /bilder/tees/matcha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/matcha-320.webp 320w, /bilder/tees/matcha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/matcha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/matcha-320.avif 320w, /bilder/tees/matcha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/matcha-320.webp 320w, /bilder/tees/matcha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/matcha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Matcha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -319,7 +319,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 75 °C, nicht ziehen lassen</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/matcha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/matcha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Matcha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -327,7 +327,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="mate" aria-pressed="false" aria-label="Mate merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-mate">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/mate-320.avif 320w, /bilder/tees/mate-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/mate-320.webp 320w, /bilder/tees/mate-640.webp 640w" sizes="5rem"><img src="/bilder/tees/mate-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/mate-320.avif 320w, /bilder/tees/mate-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/mate-320.webp 320w, /bilder/tees/mate-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/mate-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Mate</span>
                   <span class="tea-kind">Mate</span>
@@ -339,7 +339,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 70–80 °C, 4–5 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/mate" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/mate" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Mate bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -347,7 +347,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="sencha" aria-pressed="false" aria-label="Sencha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-sencha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/sencha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/sencha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Sencha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -359,7 +359,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 70–80 °C, 60–90 Sek.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/sencha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/sencha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Sencha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -367,7 +367,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="earl-grey" aria-pressed="false" aria-label="Earl Grey merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-earl-grey">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="5rem"><img src="/bilder/tees/earl-grey-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/earl-grey-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Earl Grey</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -379,7 +379,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 90–95 °C, 3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/earl-grey" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/earl-grey" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Earl Grey bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -387,7 +387,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="gunpowder" aria-pressed="false" aria-label="Gunpowder merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-gunpowder">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/gunpowder-320.avif 320w, /bilder/tees/gunpowder-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/gunpowder-320.webp 320w, /bilder/tees/gunpowder-640.webp 640w" sizes="5rem"><img src="/bilder/tees/gunpowder-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/gunpowder-320.avif 320w, /bilder/tees/gunpowder-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/gunpowder-320.webp 320w, /bilder/tees/gunpowder-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/gunpowder-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Gunpowder</span>
                   <span class="tea-kind">Grüntee</span>
@@ -399,7 +399,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 80 °C, 2 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/gunpowder" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/gunpowder" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Gunpowder bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -407,7 +407,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="tie-guan-yin" aria-pressed="false" aria-label="Tie Guan Yin merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-fokus-tie-guan-yin">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/tie-guan-yin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/tie-guan-yin-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Tie Guan Yin</span>
                   <span class="tea-kind">Oolong</span>
@@ -419,7 +419,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 90–95 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/tie-guan-yin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/tie-guan-yin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Tie Guan Yin bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -434,7 +434,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="silver-needle" aria-pressed="false" aria-label="Bai Hao Yinzhen merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-silver-needle">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/silver-needle-320.avif 320w, /bilder/tees/silver-needle-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/silver-needle-320.webp 320w, /bilder/tees/silver-needle-640.webp 640w" sizes="5rem"><img src="/bilder/tees/silver-needle-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/silver-needle-320.avif 320w, /bilder/tees/silver-needle-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/silver-needle-320.webp 320w, /bilder/tees/silver-needle-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/silver-needle-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Bai Hao Yinzhen</span>
                   <span class="tea-kind">Weißtee</span>
@@ -446,7 +446,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 75–80 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/silver-needle" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/silver-needle" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Bai Hao Yinzhen bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -454,7 +454,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="jasmin" aria-pressed="false" aria-label="Jasmintee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-jasmin">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jasmin-320.avif 320w, /bilder/tees/jasmin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/jasmin-320.webp 320w, /bilder/tees/jasmin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/jasmin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jasmin-320.avif 320w, /bilder/tees/jasmin-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/jasmin-320.webp 320w, /bilder/tees/jasmin-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/jasmin-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Jasmintee</span>
                   <span class="tea-kind">Grüntee</span>
@@ -466,7 +466,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 80 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/jasmin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/jasmin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Jasmintee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -474,7 +474,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="jin-xuan" aria-pressed="false" aria-label="Jin Xuan merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-jin-xuan">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jin-xuan-320.avif 320w, /bilder/tees/jin-xuan-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/jin-xuan-320.webp 320w, /bilder/tees/jin-xuan-640.webp 640w" sizes="5rem"><img src="/bilder/tees/jin-xuan-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/jin-xuan-320.avif 320w, /bilder/tees/jin-xuan-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/jin-xuan-320.webp 320w, /bilder/tees/jin-xuan-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/jin-xuan-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Jin Xuan</span>
                   <span class="tea-kind">Oolong</span>
@@ -486,7 +486,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 90 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/jin-xuan" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/jin-xuan" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Jin Xuan bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -497,7 +497,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="kamille" aria-pressed="false" aria-label="Kamillentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-kamille">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="5rem"><img src="/bilder/tees/kamille-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/kamille-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Kamillentee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -509,7 +509,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/kamille" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/kamille" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Kamillentee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -517,7 +517,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="lavendel" aria-pressed="false" aria-label="Lavendeltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-lavendel">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lavendel-320.avif 320w, /bilder/tees/lavendel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/lavendel-320.webp 320w, /bilder/tees/lavendel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/lavendel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lavendel-320.avif 320w, /bilder/tees/lavendel-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/lavendel-320.webp 320w, /bilder/tees/lavendel-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/lavendel-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Lavendeltee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -529,7 +529,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95 °C, 4–6 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/lavendel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/lavendel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Lavendeltee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -537,7 +537,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-rooibos">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/rooibos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Rooibos</span>
                   <span class="tea-kind">Rooibos</span>
@@ -549,7 +549,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Rooibos bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -557,7 +557,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="bai-mu-dan" aria-pressed="false" aria-label="Bai Mu Dan merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-bai-mu-dan">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/bai-mu-dan-320.avif 320w, /bilder/tees/bai-mu-dan-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/bai-mu-dan-320.webp 320w, /bilder/tees/bai-mu-dan-640.webp 640w" sizes="5rem"><img src="/bilder/tees/bai-mu-dan-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/bai-mu-dan-320.avif 320w, /bilder/tees/bai-mu-dan-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/bai-mu-dan-320.webp 320w, /bilder/tees/bai-mu-dan-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/bai-mu-dan-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Bai Mu Dan</span>
                   <span class="tea-kind">Weißtee</span>
@@ -569,7 +569,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 80–85 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/bai-mu-dan" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/bai-mu-dan" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Bai Mu Dan bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -577,7 +577,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-fenchel">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/fenchel-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Fencheltee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -589,7 +589,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 6–8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Fencheltee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -597,7 +597,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="genmaicha" aria-pressed="false" aria-label="Genmaicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-genmaicha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/genmaicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/genmaicha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Genmaicha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -609,7 +609,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 80–85 °C, 1–2 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/genmaicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/genmaicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Genmaicha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -617,7 +617,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="hojicha" aria-pressed="false" aria-label="Hojicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-hojicha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hojicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/hojicha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Hojicha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -629,7 +629,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 85–90 °C, 30–60 Sek.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/hojicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/hojicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hojicha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -637,7 +637,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="ingwer" aria-pressed="false" aria-label="Ingwertee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-ingwer">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ingwer-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/ingwer-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Ingwertee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -649,7 +649,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–10 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/ingwer" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/ingwer" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Ingwertee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -657,7 +657,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="tie-guan-yin" aria-pressed="false" aria-label="Tie Guan Yin merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-feierabend-tie-guan-yin">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="5rem"><img src="/bilder/tees/tie-guan-yin-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/tie-guan-yin-320.avif 320w, /bilder/tees/tie-guan-yin-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/tie-guan-yin-320.webp 320w, /bilder/tees/tie-guan-yin-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/tie-guan-yin-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Tie Guan Yin</span>
                   <span class="tea-kind">Oolong</span>
@@ -669,7 +669,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 90–95 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/tie-guan-yin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/tie-guan-yin" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Tie Guan Yin bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -684,7 +684,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-fenchel">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/fenchel-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Fencheltee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -696,7 +696,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 6–8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Fencheltee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -704,7 +704,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="pfefferminze" aria-pressed="false" aria-label="Pfefferminztee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-pfefferminze">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pfefferminze-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/pfefferminze-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Pfefferminztee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -716,7 +716,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/pfefferminze" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/pfefferminze" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Pfefferminztee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -724,7 +724,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="pu-erh" aria-pressed="false" aria-label="Reifer Pu-Erh merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-pu-erh">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pu-erh-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/pu-erh-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Reifer Pu-Erh</span>
                   <span class="tea-kind">Pu-Erh</span>
@@ -736,7 +736,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/pu-erh" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/pu-erh" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Reifer Pu-Erh bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -747,7 +747,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="genmaicha" aria-pressed="false" aria-label="Genmaicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-genmaicha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/genmaicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/genmaicha-320.avif 320w, /bilder/tees/genmaicha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/genmaicha-320.webp 320w, /bilder/tees/genmaicha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/genmaicha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Genmaicha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -759,7 +759,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 80–85 °C, 1–2 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/genmaicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/genmaicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Genmaicha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -767,7 +767,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="masala-chai" aria-pressed="false" aria-label="Masala Chai merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-nach-essen-masala-chai">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="5rem"><img src="/bilder/tees/masala-chai-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/masala-chai-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Masala Chai</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -779,7 +779,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 4–5 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/masala-chai" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/masala-chai" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Masala Chai bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -794,7 +794,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="apfel-zimt" aria-pressed="false" aria-label="Apfel-Zimt-Tee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-apfel-zimt">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="5rem"><img src="/bilder/tees/apfel-zimt-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/apfel-zimt-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Apfel-Zimt-Tee</span>
                   <span class="tea-kind">Früchtetee</span>
@@ -806,7 +806,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/apfel-zimt" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/apfel-zimt" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Apfel-Zimt-Tee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -814,7 +814,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="lapsang-souchong" aria-pressed="false" aria-label="Lapsang Souchong merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-lapsang-souchong">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lapsang-souchong-320.avif 320w, /bilder/tees/lapsang-souchong-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/lapsang-souchong-320.webp 320w, /bilder/tees/lapsang-souchong-640.webp 640w" sizes="5rem"><img src="/bilder/tees/lapsang-souchong-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/lapsang-souchong-320.avif 320w, /bilder/tees/lapsang-souchong-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/lapsang-souchong-320.webp 320w, /bilder/tees/lapsang-souchong-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/lapsang-souchong-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Lapsang Souchong</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -826,7 +826,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/lapsang-souchong" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/lapsang-souchong" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Lapsang Souchong bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -834,7 +834,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="masala-chai" aria-pressed="false" aria-label="Masala Chai merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-masala-chai">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="5rem"><img src="/bilder/tees/masala-chai-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/masala-chai-320.avif 320w, /bilder/tees/masala-chai-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/masala-chai-320.webp 320w, /bilder/tees/masala-chai-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/masala-chai-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Masala Chai</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -846,7 +846,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 4–5 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/masala-chai" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/masala-chai" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Masala Chai bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -857,7 +857,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="assam" aria-pressed="false" aria-label="Assam merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-assam">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="5rem"><img src="/bilder/tees/assam-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/assam-320.avif 320w, /bilder/tees/assam-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/assam-320.webp 320w, /bilder/tees/assam-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/assam-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Assam</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -869,7 +869,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3–4 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/assam" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/assam" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Assam bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -877,7 +877,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="da-hong-pao" aria-pressed="false" aria-label="Da Hong Pao merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-da-hong-pao">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/da-hong-pao-320.avif 320w, /bilder/tees/da-hong-pao-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/da-hong-pao-320.webp 320w, /bilder/tees/da-hong-pao-640.webp 640w" sizes="5rem"><img src="/bilder/tees/da-hong-pao-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/da-hong-pao-320.avif 320w, /bilder/tees/da-hong-pao-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/da-hong-pao-320.webp 320w, /bilder/tees/da-hong-pao-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/da-hong-pao-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Da Hong Pao</span>
                   <span class="tea-kind">Oolong</span>
@@ -889,7 +889,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95 °C, 2–3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/da-hong-pao" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/da-hong-pao" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Da Hong Pao bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -897,7 +897,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="hojicha" aria-pressed="false" aria-label="Hojicha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-hojicha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hojicha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hojicha-320.avif 320w, /bilder/tees/hojicha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/hojicha-320.webp 320w, /bilder/tees/hojicha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/hojicha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Hojicha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -909,7 +909,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 85–90 °C, 30–60 Sek.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/hojicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/hojicha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hojicha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -917,7 +917,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="ingwer" aria-pressed="false" aria-label="Ingwertee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-ingwer">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="5rem"><img src="/bilder/tees/ingwer-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/ingwer-320.avif 320w, /bilder/tees/ingwer-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/ingwer-320.webp 320w, /bilder/tees/ingwer-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/ingwer-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Ingwertee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -929,7 +929,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–10 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/ingwer" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/ingwer" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Ingwertee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -937,7 +937,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="pu-erh" aria-pressed="false" aria-label="Reifer Pu-Erh merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-pu-erh">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pu-erh-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pu-erh-320.avif 320w, /bilder/tees/pu-erh-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/pu-erh-320.webp 320w, /bilder/tees/pu-erh-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/pu-erh-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Reifer Pu-Erh</span>
                   <span class="tea-kind">Pu-Erh</span>
@@ -949,7 +949,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/pu-erh" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/pu-erh" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Reifer Pu-Erh bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -957,7 +957,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-kalte-tage-rooibos">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/rooibos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Rooibos</span>
                   <span class="tea-kind">Rooibos</span>
@@ -969,7 +969,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Rooibos bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -984,7 +984,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="hibiskus" aria-pressed="false" aria-label="Hibiskustee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-hibiskus">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hibiskus-320.avif 320w, /bilder/tees/hibiskus-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hibiskus-320.webp 320w, /bilder/tees/hibiskus-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hibiskus-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hibiskus-320.avif 320w, /bilder/tees/hibiskus-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/hibiskus-320.webp 320w, /bilder/tees/hibiskus-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/hibiskus-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Hibiskustee</span>
                   <span class="tea-kind">Früchtetee</span>
@@ -996,7 +996,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/hibiskus" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/hibiskus" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hibiskustee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1004,7 +1004,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="pfefferminze" aria-pressed="false" aria-label="Pfefferminztee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-pfefferminze">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="5rem"><img src="/bilder/tees/pfefferminze-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/pfefferminze-320.avif 320w, /bilder/tees/pfefferminze-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/pfefferminze-320.webp 320w, /bilder/tees/pfefferminze-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/pfefferminze-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Pfefferminztee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -1016,7 +1016,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/pfefferminze" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/pfefferminze" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Pfefferminztee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1024,7 +1024,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="zitronenverbene" aria-pressed="false" aria-label="Zitronenverbene merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-zitronenverbene">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/zitronenverbene-320.avif 320w, /bilder/tees/zitronenverbene-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/zitronenverbene-320.webp 320w, /bilder/tees/zitronenverbene-640.webp 640w" sizes="5rem"><img src="/bilder/tees/zitronenverbene-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/zitronenverbene-320.avif 320w, /bilder/tees/zitronenverbene-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/zitronenverbene-320.webp 320w, /bilder/tees/zitronenverbene-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/zitronenverbene-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Zitronenverbene</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -1036,7 +1036,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 95–100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/zitronenverbene" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/zitronenverbene" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Zitronenverbene bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1047,7 +1047,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="earl-grey" aria-pressed="false" aria-label="Earl Grey merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-earl-grey">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="5rem"><img src="/bilder/tees/earl-grey-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/earl-grey-320.avif 320w, /bilder/tees/earl-grey-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/earl-grey-320.webp 320w, /bilder/tees/earl-grey-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/earl-grey-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Earl Grey</span>
                   <span class="tea-kind">Schwarztee</span>
@@ -1059,7 +1059,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 90–95 °C, 3 Min.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/earl-grey" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/earl-grey" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Earl Grey bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1067,7 +1067,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="hagebutte" aria-pressed="false" aria-label="Hagebuttentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-hagebutte">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hagebutte-320.avif 320w, /bilder/tees/hagebutte-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/hagebutte-320.webp 320w, /bilder/tees/hagebutte-640.webp 640w" sizes="5rem"><img src="/bilder/tees/hagebutte-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/hagebutte-320.avif 320w, /bilder/tees/hagebutte-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/hagebutte-320.webp 320w, /bilder/tees/hagebutte-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/hagebutte-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Hagebuttentee</span>
                   <span class="tea-kind">Früchtetee</span>
@@ -1079,7 +1079,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 8–10 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/hagebutte" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/hagebutte" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hagebuttentee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1087,7 +1087,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="sencha" aria-pressed="false" aria-label="Sencha merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-training-sencha">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="5rem"><img src="/bilder/tees/sencha-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/sencha-320.avif 320w, /bilder/tees/sencha-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/sencha-320.webp 320w, /bilder/tees/sencha-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/sencha-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Sencha</span>
                   <span class="tea-kind">Grüntee</span>
@@ -1099,7 +1099,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 70–80 °C, 60–90 Sek.</p>
                 <p class="tea-caffeine">Enthält Koffein</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/sencha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/sencha" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Sencha bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1114,7 +1114,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="apfel-zimt" aria-pressed="false" aria-label="Apfel-Zimt-Tee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-apfel-zimt">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="5rem"><img src="/bilder/tees/apfel-zimt-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/apfel-zimt-320.avif 320w, /bilder/tees/apfel-zimt-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/apfel-zimt-320.webp 320w, /bilder/tees/apfel-zimt-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/apfel-zimt-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Apfel-Zimt-Tee</span>
                   <span class="tea-kind">Früchtetee</span>
@@ -1126,7 +1126,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/apfel-zimt" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/apfel-zimt" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Apfel-Zimt-Tee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1134,7 +1134,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="rooibos" aria-pressed="false" aria-label="Rooibos merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-rooibos">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="5rem"><img src="/bilder/tees/rooibos-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/rooibos-320.avif 320w, /bilder/tees/rooibos-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/rooibos-320.webp 320w, /bilder/tees/rooibos-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/rooibos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Rooibos</span>
                   <span class="tea-kind">Rooibos</span>
@@ -1146,7 +1146,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/rooibos" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Rooibos bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1154,7 +1154,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="fenchel" aria-pressed="false" aria-label="Fencheltee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-fenchel">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="5rem"><img src="/bilder/tees/fenchel-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/fenchel-320.avif 320w, /bilder/tees/fenchel-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/fenchel-320.webp 320w, /bilder/tees/fenchel-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/fenchel-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Fencheltee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -1166,7 +1166,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 6–8 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/fenchel" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Fencheltee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1177,7 +1177,7 @@
             <button type="button" class="fav-toggle" hidden data-tea="kamille" aria-pressed="false" aria-label="Kamillentee merken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.2s-6.2-3.9-6.2-8.1A3.4 3.4 0 0 1 12 8.2a3.4 3.4 0 0 1 6.2 2.9c0 4.2-6.2 8.1-6.2 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
             <h3 class="tea-heading">
               <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="mehr-werbung-suesses-kamille">
-                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="5rem"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="5rem"><img src="/bilder/tees/kamille-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></picture></span>
+                <span class="tea-photo"><picture><source type="image/avif" srcset="/bilder/tees/kamille-320.avif 320w, /bilder/tees/kamille-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/tees/kamille-320.webp 320w, /bilder/tees/kamille-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/tees/kamille-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span>
                 <span class="tea-copy">
                   <span class="tea-name">Kamillentee</span>
                   <span class="tea-kind">Kräutertee</span>
@@ -1189,7 +1189,7 @@
               <div class="tea-more-inner">
                 <p class="tea-prep"><span>Zubereitung</span> 100 °C, 5–7 Min.</p>
                 <p class="tea-caffeine">Koffeinfrei</p>
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/kamille" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p>
+                <p class="tea-buy"><a class="btn btn-primary" href="/go/kamille" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Kamillentee bei Amazon kaufen">Hier kaufen</a></p>
               </div>
             </div>
           </article>
@@ -1238,16 +1238,16 @@
       <div class="wrap">
         <h2 id="zubehoer-titel" class="area-title">Zubehör</h2>
         <div class="gear-grid">
-          <a class="gear-card" href="/blog/teesieb-oder-teekanne"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teesieb-320.avif 320w, /bilder/zubehoer/teesieb-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teesieb-320.webp 320w, /bilder/zubehoer/teesieb-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teesieb-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Teesieb</span><span class="gear-line">Hält lose Blätter beim Ausgießen zurück.</span></span></a>
-          <a class="gear-card" href="/blog/welche-teekanne-kaufen"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teekanne-320.avif 320w, /bilder/zubehoer/teekanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teekanne-320.webp 320w, /bilder/zubehoer/teekanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teekanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Teekanne</span><span class="gear-line">Nimmt den Aufguss auf, wenn mehrere Tassen aus demselben Ziehen kommen.</span></span></a>
-          <a class="gear-card" href="/blog/thermoskanne-fuer-tee"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/thermokanne-320.avif 320w, /bilder/zubehoer/thermokanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/thermokanne-320.webp 320w, /bilder/zubehoer/thermokanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/thermokanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Thermoskanne</span><span class="gear-line">Hält den Aufguss heiß für unterwegs. Gemeint ist eine Isolierflasche für Tee.</span></span></a>
-          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teebecher-320.avif 320w, /bilder/zubehoer/teebecher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teebecher-320.webp 320w, /bilder/zubehoer/teebecher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teebecher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teebecher und Teetasse</span><span class="gear-line">Für eine Tasse unterwegs oder am Tisch.</span><p class="tea-buy"><a class="tea-shop" href="/go/teebecher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
-          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teefilter-320.avif 320w, /bilder/zubehoer/teefilter-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teefilter-320.webp 320w, /bilder/zubehoer/teefilter-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teefilter-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teefilter</span><span class="gear-line">Nimmt feine Blätter auf, wenn kein Sieb zur Hand ist.</span><p class="tea-buy"><a class="tea-shop" href="/go/teefilter" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
-          <a class="gear-card" href="/blog/wasserkocher-fuer-tee"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/wasserkocher-320.avif 320w, /bilder/zubehoer/wasserkocher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/wasserkocher-320.webp 320w, /bilder/zubehoer/wasserkocher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/wasserkocher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Wasserkocher</span><span class="gear-line">Stellt das Wasser auf eine gewählte Temperatur.</span></span></a>
-          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/waage-320.avif 320w, /bilder/zubehoer/waage-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/waage-320.webp 320w, /bilder/zubehoer/waage-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/waage-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Waage</span><span class="gear-line">Wiegt lose Blätter in Schritten von 0,1 g.</span><p class="tea-buy"><a class="tea-shop" href="/go/waage" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis">Hier kaufen</a></p></div></article>
-          <a class="gear-card" href="/blog/matcha-starterset"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/bambusbesen-320.avif 320w, /bilder/zubehoer/bambusbesen-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/bambusbesen-320.webp 320w, /bilder/zubehoer/bambusbesen-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/bambusbesen-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><span class="gear-body"><span class="gear-name">Bambusbesen</span><span class="gear-line">Rührt Matcha in der Schale an.</span></span></a>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teesieb-320.avif 320w, /bilder/zubehoer/teesieb-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teesieb-320.webp 320w, /bilder/zubehoer/teesieb-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teesieb-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><a class="gear-name" href="/blog/teesieb-oder-teekanne">Teesieb</a><span class="gear-line">Hält lose Blätter beim Ausgießen zurück.</span><p class="tea-buy"><a class="tea-shop" href="/go/teesieb" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Teesieb bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teekanne-320.avif 320w, /bilder/zubehoer/teekanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teekanne-320.webp 320w, /bilder/zubehoer/teekanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teekanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><a class="gear-name" href="/blog/welche-teekanne-kaufen">Teekanne</a><span class="gear-line">Nimmt den Aufguss auf, wenn mehrere Tassen aus demselben Ziehen kommen.</span><p class="tea-buy"><a class="tea-shop" href="/go/teekanne" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Teekanne bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/thermokanne-320.avif 320w, /bilder/zubehoer/thermokanne-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/thermokanne-320.webp 320w, /bilder/zubehoer/thermokanne-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/thermokanne-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><a class="gear-name" href="/blog/thermoskanne-fuer-tee">Thermoskanne</a><span class="gear-line">Hält den Aufguss heiß für unterwegs. Gemeint ist eine Isolierflasche für Tee.</span><p class="tea-buy"><a class="tea-shop" href="/go/thermokanne" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Thermoskanne bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teebecher-320.avif 320w, /bilder/zubehoer/teebecher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teebecher-320.webp 320w, /bilder/zubehoer/teebecher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teebecher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teebecher und Teetasse</span><span class="gear-line">Für eine Tasse unterwegs oder am Tisch.</span><p class="tea-buy"><a class="tea-shop" href="/go/teebecher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Teebecher und Teetasse bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/teefilter-320.avif 320w, /bilder/zubehoer/teefilter-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/teefilter-320.webp 320w, /bilder/zubehoer/teefilter-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/teefilter-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Teefilter</span><span class="gear-line">Nimmt feine Blätter auf, wenn kein Sieb zur Hand ist.</span><p class="tea-buy"><a class="tea-shop" href="/go/teefilter" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Teefilter bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/wasserkocher-320.avif 320w, /bilder/zubehoer/wasserkocher-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/wasserkocher-320.webp 320w, /bilder/zubehoer/wasserkocher-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/wasserkocher-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><a class="gear-name" href="/blog/wasserkocher-fuer-tee">Wasserkocher</a><span class="gear-line">Stellt das Wasser auf eine gewählte Temperatur.</span><p class="tea-buy"><a class="tea-shop" href="/go/wasserkocher" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Wasserkocher bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/waage-320.avif 320w, /bilder/zubehoer/waage-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/waage-320.webp 320w, /bilder/zubehoer/waage-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/waage-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><span class="gear-name">Waage</span><span class="gear-line">Wiegt lose Blätter in Schritten von 0,1 g.</span><p class="tea-buy"><a class="tea-shop" href="/go/waage" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Waage bei Amazon kaufen">Hier kaufen</a></p></div></article>
+          <article class="gear-card"><span class="gear-photo"><picture><source type="image/avif" srcset="/bilder/zubehoer/bambusbesen-320.avif 320w, /bilder/zubehoer/bambusbesen-640.avif 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><source type="image/webp" srcset="/bilder/zubehoer/bambusbesen-320.webp 320w, /bilder/zubehoer/bambusbesen-640.webp 640w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"><img src="/bilder/zubehoer/bambusbesen-320.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></picture></span><div class="gear-body"><a class="gear-name" href="/blog/matcha-starterset">Bambusbesen</a><span class="gear-line">Rührt Matcha in der Schale an.</span><p class="tea-buy"><a class="tea-shop" href="/go/bambusbesen" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Bambusbesen bei Amazon kaufen">Hier kaufen</a></p></div></article>
         </div>
-        <details class="photo-credits" id="bildnachweis-zubehoer"><summary>Bildnachweis</summary><ul><li>Teesieb: <a href="https://www.pexels.com/photo/close-up-photograph-of-a-tea-infuser-4780859/" rel="noopener noreferrer">Lucas Oliveira</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teekanne: <a href="https://www.pexels.com/photo/close-up-of-kettle-8640382/" rel="noopener noreferrer">Misa S.</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Thermoskanne: <a href="https://www.pexels.com/photo/person-holding-stainless-steel-vacuum-flask-7879984/" rel="noopener noreferrer">Tima Miroshnichenko</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teebecher und Teetasse: <a href="https://www.pexels.com/photo/green-tea-in-white-ceramic-cup-12338992/" rel="noopener noreferrer">Cihan Yüce</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teefilter: <a href="https://www.pexels.com/photo/close-up-of-a-silver-kitchen-sieve-20558794/" rel="noopener noreferrer">Olga Kovalski</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Wasserkocher: <a href="https://www.pexels.com/photo/stylish-black-electric-kettle-on-marble-surface-30946793/" rel="noopener noreferrer">Mohammad abasi</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Waage: <a href="https://www.pexels.com/photo/close-up-of-weighing-coffee-beans-12176062/" rel="noopener noreferrer">Cihan Yüce</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Bambusbesen: <a href="https://www.pexels.com/photo/bamboo-whisk-in-close-up-photography-8329648/" rel="noopener noreferrer">Anna Pou</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li></ul></details>
+        <details class="photo-credits" id="bildnachweis-zubehoer"><summary>Bildnachweis</summary><ul><li>Teesieb: <a href="https://www.pexels.com/photo/close-up-photograph-of-a-tea-infuser-4780859/" rel="noopener noreferrer">Lucas Oliveira</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teekanne: <a href="https://www.pexels.com/photo/close-up-of-kettle-8640382/" rel="noopener noreferrer">Misa S.</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Thermoskanne: <a href="https://www.pexels.com/photo/person-holding-stainless-steel-vacuum-flask-7879984/" rel="noopener noreferrer">Tima Miroshnichenko</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teebecher und Teetasse: <a href="https://www.pexels.com/photo/green-tea-in-white-ceramic-cup-12338992/" rel="noopener noreferrer">Cihan Yüce</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Teefilter: <a href="https://www.pexels.com/photo/close-up-of-a-silver-kitchen-sieve-20558794/" rel="noopener noreferrer">Olga Kovalski</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Wasserkocher: <a href="https://www.pexels.com/photo/stylish-black-electric-kettle-on-marble-surface-30946793/" rel="noopener noreferrer">Mohammad abasi</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Waage: <a href="https://www.pexels.com/photo/black-and-gray-digital-device-10009678/" rel="noopener noreferrer">Bimbim Sindu</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li><li>Bambusbesen: <a href="https://www.pexels.com/photo/bamboo-whisk-in-close-up-photography-8329648/" rel="noopener noreferrer">Anna Pou</a>, <a href="https://www.pexels.com/license/" rel="noopener noreferrer">Pexels</a></li></ul></details>
       </div>
     </section>
     <!-- /section:zubehoer -->
@@ -1269,18 +1269,18 @@
   <!-- chrome:footer -->
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="logo" href="/" aria-label="Teelotse, zur Startseite">
+      <div class="footer-row">
+        <a class="logo" href="/" aria-label="Teelotse, zur Startseite">
         <!-- teelotse-wortmarke -->
       </a>
-      <div class="footer-copy">
-        <p class="footer-affiliate" id="affiliate-hinweis">Keine medizinische Beratung. „Hier kaufen“-Links sind Affiliate-Links (Amazon-Partnerprogramm): Bei einem Kauf erhalten wir ggf. eine Provision, der Preis bleibt gleich.</p>
-      </div>
-      <nav aria-label="Rechtliches">
+        <nav aria-label="Rechtliches">
         <a href="/impressum">Impressum</a>
         <a href="/datenschutz">Datenschutz</a>
         <a href="/ueber-uns">Über uns</a>
         <a href="/kontakt">Kontakt</a>
       </nav>
+      </div>
+      <p class="footer-affiliate" id="affiliate-hinweis">Keine medizinische Beratung. Kauf-Links sind Amazon-Partnerlinks, bei einem Kauf erhalten wir ggf. eine Provision.</p>
     </div>
   </footer>
   <!-- /chrome:footer -->
