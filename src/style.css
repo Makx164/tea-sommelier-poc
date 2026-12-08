@@ -108,6 +108,10 @@ body {
 
 main { flex: 1; }
 
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 h1, h2, h3, legend {
   font-family: Fraunces, Georgia, "Times New Roman", serif;
   font-weight: 700;
@@ -386,18 +390,26 @@ a { color: var(--teeblatt); }
   font-size: 1rem;
   line-height: 1.05;
   letter-spacing: 0;
-  margin: 0 0 1.35rem;
+  margin: 0 0 0.85rem;
   color: #fff;
 }
 
-.hero-line { display: block; font-style: normal; font-weight: 560; }
+.hero-line { display: block; font-style: normal; font-weight: 560; white-space: nowrap; }
 .hero-line-quiet,
 .hero-line-tea {
-  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 8.2vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -1.4px;
 }
-.hero-line-tea { font-size: clamp(2.35rem, 5vw, 4.5rem); }
+.hero-sub {
+  margin: 0 0 1.35rem;
+  max-width: 34ch;
+  text-wrap: balance;
+  color: rgba(255, 252, 245, 0.92);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
 .hero-find,
 .hero-moment,
 .hero-taste,
@@ -439,7 +451,7 @@ a { color: var(--teeblatt); }
   position: relative;
   z-index: 1;
   display: block;
-  width: min(100%, 630px);
+  width: min(100%, 520px);
 }
 .hero-art img {
   width: 100%;
@@ -475,8 +487,9 @@ a { color: var(--teeblatt); }
 .hero-scroll:hover { color: #fff; }
 
 .hero .btn-pill {
-  min-height: 0;
-  padding: 0.85rem 1.45rem;
+  min-height: 56px;
+  height: 56px;
+  padding: 0 1.45rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
   font-size: 0.95rem;
@@ -540,7 +553,7 @@ a { color: var(--teeblatt); }
   z-index: 1;
   background: linear-gradient(180deg, #F4F0E6 0%, #E7EEE2 18%, #E3EBDE 100%);
   padding-bottom: 6.2rem;
-  margin-bottom: -2.5rem;
+  margin-bottom: 0;
 }
 #create {
   z-index: 2;
@@ -549,7 +562,7 @@ a { color: var(--teeblatt); }
   border-radius: 50% 50% 0 0 / 2.6rem 2.6rem 0 0;
   padding-top: 5.4rem;
   padding-bottom: 6.4rem;
-  margin-bottom: -2.5rem;
+  margin-bottom: 0;
 }
 #zubehoer {
   z-index: 3;
@@ -557,7 +570,7 @@ a { color: var(--teeblatt); }
   border-radius: 50% 50% 0 0 / 2.4rem 2.4rem 0 0;
   padding-top: 5.2rem;
   padding-bottom: 6rem;
-  margin-bottom: -2rem;
+  margin-bottom: 0;
 }
 
 main:not(:has(.hero)) #finden,
@@ -584,6 +597,90 @@ main:not(:has(.hero)) #entdecken {
 }
 #create .eyebrow { color: #E4E8E1; }
 #create .soon { border-color: var(--creme); }
+
+.create-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.15rem;
+}
+.create-head .area-title,
+.create-head .soon { margin: 0; }
+
+main:not(:has(.hero)) .home-only { display: none; }
+
+main:not(:has(.hero)):has(#create) {
+  display: flex;
+  flex-direction: column;
+}
+main:not(:has(.hero)) #create {
+  flex: 1;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+main:has(.hero) #finden,
+main:has(.hero) #entdecken,
+main:has(.hero) #zubehoer,
+main:has(.hero) #blog {
+  margin-bottom: 0;
+  border-radius: 0;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+main:has(.hero) #create {
+  margin-bottom: 0;
+  border-radius: 0;
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+main:has(.hero) #create .create-head { flex-wrap: nowrap; }
+main:has(.hero) #entdecken .discover-list:not([data-list="fokus"]),
+main:has(.hero) #entdecken .discover-list > h3,
+main:has(.hero) #entdecken .discover-rest,
+main:has(.hero) #entdecken .discover-toggle,
+main:has(.hero) #entdecken .photo-credits,
+main:has(.hero) #zubehoer .photo-credits,
+main:has(.hero) #entdecken .discover-list .tea-card:nth-child(n+4),
+main:has(.hero) #zubehoer .gear-card:nth-child(n+4),
+main:has(.hero) #blog .blog-card:nth-child(n+4) {
+  display: none;
+}
+
+[id^="liste-"] { scroll-margin-top: 6.5rem; }
+
+.occasion-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+}
+.occasion-pills a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.95rem;
+  border: 1.5px solid var(--linie);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--tinte);
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.occasion-pills a:hover {
+  border-color: var(--teeblatt);
+  color: var(--teeblatt);
+}
+.section-more { margin: 1.15rem 0 0; }
+.section-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.section-more a:hover { text-decoration: underline; }
 #create .mixer-side,
 #create .mixer-side h3,
 #create .mixer-side .hint,
@@ -600,6 +697,7 @@ main:not(:has(.hero)) #entdecken {
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem 0.55rem;
   list-style: none;
   margin: 0;
@@ -607,7 +705,13 @@ main:not(:has(.hero)) #entdecken {
   font-size: 0.92rem;
 }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: 0.55rem; color: var(--muted); }
-.crumbs a { color: var(--teeblatt); font-weight: 650; }
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teeblatt);
+  font-weight: 650;
+}
 
 .blog-list {
   display: grid;
@@ -678,6 +782,7 @@ main:has(#blog):not(:has(.hero)) #blog .wrap {
   font-size: clamp(1.7rem, 2.4vw, 2.35rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 #blog .blog-card:has(.blog-card-media) .draft-flag {
@@ -698,6 +803,7 @@ main:has(#blog):not(:has(.hero)) #blog .wrap {
   font-size: clamp(1.55rem, 3vw, 2.05rem);
   line-height: 1.2;
   margin: 0.35rem 0 0.7rem;
+  text-wrap: balance;
 }
 .blog-card p:last-child {
   margin: 0;
@@ -1046,7 +1152,12 @@ legend {
   padding-left: 1.1rem;
 }
 
-.photo-credits a { color: var(--muted); }
+.photo-credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+}
 
 .photo-credit-link {
   margin: 0.85rem 0 0;
@@ -1147,6 +1258,7 @@ legend {
 .gear-grid {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   align-items: stretch;
 }
@@ -1184,16 +1296,34 @@ legend {
 }
 .gear-card {
   display: flex;
-  flex: 1 1 18rem;
+  flex: 0 0 100%;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
   height: auto;
-  min-width: min(100%, 16rem);
+  min-width: 0;
   background: var(--paper);
   border: 1px solid var(--linie);
   border-radius: 18px;
   overflow: hidden;
   color: inherit;
   text-decoration: none;
+}
+
+@media (min-width: 740px) {
+  .gear-card {
+    flex-basis: calc((100% - 1rem) / 2);
+    width: calc((100% - 1rem) / 2);
+    max-width: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1060px) {
+  .gear-card {
+    flex-basis: calc((100% - 2rem) / 3);
+    width: calc((100% - 2rem) / 3);
+    max-width: calc((100% - 2rem) / 3);
+  }
 }
 
 .gear-card:hover,
@@ -1250,6 +1380,9 @@ a.gear-name {
 }
 
 .gear-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 680;
   letter-spacing: -0.01em;
 }
@@ -1257,6 +1390,7 @@ a.gear-name {
 .gear-line {
   color: var(--muted);
   line-height: 1.45;
+  min-height: calc(1.45em * 2);
 }
 
 .tea-card { position: relative; }
@@ -1665,6 +1799,8 @@ p.tea-buy { margin-bottom: 0; }
 }
 
 .prose { max-width: 42rem; }
+.page-read .prose { padding-top: 88px; }
+.page-read .prose h1 { margin: 0 0 28px; }
 .prose h1 { margin-top: 0.2rem; font-size: clamp(2.4rem, 6vw, 4rem); }
 .prose h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-top: 1.9rem; }
 .prose h3 { margin-top: 1.35rem; }
@@ -1771,6 +1907,8 @@ address.contact {
 }
 
 .footer {
+  position: relative;
+  z-index: 5;
   border-top: 1px solid var(--linie);
   padding: 1.15rem 0 1.25rem;
   color: #5A605C;
@@ -1866,6 +2004,49 @@ address.contact {
 }
 
 @media (max-width: 699px) {
+  .page-read .prose { padding-top: 56px; }
+  main:has(.hero) #finden,
+  main:has(.hero) #entdecken,
+  main:has(.hero) #zubehoer,
+  main:has(.hero) #blog {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  main:has(.hero) #entdecken .discover-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    padding-inline: 20px;
+  }
+  main:has(.hero) #entdecken .discover-grid > .tea-card {
+    flex: 0 0 80vw;
+    width: 80vw;
+    max-width: 80vw;
+    scroll-snap-align: start;
+  }
+  main:has(.hero) #zubehoer .gear-grid,
+  main:has(.hero) #blog .blog-list:has(.blog-card-media) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.15rem;
+    padding-bottom: 0.35rem;
+  }
+  main:has(.hero) #zubehoer .gear-card,
+  main:has(.hero) #blog .blog-card:has(.blog-card-media) {
+    flex: 0 0 82%;
+    width: 82%;
+    height: auto;
+    scroll-snap-align: start;
+  }
   .nav-burger { display: inline-flex; }
   .nav-fold[open] + .nav-panel {
     display: flex;
@@ -1928,6 +2109,7 @@ address.contact {
   }
   .hero-art::before { width: 112%; }
   .hero-copy { text-align: center; }
+  .hero-sub { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .hero-title { margin-bottom: 0.85rem; }
   .hero-scroll { margin-top: 0; }

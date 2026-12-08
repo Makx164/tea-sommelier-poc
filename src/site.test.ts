@@ -80,7 +80,7 @@ describe('Einblendung', () => {
 });
 
 describe('Hero', () => {
-  it('setzt die dunkle Zeile mit Tasse, ohne Kicker, Unterzeile und Ecken-Labels', () => {
+  it('setzt die drei Hero-Zeilen, die deutsche Unterzeile und die Tasse', () => {
     expect(h1Count(indexHtml)).toBe(1);
     const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero"'), indexHtml.indexOf('id="finden"'));
     expect(hero).toContain('id="hero-title"');
@@ -106,7 +106,10 @@ describe('Hero', () => {
     expect(css).toContain('scroll-behavior: smooth');
     expect(css).toContain('scroll-behavior: auto');
     expect(css).not.toContain('.hero-line-moment');
+    expect(hero).toContain('class="hero-sub"');
+    expect(hero).toContain('Der passende Tee für deinen Moment – in drei Schritten, ohne Konto.');
     expect(hero).toContain('href="#entdecken">Entdecken</a>');
+    expect(hero).toContain('520px');
     expect(hero).toContain('/hero/tasse-kirschbluete-1288.avif');
     expect(hero).toContain('/hero/tasse-kirschbluete-1288.webp');
     expect(hero).toContain('/hero/tasse-kirschbluete-1288.png');
