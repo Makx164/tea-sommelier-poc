@@ -403,7 +403,8 @@ a { color: var(--teeblatt); }
 }
 .hero-sub {
   margin: 0 0 1.35rem;
-  max-width: 28rem;
+  max-width: 34ch;
+  text-wrap: balance;
   color: rgba(255, 252, 245, 0.92);
   font-family: var(--sans);
   font-size: 1.125rem;
@@ -1255,22 +1256,15 @@ legend {
 }
 
 .gear-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   align-items: stretch;
 }
 
 #blog .blog-card:has(.blog-card-media) {
   min-width: 0;
-}
-
-@media (min-width: 740px) {
-  .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1060px) {
-  .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 740px) and (max-width: 1059px) {
@@ -1302,8 +1296,11 @@ legend {
 }
 .gear-card {
   display: flex;
+  flex: 0 0 100%;
   flex-direction: column;
-  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
   min-width: 0;
   background: var(--paper);
   border: 1px solid var(--linie);
@@ -1311,6 +1308,22 @@ legend {
   overflow: hidden;
   color: inherit;
   text-decoration: none;
+}
+
+@media (min-width: 740px) {
+  .gear-card {
+    flex-basis: calc((100% - 1rem) / 2);
+    width: calc((100% - 1rem) / 2);
+    max-width: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1060px) {
+  .gear-card {
+    flex-basis: calc((100% - 2rem) / 3);
+    width: calc((100% - 2rem) / 3);
+    max-width: calc((100% - 2rem) / 3);
+  }
 }
 
 .gear-card:hover,
@@ -1998,6 +2011,24 @@ address.contact {
   main:has(.hero) #blog {
     padding-top: 64px;
     padding-bottom: 64px;
+  }
+  main:has(.hero) #entdecken .discover-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    padding-inline: 20px;
+  }
+  main:has(.hero) #entdecken .discover-grid > .tea-card {
+    flex: 0 0 80vw;
+    width: 80vw;
+    max-width: 80vw;
+    scroll-snap-align: start;
   }
   main:has(.hero) #zubehoer .gear-grid,
   main:has(.hero) #blog .blog-list:has(.blog-card-media) {
