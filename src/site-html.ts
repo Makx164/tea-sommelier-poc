@@ -593,11 +593,30 @@ Sitemap: ${SITE}/sitemap.xml
 `;
 }
 
+const LLMS_PAGES: readonly { label: string; path: string; line?: string }[] = [
+  { label: 'Start', path: '/', line: 'Tee nach Moment, Geschmack und Koffein, dazu Listen, Zubehör und Blog.' },
+  { label: 'Finden', path: '/finden', line: 'Ein bis drei Sorten aus Moment, Geschmack und Koffein.' },
+  { label: 'Entdecken', path: '/entdecken', line: 'Dieselben Tees in Listen nach Anlass.' },
+  { label: 'Create', path: '/create' },
+  { label: 'Zubehör', path: '/zubehoer', line: 'Kanne, Sieb, Wasserkocher und weiteres Gerät, Shop-Links als Werbung.' },
+  { label: 'Blog', path: '/blog', line: 'Ratgeber zu Zubereitung, Sorten und Zubehör.' },
+  { label: 'Über uns', path: '/ueber-uns', line: 'Wer die Seite führt und wie die Empfehlungen entstehen.' },
+  { label: 'Impressum', path: '/impressum' },
+  { label: 'Datenschutz', path: '/datenschutz' },
+  { label: 'Kontakt', path: '/kontakt', line: 'E-Mail für Fragen zur Website.' },
+];
+
+function llmsLink(label: string, path: string, line?: string): string {
+  const item = `- [${label}](${SITE}${path})`;
+  return line ? `${item}: ${line}` : item;
+}
+
 export function renderLlms(posts: readonly Post[] = []): string {
   const articles = visiblePosts(posts, false)
-    .map((post) => `- [${post.title}](${SITE}/blog/${post.slug})`)
+    .map((post) => llmsLink(post.title, `/blog/${post.slug}`, post.description))
     .join('\n');
   const articleBlock = articles.length > 0 ? `\n## Beiträge\n\n${articles}\n` : '';
+  const pages = LLMS_PAGES.map((page) => llmsLink(page.label, page.path, page.line)).join('\n');
   return `# Teelotse
 
 Teelotse ist eine Website für Tee nach Moment, Geschmack und Koffein. Sie schlägt aus einem festen Satz gängiger Tees ein bis drei Sorten vor und listet Tees nach Anlass. Create ist eine Vorschau zum Zusammenstellen, noch ohne Bestellung. Zubehör verlinkt auf Shop-Suchen und ist als Werbung gekennzeichnet. Es gibt keine eigenen Produkte. Die Texte bleiben bei Geschmack, Aroma, Temperatur, Moment, Herkunft und Zubereitung.
@@ -616,15 +635,6 @@ Wofür Teelotse nicht gedacht ist: keine Beratung zu Gesundheit und keine Heilau
 
 ## Seiten
 
-- [Start](${SITE}/)
-- [Finden](${SITE}/finden)
-- [Entdecken](${SITE}/entdecken)
-- [Create](${SITE}/create)
-- [Zubehör](${SITE}/zubehoer)
-- [Blog](${SITE}/blog)
-- [Über uns](${SITE}/ueber-uns)
-- [Impressum](${SITE}/impressum)
-- [Datenschutz](${SITE}/datenschutz)
-- [Kontakt](${SITE}/kontakt)
+${pages}
 ${articleBlock}`;
 }
