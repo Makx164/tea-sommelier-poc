@@ -1910,7 +1910,7 @@ address.contact {
   position: relative;
   z-index: 5;
   border-top: 1px solid var(--linie);
-  padding: 1.15rem 0 1.25rem;
+  padding: 0.35rem 0 0.7rem;
   color: #5A605C;
   font-size: 0.82rem;
   line-height: 1.4;
@@ -1918,43 +1918,61 @@ address.contact {
 }
 
 .footer-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  align-items: start;
-  row-gap: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 0.1rem;
   min-width: 0;
 }
-.footer-row { display: contents; }
-.footer .logo { grid-row: 1; }
-.footer-affiliate { grid-row: 2; }
-.footer nav {
+.footer-row {
   display: flex;
   flex-wrap: wrap;
-  grid-row: 3;
-  gap: 0.25rem 1.125rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0;
+  min-width: 0;
+}
+.footer .logo {
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
   max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+}
+.footer nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.15rem;
+  row-gap: 0;
+  min-width: min(100%, 20rem);
   margin: 0;
   padding: 0;
 }
 .footer nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  margin-block: -0.85rem;
-  padding-inline: 0;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.55rem;
 }
 .footer p {
   margin: 0;
   max-width: none;
-  line-height: 1.4;
+  line-height: 1.35;
   overflow-wrap: break-word;
 }
 .footer-affiliate {
   margin: 0;
-  color: #5A605C;
-  font-size: 0.82rem;
-  line-height: 1.4;
+  color: #8A908C;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.35;
 }
 .footer a:not(.logo) {
   color: #5A605C;
@@ -1968,35 +1986,7 @@ address.contact {
 .footer a:not(.logo):focus-visible {
   text-decoration: underline;
 }
-.footer .logo {
-  align-items: flex-end;
-  box-sizing: border-box;
-  max-width: 100%;
-  min-height: 2.75rem;
-  margin-top: calc(1.55rem - 2.75rem);
-  padding-top: calc(2.75rem - 1.55rem);
-}
 .footer .logo-mark { height: 1.55rem; width: auto; max-width: 100%; }
-
-@media (min-width: 760px) {
-  .footer { padding: 1.375rem 0; }
-  .footer-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1.5rem;
-    row-gap: 0.1rem;
-    align-items: end;
-  }
-  .footer .logo { grid-column: 1; grid-row: 1; }
-  .footer-affiliate { grid-column: 1; grid-row: 2; }
-  .footer nav {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: end;
-    flex-wrap: nowrap;
-    gap: 0.15rem 0.35rem;
-  }
-  .footer nav a { padding-inline: 0.15rem; }
-}
 
 @media (min-width: 560px) {
   .bar, .wrap { width: min(1120px, calc(100% - 2.5rem)); }

@@ -39,7 +39,7 @@ export function accessoryCardsHtml(): string {
     const title = guide
       ? `<a class="gear-name" href="${escapeHtml(guide)}">${name}</a>`
       : `<span class="gear-name">${name}</span>`;
-    const buy = `<p class="tea-buy"><a class="tea-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="${name} bei Amazon kaufen">Hier kaufen</a></p>`;
+    const buy = `<p class="tea-buy"><a class="tea-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hier kaufen: ${name}">Hier kaufen</a></p>`;
     return `          <article class="gear-card">${photo}<div class="gear-body">${title}<span class="gear-line">${escapeHtml(item.line)}</span>${buy}</div></article>`;
   });
   return `<div class="gear-grid">\n${cards.join('\n')}\n        </div>`;
