@@ -128,20 +128,20 @@ export function dailyLockup(mark: DayMark): string {
   return `<p class="daily-lockup"><span>Daily</span>${dayMarkSvg(mark)}</p>`;
 }
 
-function picture(blend: DailyBlend, eager: boolean): string {
-  const loading = eager ? 'eager' : 'lazy';
-  const priority = eager ? ' fetchpriority="high"' : '';
+function picture(blend: DailyBlend, options: { eager: boolean; priority?: boolean; sizes: string }): string {
+  const loading = options.eager ? 'eager' : 'lazy';
+  const priority = options.priority ? ' fetchpriority="high"' : '';
   return `<picture>
-              <source type="image/avif" srcset="${blend.image.base}-640.avif 800w, ${blend.image.base}-1280.avif 1600w" sizes="(min-width: 960px) 42vw, 92vw">
-              <source type="image/webp" srcset="${blend.image.base}-640.webp 800w, ${blend.image.base}-1280.webp 1600w" sizes="(min-width: 960px) 42vw, 92vw">
+              <source type="image/avif" srcset="${blend.image.base}-640.avif 800w, ${blend.image.base}-1280.avif 1600w" sizes="${options.sizes}">
+              <source type="image/webp" srcset="${blend.image.base}-640.webp 800w, ${blend.image.base}-1280.webp 1600w" sizes="${options.sizes}">
               <img src="${blend.image.base}-1280.webp" alt="${blend.image.alt}" width="${blend.image.width}" height="${blend.image.height}" loading="${loading}" decoding="async"${priority}>
             </picture>`;
 }
 
-export function blendCardHtml(blend: DailyBlend): string {
+export function blendCardHtml(blend: DailyBlend, options: { eager?: boolean; priority?: boolean } = {}): string {
   return `<a class="daily-card daily-card-${blend.tone}" href="${blend.path}">
           <div class="daily-card-media">
-            ${picture(blend, false)}
+            ${picture(blend, { eager: options.eager ?? true, priority: options.priority ?? false, sizes: '(min-width: 861px) 31vw, 92vw' })}
           </div>
           <div class="daily-card-copy">
             ${dailyLockup(blend.mark)}
@@ -197,7 +197,9 @@ function routineBotanicalsSvg(): string {
 }
 
 export function homeDailyHtml(): string {
-  const cards = DAILY_BLENDS.map((blend) => blendCardHtml(blend)).join('\n        ');
+  const cards = DAILY_BLENDS.map((blend, index) => blendCardHtml(blend, { eager: true, priority: index === 0 })).join(
+    '\n        ',
+  );
   return `<section class="hero daily-hero" aria-labelledby="hero-title">
       <div class="daily-hero-stage">
         ${heroFrameSvg()}
@@ -245,10 +247,23 @@ export function homeDailyHtml(): string {
     </section>`;
 }
 
+export function sunriseSvg(): string {
+  return `<svg class="daily-sunrise" viewBox="0 0 36 18" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#4A5A4E" stroke-width="1.1" stroke-linecap="round">
+              <path d="M4 14.2h28"/>
+              <path d="M12 14.2a6 6 0 0 1 12 0"/>
+              <path d="M18 6.6V4.8M13.6 7.6 12.6 6.3M22.4 7.6 23.4 6.3M9.6 10.4 8.2 9.6M26.4 10.4 27.8 9.6"/>
+            </g>
+          </svg>`;
+}
+
 export function blendPageMain(blend: DailyBlend): string {
   const rows = blend.ingredients
     .map((item) => `<li><span>${item.grams}</span> ${item.name}</li>`)
-    .join('\n            ');
+    .join('\n              ');
+  const others = DAILY_BLENDS.filter((item) => item.id !== blend.id)
+    .map((item) => blendCardHtml(item, { eager: false }))
+    .join('\n          ');
   return `<article class="daily-page daily-page-${blend.tone}">
       <div class="wrap">
         <a class="daily-back" href="/">
@@ -258,31 +273,43 @@ export function blendPageMain(blend: DailyBlend): string {
       </div>
       <div class="wrap daily-page-hero">
         <figure class="daily-page-figure">
-          ${picture(blend, true)}
+          ${picture(blend, { eager: true, priority: true, sizes: '(min-width: 960px) 48vw, 92vw' })}
         </figure>
         <div class="daily-page-copy">
           ${dailyLockup(blend.mark)}
           <h1>${blend.name}</h1>
           <p class="daily-brew">${blend.brew}</p>
           <p class="daily-caffeine">${blend.caffeineNote}</p>
-          <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
+          <div class="daily-cart-actions">
+            <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
+            <a class="daily-go-cart" href="/warenkorb" data-go-cart hidden>Zum Warenkorb</a>
+            <p class="visually-hidden" role="status" aria-live="polite" data-cart-status></p>
+          </div>
         </div>
       </div>
-      <div class="wrap daily-page-inner">
-        <section aria-labelledby="zutaten-titel">
+      <div class="wrap daily-page-details">
+        <section class="daily-detail-card" aria-labelledby="zutaten-titel">
           <h2 id="zutaten-titel">Zutaten je 100 g</h2>
           <ul class="daily-ingredients">
-            ${rows}
+              ${rows}
           </ul>
         </section>
-        <section aria-labelledby="idee-titel">
-          <h2 id="idee-titel">Gedanke hinter der Mischung</h2>
-          <p>${blend.idea}</p>
-        </section>
-        <section aria-labelledby="portraet-titel">
-          <h2 id="portraet-titel">Kräuter- und Aromaporträt</h2>
-          <p>${blend.portrait}</p>
-        </section>
+        <div class="daily-detail-stack">
+          <section class="daily-detail-card" aria-labelledby="idee-titel">
+            <h2 id="idee-titel">Gedanke hinter der Mischung</h2>
+            <p>${blend.idea}</p>
+          </section>
+          <section class="daily-detail-card" aria-labelledby="portraet-titel">
+            <h2 id="portraet-titel">Kräuter- und Aromaporträt</h2>
+            <p>${blend.portrait}</p>
+          </section>
+        </div>
       </div>
+      <section class="wrap daily-more" aria-labelledby="weitere-sorten-titel">
+        <h2 id="weitere-sorten-titel" class="daily-more-title">Weitere Sorten der Daily Line</h2>
+        <div class="daily-more-grid">
+          ${others}
+        </div>
+      </section>
     </article>`;
 }

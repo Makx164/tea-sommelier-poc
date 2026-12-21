@@ -1,15 +1,44 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { addToCart, cartCount, clearCart, namedCart, readCart, setCartQty } from './cart';
 import { handleCheckout, handleStripeWebhook } from './checkout-handler';
 import { FORBIDDEN_COPY, visibleTextFromHtml } from './copy-guard';
 import { AFFILIATE_NOTE } from './types';
-import { DAILY_BLENDS } from './daily-line';
-import { PRICE_LABEL, SHOP_PRODUCTS, shopMode } from './shop-config';
+import { DAILY_BLENDS, homeDailyHtml } from './daily-line';
+import { CART_STORAGE_KEY, PRICE_LABEL, SHOP_PRODUCTS, shopMode } from './shop-config';
 import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 
 const indexHtml = readFileSync('index.html', 'utf8');
 
+function withMemoryStorage(): Map<string, string> {
+  const store = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, String(value));
+      },
+      removeItem: (key: string) => {
+        store.delete(key);
+      },
+      clear: () => {
+        store.clear();
+      },
+    },
+  });
+  return store;
+}
+
+afterEach(() => {
+  delete (globalThis as Record<string, unknown>).localStorage;
+});
+
 describe('Daily Line Shop', () => {
+  it('hält index.html synchron mit homeDailyHtml()', () => {
+    expect(indexHtml).toContain(homeDailyHtml());
+  });
+
   it('steht im Vorschaumodus mit Platzhalterpreisen', () => {
     expect(shopMode).toBe('preview');
     expect(PRICE_LABEL).toBe('Preis folgt');
@@ -23,7 +52,7 @@ describe('Daily Line Shop', () => {
     expect(readFileSync('src/shop-config.ts', 'utf8')).toContain('shopMode: ShopMode = \'preview\'');
   });
 
-  it('zeigt die drei QR-Zielseiten mit Zutaten, Zubereitung und ohne Zahlungsfelder', () => {
+  it('zeigt die drei QR-Zielseiten mit Zutaten, Zubereitung, eigenen Share-Bildern und Querverweisen', () => {
     const first = DAILY_BLENDS[0]!;
     expect(first.ingredients.map((item) => `${item.grams} ${item.name}`)).toEqual([
       '55 g Sencha',
@@ -43,10 +72,19 @@ describe('Daily Line Shop', () => {
       });
       expect(html, blend.id).toBeTruthy();
       expect(html, blend.id).toContain(`<link rel="canonical" href="https://teelotse.de${blend.path}">`);
+      expect(html, blend.id).toContain(`property="og:image" content="https://teelotse.de${blend.image.base}-1280.webp"`);
+      expect(html, blend.id).toContain('BreadcrumbList');
       expect(html, blend.id).toContain(blend.name);
       expect(html, blend.id).toContain('Zutaten je 100 g');
       expect(html, blend.id).toContain(blend.caffeineNote);
       expect(html, blend.id).toContain('In den Warenkorb');
+      expect(html, blend.id).toContain('aria-live="polite"');
+      expect(html, blend.id).toContain('Weitere Sorten der Daily Line');
+      for (const sibling of DAILY_BLENDS) {
+        if (sibling.id !== blend.id) {
+          expect(html, `${blend.id} -> ${sibling.id}`).toContain(`href="${sibling.path}"`);
+        }
+      }
       expect(html, blend.id).not.toContain('Preis folgt');
       expect(html, blend.id).not.toContain('Vorschau');
       expect(html, blend.id).toContain('class="daily-back"');
@@ -81,6 +119,8 @@ describe('Daily Line Shop', () => {
       scriptHref: '/src/main.ts',
     });
     expect(cart).toContain('action="/api/checkout"');
+    expect(cart).toContain('href="/warenkorb" aria-current="page"');
+    expect(cart).toContain('Weiter stöbern');
     expect(cart).not.toContain('Vorschaumodus');
     expect(cart).not.toContain('Preis folgt');
     expect(cart).toContain('Zu den Sorten');
@@ -92,6 +132,38 @@ describe('Daily Line Shop', () => {
     expect(thanks).toContain('data-demo-thanks');
     expect(indexHtml).toContain('data-cart-count');
     expect(readFileSync('impressum.html', 'utf8')).toContain('data-cart-count');
+  });
+
+  it('bereinigt, begrenzt und leert den Warenkorb zuverlässig', () => {
+    const store = withMemoryStorage();
+    store.set(
+      CART_STORAGE_KEY,
+      JSON.stringify([
+        { id: 'first-light', qty: 2 },
+        { id: 'first-light', qty: 3 },
+        { id: 'ungueltig', qty: 4 },
+        { id: 'slow-down', qty: 150 },
+        { id: 'midday-pause', qty: -2 },
+      ]),
+    );
+    expect(readCart()).toEqual([
+      { id: 'first-light', qty: 5 },
+      { id: 'slow-down', qty: 99 },
+    ]);
+    expect(cartCount()).toBe(104);
+
+    addToCart('first-light', 200);
+    expect(readCart().find((line) => line.id === 'first-light')?.qty).toBe(99);
+
+    setCartQty('slow-down', 200);
+    expect(readCart().find((line) => line.id === 'slow-down')?.qty).toBe(99);
+
+    setCartQty('slow-down', 0);
+    expect(readCart()).toEqual([{ id: 'first-light', qty: 99 }]);
+    expect(namedCart()[0]?.path).toBe('/tee/first-light');
+
+    clearCart();
+    expect(readCart()).toEqual([]);
   });
 
   it('leitet die Vorschau-Kasse auf die Demo-Danke-Seite und lässt den Webhook aus', async () => {

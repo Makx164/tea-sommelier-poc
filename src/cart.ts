@@ -2,20 +2,28 @@ import { CART_STORAGE_KEY, isProductId, productById, type ProductId } from './sh
 
 export type CartLine = { id: ProductId; qty: number };
 
+const MAX_QTY = 99;
+
+function clampQty(qty: number): number {
+  if (!Number.isFinite(qty)) return 1;
+  return Math.min(MAX_QTY, Math.max(1, Math.floor(qty)));
+}
+
 export function readCart(): CartLine[] {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
-    const lines: CartLine[] = [];
+    const totals = new Map<ProductId, number>();
     for (const item of parsed) {
       if (!item || typeof item !== 'object') continue;
       const id = 'id' in item ? String(item.id) : '';
       const qty = 'qty' in item ? Number(item.qty) : 0;
       if (!isProductId(id) || !Number.isFinite(qty) || qty < 1) continue;
-      lines.push({ id, qty: Math.min(99, Math.floor(qty)) });
+      const next = Math.min(MAX_QTY, (totals.get(id) ?? 0) + Math.floor(qty));
+      totals.set(id, next);
     }
-    return lines;
+    return [...totals.entries()].map(([id, qty]) => ({ id, qty }));
   } catch {
     return [];
   }
@@ -29,22 +37,32 @@ export function writeCart(lines: readonly CartLine[]): void {
   }
 }
 
+export function clearCart(): void {
+  try {
+    localStorage.removeItem(CART_STORAGE_KEY);
+  } catch {
+    /* Privater Modus kann den Speicher sperren. Die Seite bleibt nutzbar. */
+  }
+}
+
 export function cartCount(lines: readonly CartLine[] = readCart()): number {
   return lines.reduce((sum, line) => sum + line.qty, 0);
 }
 
 export function addToCart(id: ProductId, qty = 1): CartLine[] {
+  const amount = clampQty(qty);
   const lines = readCart();
   const existing = lines.find((line) => line.id === id);
-  if (existing) existing.qty = Math.min(99, existing.qty + qty);
-  else lines.push({ id, qty });
+  if (existing) existing.qty = Math.min(MAX_QTY, existing.qty + amount);
+  else lines.push({ id, qty: amount });
   writeCart(lines);
   return lines;
 }
 
 export function setCartQty(id: ProductId, qty: number): CartLine[] {
+  const bounded = Number.isFinite(qty) ? Math.min(MAX_QTY, Math.floor(qty)) : 0;
   const next = readCart()
-    .map((line) => (line.id === id ? { id, qty: Math.floor(qty) } : line))
+    .map((line) => (line.id === id ? { id, qty: bounded } : line))
     .filter((line) => line.qty > 0);
   writeCart(next);
   return next;
@@ -60,10 +78,19 @@ const THUMBS: Record<ProductId, string> = {
 
 export function namedCart(
   lines: readonly CartLine[] = readCart(),
-): { id: ProductId; name: string; qty: number; priceLabel: string; thumb: string }[] {
+): { id: ProductId; name: string; path: string; qty: number; priceLabel: string; thumb: string }[] {
   return lines.flatMap((line) => {
     const product = productById(line.id);
     if (!product) return [];
-    return [{ id: line.id, name: product.name, qty: line.qty, priceLabel: product.priceLabel, thumb: THUMBS[line.id] }];
+    return [
+      {
+        id: line.id,
+        name: product.name,
+        path: product.path,
+        qty: line.qty,
+        priceLabel: product.priceLabel,
+        thumb: THUMBS[line.id],
+      },
+    ];
   });
 }

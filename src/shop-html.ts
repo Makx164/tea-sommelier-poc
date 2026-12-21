@@ -1,8 +1,6 @@
-import { blendBySlug, blendPageMain, DAILY_BLENDS } from './daily-line';
+import { blendBySlug, blendPageMain, DAILY_BLENDS, sunriseSvg } from './daily-line';
 import { applyBrandHtml } from './brand-html';
-import { pageUrl, renderHead, sliceMarked } from './site-html';
-
-export const CART_LINK = `<a class="cart-link" href="/warenkorb" data-cart-link aria-label="Warenkorb, 0 Artikel">Warenkorb <span class="cart-count" data-cart-count>0</span></a>`;
+import { pageUrl, renderHead, SITE, sliceMarked, type ShareImage } from './site-html';
 
 function escapeHtml(value: string): string {
   return value
@@ -10,6 +8,10 @@ function escapeHtml(value: string): string {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function markCartCurrent(header: string): string {
+  return header.replace('href="/warenkorb"', 'href="/warenkorb" aria-current="page"');
 }
 
 function shopDocument(options: {
@@ -22,10 +24,13 @@ function shopDocument(options: {
   scriptHref: string;
   robots?: string;
   bodyClass?: string;
+  image?: ShareImage;
+  jsonLd?: unknown;
 }): string {
-  const header = sliceMarked(options.sourceHtml, 'chrome:header');
+  const rawHeader = sliceMarked(options.sourceHtml, 'chrome:header');
+  const header = options.path === '/warenkorb' ? markCartCurrent(rawHeader) : rawHeader;
   const footer = sliceMarked(options.sourceHtml, 'chrome:footer');
-  const jsonLd = {
+  const jsonLd = options.jsonLd ?? {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: options.title,
@@ -43,6 +48,7 @@ ${renderHead({
   styleHref: options.styleHref,
   jsonLd,
   robots: options.robots,
+  ...(options.image ? { image: options.image } : {}),
 })}
 </head>
 <body${options.bodyClass ? ` class="${escapeHtml(options.bodyClass)}"` : ''}>
@@ -66,15 +72,46 @@ export function renderBlendDocument(options: {
 }): string | null {
   const blend = blendBySlug(options.slug);
   if (!blend) return null;
+  const title = `${blend.name} – Daily Line – Teelotse`;
+  const description = `${blend.name}: ${blend.idea} ${blend.brew} ${blend.caffeine}.`;
+  const image: ShareImage = {
+    url: `${SITE}${blend.image.base}-1280.webp`,
+    alt: blend.image.alt,
+    width: blend.image.width,
+    height: blend.image.height,
+  };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: pageUrl(blend.path),
+        inLanguage: 'de',
+        isPartOf: { '@type': 'WebSite', name: 'Teelotse', url: `${SITE}/` },
+        primaryImageOfPage: image.url,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Teelotse', item: pageUrl('/') },
+          { '@type': 'ListItem', position: 2, name: blend.name, item: pageUrl(blend.path) },
+        ],
+      },
+    ],
+  };
   return shopDocument({
     sourceHtml: options.sourceHtml,
-    title: `${blend.name} – Daily Line – Teelotse`,
-    description: `${blend.name}: ${blend.idea} ${blend.brew} ${blend.caffeine}.`,
+    title,
+    description,
     path: blend.path,
     main: blendPageMain(blend),
     styleHref: options.styleHref,
     scriptHref: options.scriptHref,
     bodyClass: `daily-body daily-body-${blend.tone}`,
+    image,
+    jsonLd,
   });
 }
 
@@ -101,13 +138,16 @@ export function renderCartDocument(options: {
           <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
         </div>
         <ul class="cart-list" data-cart-list></ul>
-        <div class="cart-summary" data-cart-summary hidden>
-          <p data-cart-sum>0 Artikel</p>
+        <div class="cart-footer" data-cart-footer hidden>
+          <div class="cart-summary" data-cart-summary>
+            <a class="cart-continue" href="/#daily-sorten">Weiter stöbern</a>
+            <p data-cart-sum>0 Artikel</p>
+          </div>
+          <form method="post" action="/api/checkout" data-cart-checkout>
+            <input type="hidden" name="items" data-cart-items value="[]">
+            <button type="submit" class="daily-cart-btn">Zur Kasse</button>
+          </form>
         </div>
-        <form method="post" action="/api/checkout" data-cart-checkout hidden>
-          <input type="hidden" name="items" data-cart-items value="[]">
-          <button type="submit" class="daily-cart-btn">Zur Kasse</button>
-        </form>
         <noscript>
           <p>Die Sorten stehen auf der Startseite.</p>
         </noscript>
@@ -131,11 +171,15 @@ export function renderThanksDocument(options: {
     scriptHref: options.scriptHref,
     bodyClass: 'shop-body',
     main: `<section class="thanks-page" aria-labelledby="thanks-title">
-      <div class="wrap cart-wrap">
+      <div class="wrap thanks-wrap">
+        <div class="thanks-mark" aria-hidden="true">${sunriseSvg()}</div>
         <p class="cart-kicker">Daily Line</p>
         <h1 id="thanks-title">Danke</h1>
         <p class="thanks-lead">Deine Auswahl ist angekommen.</p>
-        <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
+        <div class="thanks-actions">
+          <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
+          <a class="cart-continue" href="/entdecken">Mehr Tee entdecken</a>
+        </div>
         <div data-demo-thanks hidden></div>
         <div data-plain-thanks hidden></div>
       </div>
