@@ -150,13 +150,40 @@ export function blendCardHtml(blend: DailyBlend): string {
         </a>`;
 }
 
+function heroFrameSvg(): string {
+  return `<svg class="daily-hero-arc" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+          <path d="M48 438 A352 352 0 0 1 356 72" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+          <path d="M356 72 A44 44 0 0 1 444 72" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+          <path d="M444 72 A352 352 0 0 1 752 438" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+          <g fill="none" stroke="#4A5A4E" stroke-width="1" stroke-linecap="round">
+            <path d="M380 50h40"/>
+            <path d="M389 50a11 11 0 0 1 22 0"/>
+            <path d="M400 36v-5M391 39l-3-4M409 39l3-4M385 45l-4-2M415 45l4-2"/>
+          </g>
+          <text x="400" y="67" text-anchor="middle" fill="#4A5A4E" font-size="10" letter-spacing="2.8" font-family="Inter, sans-serif">DAILY</text>
+        </svg>`;
+}
+
+function routineBotanicalsSvg(): string {
+  return `<svg class="routine-botanicals" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
+          <path d="M28 168c18-28 34-62 42-108" fill="none" stroke="#4F6F58" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M70 78c-16-8-28-6-38 4 14 2 26 8 38-4Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
+          <path d="M66 104c18-4 30 2 36 14-16 0-28-4-36-14Z" fill="none" stroke="#B65A3A" stroke-width="1"/>
+          <path d="M58 132c-14-2-24 4-28 14 12-1 22-4 28-14Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
+          <path d="M118 160c8-36 22-70 48-104" fill="none" stroke="#B65A3A" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M150 78c14-10 28-10 40-2-12 6-26 10-40 2Z" fill="none" stroke="#B65A3A" stroke-width="1"/>
+          <path d="M140 108c-16-6-28-2-34 10 14 0 26-2 34-10Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
+          <path d="M158 128c16-2 28 4 32 16-14-1-24-6-32-16Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
+        </svg>`;
+}
+
 export function homeDailyHtml(): string {
   const cards = DAILY_BLENDS.map((blend) => blendCardHtml(blend)).join('\n        ');
   return `<section class="hero daily-hero" aria-labelledby="hero-title">
-      <div class="wrap daily-hero-inner">
-        ${dailyLockup('mittag')}
-        <h1 id="hero-title" class="daily-hero-title">First Light, Midday Pause <em>&amp;</em> Slow Down</h1>
-        <p class="daily-hero-slogan">Deine Tee-Routine – ganz ohne Nachdenken.</p>
+      <div class="daily-hero-stage">
+        ${heroFrameSvg()}
+        <h1 id="hero-title" class="daily-hero-title">Dein Tee für morgens,<br>mittags und abends</h1>
+        <p class="daily-hero-slogan">deine Routine leicht gemacht</p>
       </div>
     </section>
 
@@ -170,13 +197,14 @@ export function homeDailyHtml(): string {
 
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
-        <h2 id="daily-routine-titel" class="daily-section-title">So funktioniert die Routine</h2>
-        <div class="daily-mindmap">
-          <p class="daily-mindmap-note daily-mindmap-a"><em>Ohne langes Suchen</em></p>
-          <p class="daily-mindmap-note daily-mindmap-b">Einfache Routine</p>
-          <p class="daily-mindmap-core">Drei abgestimmte Sorten <span>·</span> 365 Tage</p>
-          <p class="daily-mindmap-note daily-mindmap-c"><em>Ohne Aufwand</em></p>
-          <p class="daily-mindmap-note daily-mindmap-d">Jeden Tag im Rhythmus</p>
+        <div class="routine-stage">
+          <p class="routine-display" aria-hidden="true">Routine</p>
+          ${routineBotanicalsSvg()}
+          <div class="routine-copy">
+            <h2 id="daily-routine-titel" class="routine-kicker">So funktioniert die Routine</h2>
+            <p class="routine-core">Drei abgestimmte Sorten · 365 Tage</p>
+            <p class="routine-points"><span>Ohne langes Suchen</span><span>Einfache Routine</span><span>Ohne Aufwand</span></p>
+          </div>
         </div>
         <ol class="daily-routine-list">
           <li>
