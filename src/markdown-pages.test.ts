@@ -18,7 +18,9 @@ describe('Markdown für Assistenten', () => {
     expect(wantsMarkdown(null)).toBe(false);
     expect(isPageLike('/')).toBe(true);
     expect(isPageLike('/blog/sencha')).toBe(true);
+    expect(isPageLike('/tee/first-light')).toBe(true);
     expect(isPageLike('/go/sencha')).toBe(false);
+    expect(isPageLike('/api/checkout')).toBe(false);
     expect(isPageLike('/sitemap.xml')).toBe(false);
     expect(negotiate('/go/sencha', 'text/markdown')).toBeNull();
     expect(negotiate('/', 'text/html')).toBeNull();
@@ -30,9 +32,9 @@ describe('Markdown für Assistenten', () => {
     expect(home?.contentType).toBe('text/markdown; charset=utf-8');
     expect(home?.vary).toBe('Accept');
     expect(home?.body.trim().length).toBeGreaterThan(20);
-    expect(home?.body).toContain('Find your moment.');
-    expect(home!.body.indexOf('Find your moment.')).toBeLessThan(home!.body.indexOf('Find your taste.'));
-    expect(home!.body.indexOf('Find your taste.')).toBeLessThan(home!.body.indexOf('Find your tea.'));
+    expect(home?.body).toContain('Daily Line');
+    expect(home?.body).toContain('First Light');
+    expect(home?.body).toContain('/tee/first-light');
 
     const article = negotiate('/blog/tee-zubereiten', 'text/markdown');
     expect(article?.status).toBe(200);

@@ -49,8 +49,8 @@ export const SECTION_META: Record<SectionId, { title: string; description: strin
 };
 
 const HOME = {
-  title: 'Teelotse – Tee für deinen Moment',
-  description: 'Finde deinen Tee für den Moment. Teelotse schlägt ein bis drei Tees vor, nach Geschmack und Koffein.',
+  title: 'Teelotse – Daily Line',
+  description: 'Daily Line: First Light, Midday Pause und Slow Down. Dazu der Teefinder nach Moment, Geschmack und Koffein.',
   path: '/',
 };
 
@@ -529,7 +529,17 @@ export function renderArticleDocument(options: {
 }
 
 export function sitemapPaths(posts: readonly Post[]): string[] {
-  const paths = ['/', ...NAV.map((item) => item.href), '/ueber-uns', '/impressum', '/datenschutz', '/kontakt'];
+  const paths = [
+    '/',
+    ...NAV.map((item) => item.href),
+    '/tee/first-light',
+    '/tee/midday-pause',
+    '/tee/slow-down',
+    '/ueber-uns',
+    '/impressum',
+    '/datenschutz',
+    '/kontakt',
+  ];
   for (const post of visiblePosts(posts, false)) paths.push(`/blog/${post.slug}`);
   return paths;
 }

@@ -1,6 +1,6 @@
 import './analytics';
 import { bindFavorites, favButtonHtml } from './favorites';
-import { initHeader } from './header';
+import './header';
 import { initMixer } from './mixer-ui';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
@@ -30,7 +30,6 @@ function required<T extends Element>(selector: string): T {
   return node;
 }
 
-initHeader();
 initDiscover();
 initTeaCards();
 initMixer();

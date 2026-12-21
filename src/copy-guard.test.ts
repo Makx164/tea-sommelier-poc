@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DISCOVER_LISTS } from './collections';
 import { FORBIDDEN_COPY, visibleTextFromHtml } from './copy-guard';
+import { DAILY_BLENDS } from './daily-line';
+import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 import { HINT_EVENING_WITH_CAFFEINE, HINT_WITHOUT_CAFFEINE, teas } from './recommender';
 import { MIXER_TEXT } from './mixer';
 import { MOMENT_LINE } from './tea-copy';
@@ -33,6 +35,24 @@ function corpus(): { label: string; text: string }[] {
         .join(' '),
     });
   }
+  const indexHtml = readFileSync('index.html', 'utf8');
+  for (const blend of DAILY_BLENDS) {
+    const html = renderBlendDocument({
+      sourceHtml: indexHtml,
+      slug: blend.id,
+      styleHref: '/src/style.css',
+      scriptHref: '/src/main.ts',
+    });
+    parts.push({ label: blend.path, text: visibleTextFromHtml(html ?? '').replaceAll(AFFILIATE_NOTE, '') });
+  }
+  parts.push({
+    label: '/warenkorb',
+    text: visibleTextFromHtml(renderCartDocument({ sourceHtml: indexHtml, styleHref: '/src/style.css', scriptHref: '/src/main.ts' })).replaceAll(AFFILIATE_NOTE, ''),
+  });
+  parts.push({
+    label: '/danke',
+    text: visibleTextFromHtml(renderThanksDocument({ sourceHtml: indexHtml, styleHref: '/src/style.css', scriptHref: '/src/main.ts' })).replaceAll(AFFILIATE_NOTE, ''),
+  });
   parts.push({
     label: 'begriffe',
     text: [

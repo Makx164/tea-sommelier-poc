@@ -1,3 +1,4 @@
+import { initCartUi } from './cart-ui';
 import { initFavorites } from './favorites';
 import { initReveal } from './reveal';
 import { initWebMcp } from './webmcp';
@@ -13,6 +14,8 @@ export function initHeader(): void {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+initHeader();
+initCartUi();
 initWebMcp();
 initReveal();
 initFavorites();

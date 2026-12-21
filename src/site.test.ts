@@ -75,51 +75,36 @@ describe('Einblendung', () => {
     expect(css).toContain('450ms ease-out');
     expect(css).not.toContain('.area.will-reveal');
     expect(header).toContain('initReveal');
+    expect(header).toContain('initCartUi');
     expect(readFileSync('src/main.ts', 'utf8')).not.toContain('initReveal');
   });
 });
 
 describe('Hero', () => {
-  it('setzt die drei Hero-Zeilen, die deutsche Unterzeile und die Tasse', () => {
+  it('setzt die Daily Line mit drei Sorten vor den bisherigen Finder', () => {
     expect(h1Count(indexHtml)).toBe(1);
-    const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero"'), indexHtml.indexOf('id="finden"'));
+    const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero'), indexHtml.indexOf('id="finden"'));
     expect(hero).toContain('id="hero-title"');
-    expect(hero).toContain('hero-find">Find your</span>');
-    expect(hero).toContain('hero-taste">taste.</span>');
-    expect(hero).toContain('hero-moment">moment.</span>');
-    expect(hero).toContain('hero-line-tea');
-    expect(hero).toContain('hero-tea">tea.</span>');
-    expect(hero.indexOf('hero-moment')).toBeLessThan(hero.indexOf('hero-taste'));
-    expect(hero.indexOf('hero-taste')).toBeLessThan(hero.indexOf('hero-tea'));
-    expect(hero).not.toContain('hero-line-moment');
-    expect(hero).not.toContain('font-style: italic');
-    expect(hero).toContain('alt="Illustration einer Teetasse mit Kirschblüten"');
-    expect(hero).toContain('fetchpriority="high"');
-    expect(hero).toContain('width="1288"');
-    expect(hero).toContain('height="1221"');
-    expect(hero).not.toContain('loading="lazy"');
-    expect(hero).toContain('class="hero-scroll" href="#finden"');
-    expect(hero).toContain('Weiter zu Finden');
-    expect(hero).toContain('href="#finden">Los geht\'s</a>');
+    expect(hero).toContain('Daily Line');
+    expect(hero).toContain('First Light');
+    expect(hero).toContain('Midday Pause');
+    expect(hero).toContain('Slow Down');
+    expect(hero).toContain('href="/tee/first-light"');
+    expect(hero).toContain('href="/tee/midday-pause"');
+    expect(hero).toContain('href="/tee/slow-down"');
+    expect(hero).toContain('In den Warenkorb');
+    expect(hero).toContain('Das 3er-Set');
+    expect(hero).toContain('daily-line-set-sieb');
+    expect(hero).toContain('So funktioniert die Routine');
+    expect(hero).toContain('Mehr Tee entdecken');
+    expect(hero).toContain('daily-sun');
+    expect(hero).not.toContain('Find your');
     const css = readFileSync('src/style.css', 'utf8');
-    expect(css).toContain('min-height: calc(100svh - 4.5rem)');
     expect(css).toContain('scroll-behavior: smooth');
     expect(css).toContain('scroll-behavior: auto');
-    expect(css).not.toContain('.hero-line-moment');
-    expect(hero).toContain('class="hero-sub"');
-    expect(hero).toContain('Der passende Tee für deinen Moment – in drei Schritten, ohne Konto.');
-    expect(hero).toContain('href="#entdecken">Entdecken</a>');
-    expect(hero).toContain('520px');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.avif');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.webp');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.png');
-    expect(hero).not.toContain('TEELOTSE');
-    expect(hero).not.toContain('Tee für deinen Moment.');
-    expect(hero).not.toContain('hero-kicker');
-    expect(hero).not.toContain('leuchtturm');
-    for (const label of ['DEIN KOMPASS', 'FÜR GUTEN TEE', 'NATÜRLICH', 'BEWUSST']) {
-      expect(hero, label).not.toContain(label);
-    }
+    expect(css).toContain('.daily-card-gelb');
+    expect(css).toContain('.daily-card-gruen');
+    expect(css).toContain('.daily-card-lila');
   });
 });
 

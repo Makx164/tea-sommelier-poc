@@ -3,7 +3,9 @@ import { resolve } from 'node:path';
 import { ACCESSORIES } from './accessories';
 import { formatDate, loadPosts, visiblePosts, type Post } from './blog';
 import { DISCOVER_LISTS, teasForList } from './collections';
+import { DAILY_BLENDS, blendBySlug } from './daily-line';
 import { MIXER_TEXT } from './mixer';
+import { PRICE_LABEL } from './shop-config';
 import { teas } from './recommender';
 import { MARKDOWN_TYPE, notFoundMarkdown, wantsMarkdown } from './markdown-negotiate';
 import { OCCASIONS, OCCASION_LABEL, OCCASION_NOTE, TASTES, TASTE_LABEL } from './types';
@@ -33,7 +35,7 @@ function hasPrefix(path: string, prefix: string): boolean {
 export function isPageLike(pathname: string): boolean {
   const path = normalize(pathname);
   if (path.includes('.')) return false;
-  for (const prefix of ['/go', '/agent-md', '/assets', '/bilder', '/brand', '/src', '/hero']) {
+  for (const prefix of ['/go', '/api', '/agent-md', '/assets', '/bilder', '/brand', '/src', '/hero']) {
     if (hasPrefix(path, prefix)) return false;
   }
   return true;
@@ -89,14 +91,17 @@ function homeMarkdown(posts: readonly Post[]): string {
     .join('\n');
   return `# Teelotse
 
-Find your moment.
-Find your taste.
-Find your tea.
+Daily Line
 
-Teelotse ist ein deutscher Teeratgeber. Die Seite schlägt ein bis drei Tees vor, nach Moment, Geschmack und Koffein, nennt Temperatur, Ziehzeit und Menge aus dem Datensatz und sammelt Kaufratgeber zu Tee-Zubehör.
+Drei Tees für den Tag: First Light, Midday Pause und Slow Down.
+
+Teelotse ist ein deutscher Teeratgeber. Die Seite zeigt die Daily Line, schlägt ein bis drei Tees vor, nach Moment, Geschmack und Koffein, nennt Temperatur, Ziehzeit und Menge aus dem Datensatz und sammelt Kaufratgeber zu Tee-Zubehör.
 
 ## Seiten
 
+- [First Light](/tee/first-light): Morgenmischung der Daily Line.
+- [Midday Pause](/tee/midday-pause): Mittagsmischung der Daily Line.
+- [Slow Down](/tee/slow-down): Abendmischung der Daily Line.
 - [Finden](/finden): Moment, Geschmack und Koffein. Ein bis drei Sorten.
 - [Entdecken](/entdecken): Tees nach Anlass.
 - [Create](/create): Vorschau zum Zusammenstellen, noch ohne Bestellung.
@@ -108,6 +113,34 @@ Teelotse ist ein deutscher Teeratgeber. Die Seite schlägt ein bis drei Tees vor
 ## Beiträge
 
 ${articles}
+`;
+}
+
+function blendMarkdown(slug: string): string {
+  const blend = blendBySlug(slug);
+  if (!blend) return '';
+  const ingredients = blend.ingredients.map((item) => `- ${item.grams} ${item.name}`).join('\n');
+  return `# ${blend.name}
+
+${blend.idea}
+
+${blend.brew}
+
+${blend.caffeineNote}
+
+## Zutaten je 100 g
+
+${ingredients}
+
+## Gedanke hinter der Mischung
+
+${blend.idea}
+
+## Kräuter- und Aromaporträt
+
+${blend.portrait}
+
+${PRICE_LABEL}
 `;
 }
 
@@ -231,6 +264,11 @@ function buildPages(includeDrafts: boolean): Map<string, string> {
   const posts = visiblePosts(loadPosts(resolve(process.cwd(), 'content/blog')), includeDrafts);
   const pages = new Map<string, string>();
   pages.set('/', homeMarkdown(posts));
+  for (const blend of DAILY_BLENDS) {
+    pages.set(blend.path, blendMarkdown(blend.id));
+  }
+  pages.set('/warenkorb', `# Warenkorb\n\nDaily Line, ${PRICE_LABEL}. Im Vorschaumodus wird nichts berechnet.\n`);
+  pages.set('/danke', '# Danke\n\nDemo-Bestätigung der Daily-Line-Vorschau. Es wurde nichts berechnet.\n');
   pages.set('/finden', findenMarkdown());
   pages.set('/entdecken', entdeckenMarkdown());
   pages.set('/create', createMarkdown());

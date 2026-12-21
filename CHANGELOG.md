@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-21 – v2 Daily Line Vorschau
+
+- Startseite mit Daily Line: First Light, Midday Pause, Slow Down, 3er-Set und Routine. Finder und Zubehör stehen darunter unter Mehr Tee entdecken
+- QR-Zielseiten `/tee/first-light`, `/tee/midday-pause`, `/tee/slow-down` mit Zutaten je 100 g, Zubereitung und Aromaporträt
+- Warenkorb im Browser, `/warenkorb`, `/danke` und `/api/checkout` im Vorschaumodus ohne Zahlung
+- Partner-Tag `teelotse-21`, die `/go/`-Routen, `robots.txt`, `llms.txt` und das Google-Search-Console-Meta-Tag bleiben
+
 ## 2026-11-22 – v1.8 Hero, Markdown, WebMCP, Über uns
 
 - Hero: die Zeile steht aufrecht in der Folge „Find your moment.“, „Find your taste.“, „Find your tea.“. Der Kreis hinter der Tasse ist größer, die Tasse behält ihre Zeichnung. Kleine Blätter, Blüten und Punkte liegen um den Kreis. Der Hero füllt die erste Ansicht, darunter „Weiter zu Finden“

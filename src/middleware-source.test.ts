@@ -16,5 +16,6 @@ describe('Vercel-Auslieferung', () => {
     expect(config.routes.some((route) => route.dest === '/$1.html')).toBe(true);
     expect(JSON.stringify(config.routes)).toContain('text/markdown');
     expect(JSON.stringify(config.routes)).toContain('"Vary":"Accept"');
+    expect(JSON.stringify(config.routes)).toContain('api(?:/|$)');
   });
 });
