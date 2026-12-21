@@ -109,19 +109,25 @@ describe('Affiliate-Konfiguration', () => {
     }
   });
 
-  it('setzt den Affiliate-Hinweis genau einmal in den Footer jeder Seite', () => {
+  it('hält den Footer schlank und setzt den Affiliate-Hinweis ins Impressum', () => {
     for (const file of ['index.html', 'impressum.html', 'datenschutz.html', 'kontakt.html', 'ueber-uns.html']) {
       const html = readFileSync(file, 'utf8');
-      expect(html.split(AFFILIATE_NOTE).length - 1, file).toBe(1);
       const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
-      expect(footer.match(/<p[\s>]/g)?.length, file).toBe(1);
-      expect(footer, file).not.toContain('Schwangerschaft');
-      expect(footer, file).not.toContain('Geschmacksempfehlung');
-      expect(html, file).toContain('id="affiliate-hinweis"');
-      expect(html, file).toContain('>Kontakt</a>');
+      expect(footer, file).toContain('Impressum');
+      expect(footer, file).toContain('Datenschutz');
+      expect(footer, file).not.toContain('Über uns');
+      expect(footer, file).not.toContain('Kontakt');
+      expect(footer, file).not.toContain(AFFILIATE_NOTE);
+      expect(footer, file).not.toContain('footer-affiliate');
+      expect(footer.match(/<p[\s>]/g)?.length ?? 0, file).toBe(0);
       expect(html, file).not.toContain('class="affiliate-note"');
       expect(html, file).not.toContain('>Werbung</p>');
     }
+    const indexHtml = readFileSync('index.html', 'utf8');
+    expect(indexHtml).toContain('id="affiliate-hinweis"');
+    const impressum = readFileSync('impressum.html', 'utf8');
+    expect(impressum).toContain(AFFILIATE_NOTE);
+    expect(impressum).toContain('Amazon-Partnerprogramm');
     const kontakt = readFileSync('kontakt.html', 'utf8');
     expect(kontakt).toContain('href="mailto:maximilianhillert@mail.grokbot.com"');
     expect(kontakt).toContain('Fragen zur Website erreichst du über diese Adresse.');

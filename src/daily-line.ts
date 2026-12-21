@@ -197,11 +197,29 @@ function routineBotanicalsSvg(): string {
 }
 
 function routineMindmapSvg(): string {
-  return `<svg class="routine-mindmap-web" viewBox="0 0 560 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M255 82 C232 64 214 52 192 48" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
-              <path d="M308 82 C336 60 362 46 390 42" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
-              <path d="M256 118 C242 132 228 140 212 144" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
-              <path d="M308 118 C332 138 354 152 378 158" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+  return `<svg class="routine-mindmap-web" viewBox="0 0 560 220" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="rgba(31, 60, 45, 0.2)" stroke-width="1.15" stroke-linecap="round">
+                <path d="M260 95 C238 66 216 44 190 38"/>
+                <path d="M300 95 C322 68 346 48 370 42"/>
+                <path d="M240 110 L132 110"/>
+                <path d="M320 110 L404 110"/>
+                <path d="M262 125 C250 154 240 174 224 182"/>
+                <path d="M298 125 C318 154 338 172 362 180"/>
+              </g>
+              <g>
+                <circle cx="190" cy="38" r="6" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="190" cy="38" r="3.2" fill="#E3C766"/>
+                <circle cx="370" cy="42" r="5.5" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="370" cy="42" r="2.9" fill="#B65A3A"/>
+                <circle cx="132" cy="110" r="5.5" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="132" cy="110" r="2.9" fill="#B65A3A"/>
+                <circle cx="404" cy="110" r="6" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="404" cy="110" r="3.2" fill="#86B37E"/>
+                <circle cx="224" cy="182" r="6" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="224" cy="182" r="3.2" fill="#AE8EC4"/>
+                <circle cx="362" cy="180" r="5.5" fill="#E6EDE4" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+                <circle cx="362" cy="180" r="2.9" fill="#4F6F58"/>
+              </g>
             </svg>`;
 }
 

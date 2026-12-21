@@ -477,7 +477,8 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       expect(html).toContain('BlogPosting');
       expect(html).toContain('dateModified');
       expect(html).toContain('Aktualisiert am');
-      expect(html.split(AFFILIATE_NOTE).length - 1).toBe(1);
+      expect(html).toContain('id="affiliate-hinweis"');
+      expect(html.slice(html.indexOf('<footer'), html.indexOf('</footer>'))).not.toContain(AFFILIATE_NOTE);
       expect(post.bodyHtml).not.toContain('{step}');
       expect(post.bodyHtml).not.toContain('{faq}');
       expect(post.steps.length).toBeGreaterThanOrEqual(2);

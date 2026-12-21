@@ -450,11 +450,15 @@ export function renderSectionDocument(options: {
   const header = markCurrent(sliceMarked(prepared, 'chrome:header'), meta.path);
   const footer = sliceMarked(prepared, 'chrome:footer');
   const sectionHtml = promoteFirstHeading(sliceMarked(prepared, `section:${options.section}`));
+  const affiliateNote =
+    options.section === 'finden' || options.section === 'entdecken' || options.section === 'zubehoer'
+      ? '\n    <p class="visually-hidden" id="affiliate-hinweis">Amazon-Partnerlink zu einem externen Shop.</p>'
+      : '';
   const main = `${crumbs([
     { name: 'Teelotse', path: '/' },
     { name: meta.label },
   ])}
-    ${sectionHtml}`;
+    ${sectionHtml}${affiliateNote}`;
   return documentHtml({
     head: renderHead({
       title: meta.title,
@@ -497,7 +501,8 @@ export function renderArticleDocument(options: {
       <p class="area-lead">${escapeHtml(options.post.description)}</p>
       ${rest}
       </div>
-    </article>`;
+    </article>
+    <p class="visually-hidden" id="affiliate-hinweis">Amazon-Partnerlink zu einem externen Shop.</p>`;
   const lead = options.post.images[0];
   return documentHtml({
     head: renderHead({
