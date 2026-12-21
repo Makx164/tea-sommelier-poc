@@ -194,7 +194,8 @@ a { color: var(--teeblatt); }
 }
 
 .site-head.is-scrolled {
-  background-color: rgba(31, 60, 45, 0.84);
+  background-color: rgba(31, 60, 45, 0.97);
+  backdrop-filter: blur(12px);
   color: var(--creme);
   box-shadow: 0 10px 24px rgba(18, 32, 24, 0.1);
 }
@@ -1499,8 +1500,8 @@ html.js .fav-toggle { display: inline-flex; }
 }
 
 .tea-name {
-  font-family: Fraunces, Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
   font-size: clamp(1.4rem, 2.1vw, 1.8rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -2313,6 +2314,10 @@ address.contact {
 }
 .daily-price { font-weight: 650; }
 .daily-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
   color: var(--tinte);
   font-weight: 600;
 }
@@ -2471,5 +2476,16 @@ address.contact {
     padding: 0.2rem 0 0.2rem 0.25rem;
     gap: 0.28rem;
     font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 699px) {
+  body:has(.cart-page) main,
+  body:has(.cart-page) .footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  body:has(.cart-page) .wrap {
+    width: 100%;
   }
 }
