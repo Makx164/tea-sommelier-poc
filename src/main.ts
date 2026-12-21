@@ -194,6 +194,29 @@ function mountFinder(finder: HTMLFormElement): void {
   }
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function cardIcon(kind: 'chevron' | 'external'): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', kind === 'chevron' ? 'card-icon card-chevron' : 'card-icon card-arrow-ext');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const paths = kind === 'chevron' ? ['M4.25 6.25 8 10l3.75-3.75'] : ['M5 11 11 5', 'M6.25 5H11v4.75'];
+  for (const d of paths) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 function renderCard(item: Recommendation): HTMLElement {
   const { tea } = item;
   const card = document.createElement('article');
@@ -201,30 +224,26 @@ function renderCard(item: Recommendation): HTMLElement {
   card.dataset.type = tea.type;
   card.dataset.tea = tea.id;
 
+  const body = document.createElement('div');
+  body.className = 'tea-body';
+
+  const copy = document.createElement('div');
+  copy.className = 'tea-copy';
+  const kind = document.createElement('p');
+  kind.className = 'tea-kind';
+  kind.textContent = tea.type;
   const heading = document.createElement('h3');
   heading.className = 'tea-heading';
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'tea-toggle';
-  button.setAttribute('aria-expanded', 'false');
-  const moreId = `mehr-ergebnis-${tea.id}`;
-  button.setAttribute('aria-controls', moreId);
-
-  const copy = document.createElement('span');
-  copy.className = 'tea-copy';
   const name = document.createElement('span');
   name.className = 'tea-name';
   name.textContent = tea.name;
-  const kind = document.createElement('span');
-  kind.className = 'tea-kind';
-  kind.textContent = tea.type;
-  const line = document.createElement('span');
+  heading.append(name);
+  const line = document.createElement('p');
   line.className = 'tea-line';
   line.textContent = MOMENT_LINE[tea.id] ?? tea.summary;
-  copy.append(name, kind, line);
-  button.append(teaPhotoElement(tea), copy);
-  heading.append(button);
+  copy.append(kind, heading, line);
 
+  const moreId = `mehr-ergebnis-${tea.id}`;
   const more = document.createElement('div');
   more.className = 'tea-more';
   more.id = moreId;
@@ -233,9 +252,22 @@ function renderCard(item: Recommendation): HTMLElement {
   inner.append(prepLine(tea), caffeineLine(tea));
   const ingredients = tea.ingredients?.trim();
   if (ingredients) inner.append(ingredientLine(ingredients));
-  inner.append(renderPurchase(tea));
   more.append(inner);
-  card.append(heading, more);
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tea-toggle';
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', moreId);
+  const toggleLabel = document.createElement('span');
+  toggleLabel.textContent = 'Zubereitung';
+  button.append(toggleLabel, cardIcon('chevron'));
+  actions.append(button, renderBuyLink(tea));
+
+  body.append(copy, more, actions);
+  card.append(teaPhotoElement(tea), body);
   return card;
 }
 
@@ -281,9 +313,7 @@ function bindTeaCards(root: ParentNode): void {
     const button = card.querySelector<HTMLButtonElement>('.tea-toggle');
     if (!button || card.dataset.bound === '1') continue;
     card.dataset.bound = '1';
-    card.addEventListener('click', (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest('a')) return;
+    button.addEventListener('click', () => {
       const open = card.classList.contains('is-open');
       if (open) {
         closeTeaCard(card);
@@ -341,21 +371,16 @@ function initDiscover(): void {
 
 function renderBuyLink(tea: Tea): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.className = 'btn btn-primary';
+  link.className = 'card-action-shop';
   link.href = `/go/${tea.id}`;
-  link.textContent = 'Hier kaufen';
+  const label = document.createElement('span');
+  label.textContent = 'Zum Shop';
+  link.append(label, cardIcon('external'));
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'sponsored noopener');
-  link.setAttribute('aria-label', `Hier kaufen: ${tea.name}`);
+  link.setAttribute('aria-label', `Zum Shop: ${tea.name}`);
   link.setAttribute('aria-describedby', 'affiliate-hinweis');
   return link;
-}
-
-function renderPurchase(tea: Tea): HTMLElement {
-  const block = document.createElement('p');
-  block.className = 'tea-buy';
-  block.append(renderBuyLink(tea));
-  return block;
 }
 
 function scrollTo(node: HTMLElement): void {

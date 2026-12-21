@@ -521,7 +521,7 @@ describe('Öffentliche Texte', () => {
     expect(html).not.toContain('Verdauung');
     expect(html).toContain('Zurück');
     expect(html).toContain('Neue Auswahl');
-    expect(html).toContain('Hier kaufen');
+    expect(html).toContain('Zum Shop');
     expect(html).toContain('data-action="zurueck"');
     expect(html).toContain('data-action="neu"');
     expect(html).toContain('id="ergebnis-hinweis"');

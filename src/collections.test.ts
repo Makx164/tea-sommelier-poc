@@ -82,7 +82,9 @@ describe('Entdecken', () => {
     expect(html).not.toContain('>Werbung</p>');
     expect(html).not.toContain('class="affiliate-note"');
     expect(html).not.toContain('class="ad-tag"');
-    expect(html).toContain('>Hier kaufen</a>');
+    expect(html).toContain('class="card-action-shop"');
+    expect(html).toContain('<span>Zum Shop</span>');
+    expect(html).not.toContain('>Hier kaufen</a>');
     expect(html).not.toContain('class="fav-toggle"');
     expect(html).not.toContain('Merkliste');
     expect(html).not.toContain('tea-visual');

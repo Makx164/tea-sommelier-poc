@@ -75,7 +75,8 @@ describe('Affiliate-Konfiguration', () => {
 
   it('zeigt den Kauf-Button mit Hinweis im Footer und interner Weiterleitung', () => {
     const main = readFileSync('src/main.ts', 'utf8');
-    expect(main).toContain('Hier kaufen');
+    expect(main).toContain('Zum Shop');
+    expect(main).toContain("link.className = 'card-action-shop'");
     expect(main).not.toContain('affiliate-note');
     expect(main).not.toContain('ad-tag');
     expect(main).not.toContain('Werbung/Affiliate-Link');
