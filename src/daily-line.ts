@@ -224,7 +224,7 @@ export function homeDailyHtml(): string {
           <div class="routine-copy">
             <h2 id="daily-routine-titel" class="routine-kicker">So funktioniert die Routine</h2>
             <p class="routine-core">Drei Sorten · 365 Tage · 24/7</p>
-            <p class="routine-points">Kein langes Suchen · Kein Mixen · Einfache Routine ohne Aufwand</p>
+            <p class="routine-points">Kein langes Suchen · Kein Mixen · Einfache Routine</p>
           </div>
         </div>
         <ol class="daily-routine-list">
@@ -238,7 +238,7 @@ export function homeDailyHtml(): string {
           </li>
           <li>
             <h3>Abends</h3>
-            <p>Mit Lavendel koffeinfrei ins Abendritual.</p>
+            <p>Sanft blumig mit Lavendel – koffeinfrei in dein ruhiges Abendritual.</p>
           </li>
         </ol>
       </div>

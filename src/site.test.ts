@@ -112,7 +112,8 @@ describe('Hero', () => {
     expect(hero).not.toContain('In den Warenkorb');
     expect(hero).toContain('So funktioniert die Routine');
     expect(hero).toContain('Drei Sorten · 365 Tage · 24/7');
-    expect(hero).toContain('Kein langes Suchen · Kein Mixen · Einfache Routine ohne Aufwand');
+    expect(hero).toContain('Kein langes Suchen · Kein Mixen · Einfache Routine');
+    expect(hero).not.toContain('Einfache Routine ohne Aufwand');
     expect(hero).toContain('routine-botanicals');
     expect(hero).toContain('>Routine<');
     expect(hero).not.toContain('Drei abgestimmte Sorten für jeden Tag im Jahr');
@@ -120,7 +121,7 @@ describe('Hero', () => {
     expect(routine).not.toContain('daily-sun');
     expect(hero).toContain('Mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.');
     expect(hero).toContain('Minzige Pause nach dem Essen – klar und frisch für den Nachmittag.');
-    expect(hero).toContain('Mit Lavendel koffeinfrei ins Abendritual.');
+    expect(hero).toContain('Sanft blumig mit Lavendel – koffeinfrei in dein ruhiges Abendritual.');
     expect(hero).toContain('Mehr Tee entdecken');
     expect(hero).toContain('daily-sun');
     expect(hero).not.toContain('Find your');
