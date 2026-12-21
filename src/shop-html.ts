@@ -70,7 +70,7 @@ export function renderBlendDocument(options: {
   return shopDocument({
     sourceHtml: options.sourceHtml,
     title: `${blend.name} – Daily Line – Teelotse`,
-    description: `${blend.name}: ${blend.idea} ${blend.brew}. ${blend.caffeine}.`,
+    description: `${blend.name}: ${blend.idea} ${blend.brew} ${blend.caffeine}.`,
     path: blend.path,
     main: blendPageMain(blend),
     styleHref: options.styleHref,
@@ -101,7 +101,7 @@ export function renderCartDocument(options: {
         <h1 id="cart-title">Warenkorb</h1>
         <p>Daily Line, ${PRICE_LABEL}.</p>
         ${preview}
-        <p data-cart-empty>Der Warenkorb ist leer. <a href="/#daily-sorten">Zu den Sorten</a></p>
+        <p data-cart-empty>Der Warenkorb ist leer. <a class="daily-text-link" href="/#daily-sorten">Zu den Sorten</a></p>
         <ul class="cart-list" data-cart-list></ul>
         <form method="post" action="/api/checkout" data-cart-checkout hidden>
           <input type="hidden" name="items" data-cart-items value="[]">
@@ -138,7 +138,7 @@ export function renderThanksDocument(options: {
         <div data-plain-thanks>
           <p>Danke für den Besuch der Daily Line. Eine echte Bestellung ist in dieser Vorschau nicht möglich.</p>
         </div>
-        <p><a href="/">Zur Daily Line</a></p>
+        <p><a class="daily-text-link" href="/">Zur Daily Line</a></p>
       </div>
     </section>`,
   });

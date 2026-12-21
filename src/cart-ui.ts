@@ -57,31 +57,43 @@ function renderCartPage(): void {
     for (const line of lines) {
       const item = document.createElement('li');
       item.className = 'cart-line';
-      item.innerHTML = `<div><strong>${escapeHtml(line.name)}</strong><p>${escapeHtml(line.priceLabel)}</p></div>`;
-      const qty = document.createElement('label');
-      qty.className = 'cart-qty';
-      qty.innerHTML = `<span>Menge</span>`;
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.min = '0';
-      input.max = '99';
-      input.value = String(line.qty);
-      input.addEventListener('change', () => {
-        setCartQty(line.id, Number(input.value));
+      item.innerHTML = `<img class="cart-thumb" src="${escapeHtml(line.thumb)}" alt="" width="72" height="72"><div class="cart-copy"><strong>${escapeHtml(line.name)}</strong><p>${escapeHtml(line.priceLabel)}</p></div>`;
+      const stepper = document.createElement('div');
+      stepper.className = 'cart-stepper';
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.className = 'cart-step';
+      minus.setAttribute('aria-label', `${line.name} weniger`);
+      minus.textContent = '−';
+      minus.addEventListener('click', () => {
+        setCartQty(line.id, line.qty - 1);
         renderCartCount();
         paint();
       });
-      qty.append(input);
+      const value = document.createElement('span');
+      value.className = 'cart-qty-value';
+      value.textContent = String(line.qty);
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'cart-step';
+      plus.setAttribute('aria-label', `${line.name} mehr`);
+      plus.textContent = '+';
+      plus.addEventListener('click', () => {
+        setCartQty(line.id, line.qty + 1);
+        renderCartCount();
+        paint();
+      });
+      stepper.append(minus, value, plus);
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'daily-link';
+      remove.className = 'cart-remove';
       remove.textContent = 'Entfernen';
       remove.addEventListener('click', () => {
         setCartQty(line.id, 0);
         renderCartCount();
         paint();
       });
-      item.append(qty, remove);
+      item.append(stepper, remove);
       list.append(item);
     }
   };

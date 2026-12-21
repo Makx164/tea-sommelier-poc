@@ -47,8 +47,8 @@ export const DAILY_BLENDS: readonly DailyBlend[] = [
     image: {
       base: '/bilder/daily-line/first-light',
       alt: 'Sencha-Nadeln, Zitronengras, Ingwer, Zitrusschalen, Kardamom und Thymian auf gelbem Grund.',
-      width: 1280,
-      height: 960,
+      width: 1600,
+      height: 1200,
     },
   },
   {
@@ -72,8 +72,8 @@ export const DAILY_BLENDS: readonly DailyBlend[] = [
     image: {
       base: '/bilder/daily-line/midday-pause',
       alt: 'Pfefferminzblätter, Kamillenblüten, Zitronenmelisse und ein Apfelstück auf grünem Grund.',
-      width: 1280,
-      height: 975,
+      width: 1600,
+      height: 1218,
     },
   },
   {
@@ -97,8 +97,8 @@ export const DAILY_BLENDS: readonly DailyBlend[] = [
     image: {
       base: '/bilder/daily-line/slow-down',
       alt: 'Lavendelzweige, Kamillenblüten, Zitronenmelisse und Rosenblütenblätter auf lila Grund.',
-      width: 1280,
-      height: 902,
+      width: 1600,
+      height: 1130,
     },
   },
 ];
@@ -107,14 +107,16 @@ export function blendBySlug(slug: string): DailyBlend | undefined {
   return DAILY_BLENDS.find((blend) => blend.id === slug);
 }
 
+const SUN_ARC = `<path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M12 30a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="1.25"/>`;
+
 export function dayMarkSvg(mark: DayMark): string {
   if (mark === 'morgen') {
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false"><path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M18 30a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M32 10v4M20 16l2.4 2.4M44 16l-2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="16.2" cy="24.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
   }
   if (mark === 'mittag') {
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false"><path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M14 30a18 18 0 0 1 36 0" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M32 6v5M16 14l3 3M48 14l-3 3M10 24h5M49 24h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="32" cy="9.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
   }
-  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false"><path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M20 30a12 12 0 0 1 22.5-5.2 9 9 0 1 0 1.2 10.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<path d="M50.2 21.4a4.1 4.1 0 1 0 1.3 7.4 3.15 3.15 0 1 1-1.3-7.4z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>`;
 }
 
 export function dailyLockup(mark: DayMark): string {
@@ -125,8 +127,8 @@ function picture(blend: DailyBlend, eager: boolean): string {
   const loading = eager ? 'eager' : 'lazy';
   const priority = eager ? ' fetchpriority="high"' : '';
   return `<picture>
-              <source type="image/avif" srcset="${blend.image.base}-640.avif 640w, ${blend.image.base}-1280.avif 1280w" sizes="(min-width: 900px) 30vw, 92vw">
-              <source type="image/webp" srcset="${blend.image.base}-640.webp 640w, ${blend.image.base}-1280.webp 1280w" sizes="(min-width: 900px) 30vw, 92vw">
+              <source type="image/avif" srcset="${blend.image.base}-640.avif 800w, ${blend.image.base}-1280.avif 1600w" sizes="(min-width: 960px) 42vw, 92vw">
+              <source type="image/webp" srcset="${blend.image.base}-640.webp 800w, ${blend.image.base}-1280.webp 1600w" sizes="(min-width: 960px) 42vw, 92vw">
               <img src="${blend.image.base}-1280.webp" alt="${blend.image.alt}" width="${blend.image.width}" height="${blend.image.height}" loading="${loading}" decoding="async"${priority}>
             </picture>`;
 }
@@ -138,9 +140,9 @@ export function blendCardHtml(blend: DailyBlend): string {
           </a>
           <div class="daily-card-copy">
             ${dailyLockup(blend.mark)}
-            <h3><a href="${blend.path}">${blend.name}</a></h3>
+            <h3><a class="daily-card-title" href="${blend.path}">${blend.name}</a></h3>
             <p class="daily-brew">${blend.brew}</p>
-            <p>${blend.idea}</p>
+            <p class="daily-idea">${blend.idea}</p>
             <p class="daily-price">${PRICE_LABEL}</p>
             <div class="daily-card-actions">
               <a class="daily-link" href="${blend.path}">Zur Sorte</a>
@@ -217,18 +219,21 @@ export function blendPageMain(blend: DailyBlend): string {
     .map((item) => `<li><span>${item.grams}</span> ${item.name}</li>`)
     .join('\n            ');
   return `<article class="daily-page daily-page-${blend.tone}">
-      <div class="wrap daily-page-inner">
-        ${dailyLockup(blend.mark)}
-        <h1>${blend.name}</h1>
-        <p class="daily-brew">${blend.brew}</p>
+      <div class="wrap daily-page-hero">
         <figure class="daily-page-figure">
           ${picture(blend, true)}
         </figure>
-        <p class="daily-caffeine">${blend.caffeineNote}</p>
-        <section aria-labelledby="zubereitung-titel">
-          <h2 id="zubereitung-titel">Zubereitung</h2>
-          <p>${blend.brew.replaceAll(' · ', ', ').replace(/\.$/, '')}.</p>
-        </section>
+        <div class="daily-page-copy">
+          ${dailyLockup(blend.mark)}
+          <h1>${blend.name}</h1>
+          <p class="daily-brew">${blend.brew}</p>
+          <p class="daily-caffeine">${blend.caffeineNote}</p>
+          <p class="daily-price">${PRICE_LABEL}</p>
+          <p class="daily-preview-note">Vorschau: Der Preis folgt. Im Vorschaumodus wird nichts berechnet.</p>
+          <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
+        </div>
+      </div>
+      <div class="wrap daily-page-inner">
         <section aria-labelledby="zutaten-titel">
           <h2 id="zutaten-titel">Zutaten je 100 g</h2>
           <ul class="daily-ingredients">
@@ -243,9 +248,6 @@ export function blendPageMain(blend: DailyBlend): string {
           <h2 id="portraet-titel">Kräuter- und Aromaporträt</h2>
           <p>${blend.portrait}</p>
         </section>
-        <p class="daily-price">${PRICE_LABEL}</p>
-        <p class="daily-preview-note">Vorschau: Der Preis folgt. Im Vorschaumodus wird nichts berechnet.</p>
-        <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
       </div>
     </article>`;
 }

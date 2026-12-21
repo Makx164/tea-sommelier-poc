@@ -50,10 +50,20 @@ export function setCartQty(id: ProductId, qty: number): CartLine[] {
   return next;
 }
 
-export function namedCart(lines: readonly CartLine[] = readCart()): { id: ProductId; name: string; qty: number; priceLabel: string }[] {
+const THUMBS: Record<ProductId, string> = {
+  'first-light': '/bilder/daily-line/first-light-640.webp',
+  'midday-pause': '/bilder/daily-line/midday-pause-640.webp',
+  'slow-down': '/bilder/daily-line/slow-down-640.webp',
+  'daily-line-set': '/bilder/daily-line/first-light-640.webp',
+  'daily-line-set-sieb': '/bilder/daily-line/midday-pause-640.webp',
+};
+
+export function namedCart(
+  lines: readonly CartLine[] = readCart(),
+): { id: ProductId; name: string; qty: number; priceLabel: string; thumb: string }[] {
   return lines.flatMap((line) => {
     const product = productById(line.id);
     if (!product) return [];
-    return [{ id: line.id, name: product.name, qty: line.qty, priceLabel: product.priceLabel }];
+    return [{ id: line.id, name: product.name, qty: line.qty, priceLabel: product.priceLabel, thumb: THUMBS[line.id] }];
   });
 }
