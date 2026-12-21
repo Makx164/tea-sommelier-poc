@@ -151,9 +151,9 @@ export function blendCardHtml(blend: DailyBlend): string {
 }
 
 function heroFrameSvg(compact = false): string {
-  const left = compact ? 'M48 438 A352 352 0 0 1 310 118' : 'M48 438 A352 352 0 0 1 356 72';
-  const dome = compact ? 'M310 118 A90 90 0 0 1 490 118' : 'M356 72 A44 44 0 0 1 444 72';
-  const right = compact ? 'M490 118 A352 352 0 0 1 752 438' : 'M444 72 A352 352 0 0 1 752 438';
+  const left = compact ? 'M48 438 A352 352 0 0 1 304 118' : 'M48 438 A352 352 0 0 1 348 72';
+  const dome = compact ? 'M304 118 A96 96 0 0 1 496 118' : 'M348 72 A52 52 0 0 1 452 72';
+  const right = compact ? 'M496 118 A352 352 0 0 1 752 438' : 'M452 72 A352 352 0 0 1 752 438';
   const cls = compact ? 'daily-hero-arc daily-hero-arc-compact' : 'daily-hero-arc';
   return `<svg class="${cls}" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
           <path d="${left}" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
@@ -164,11 +164,11 @@ function heroFrameSvg(compact = false): string {
 
 function heroMedallionHtml(): string {
   return `<div class="daily-hero-medallion" aria-hidden="true">
-          <svg class="daily-sunrise" viewBox="0 0 40 22" focusable="false">
-            <g fill="none" stroke="#4A5A4E" stroke-width="1.15" stroke-linecap="round">
-              <path d="M3.5 16.5h33"/>
-              <path d="M12 16.5a8 8 0 0 1 16 0"/>
-              <path d="M20 6.2V2.8M13.1 8.1 11.2 5.4M26.9 8.1 28.8 5.4M8.4 12.1 5.8 10.4M31.6 12.1 34.2 10.4"/>
+          <svg class="daily-sunrise" viewBox="0 0 36 18" focusable="false">
+            <g fill="none" stroke="#4A5A4E" stroke-width="1.1" stroke-linecap="round">
+              <path d="M4 14.2h28"/>
+              <path d="M12 14.2a6 6 0 0 1 12 0"/>
+              <path d="M18 6.6V4.8M13.6 7.6 12.6 6.3M22.4 7.6 23.4 6.3M9.6 10.4 8.2 9.6M26.4 10.4 27.8 9.6"/>
             </g>
           </svg>
           <span>DAILY</span>
@@ -223,22 +223,22 @@ export function homeDailyHtml(): string {
           ${routineBotanicalsSvg()}
           <div class="routine-copy">
             <h2 id="daily-routine-titel" class="routine-kicker">So funktioniert die Routine</h2>
-            <p class="routine-core">Drei abgestimmte Sorten · 365 Tage</p>
-            <p class="routine-points"><span>Ohne langes Suchen</span><span>Einfache Routine</span><span>Ohne Aufwand</span></p>
+            <p class="routine-core">Drei Sorten · 365 Tage · 24/7</p>
+            <p class="routine-points">Kein langes Suchen · Kein Mixen · Einfache Routine ohne Aufwand</p>
           </div>
         </div>
         <ol class="daily-routine-list">
           <li>
             <h3>Morgens</h3>
-            <p>Klarer Start in den Tag – mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.</p>
+            <p>Mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.</p>
           </li>
           <li>
             <h3>Mittags</h3>
-            <p>Leichte, minzige Pause nach dem Essen – klar und frisch für den Nachmittag.</p>
+            <p>Minzige Pause nach dem Essen – klar und frisch für den Nachmittag.</p>
           </li>
           <li>
             <h3>Abends</h3>
-            <p>Ruhiges Ausklingen am Abend – sanft blumig mit Lavendel, koffeinfrei ins Abendritual.</p>
+            <p>Mit Lavendel koffeinfrei ins Abendritual.</p>
           </li>
         </ol>
       </div>
