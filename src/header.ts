@@ -1,5 +1,4 @@
 import { initCartUi } from './cart-ui';
-import { initFavorites } from './favorites';
 import { initReveal } from './reveal';
 import { initWebMcp } from './webmcp';
 
@@ -18,4 +17,3 @@ initHeader();
 initCartUi();
 initWebMcp();
 initReveal();
-initFavorites();

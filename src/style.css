@@ -293,7 +293,7 @@ a { color: var(--teeblatt); }
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1rem;
   cursor: pointer;
   list-style: none;
@@ -351,7 +351,7 @@ a { color: var(--teeblatt); }
   min-height: 44px;
   padding: 0.5rem 0.85rem;
   font-size: clamp(1.08rem, 1.45vw, 1.28rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
@@ -360,7 +360,7 @@ a { color: var(--teeblatt); }
 
 .site-head.is-scrolled .topnav a {
   font-size: 1rem;
-  font-weight: 620;
+  font-weight: 400;
   padding: 0.35rem 0.62rem;
 }
 
@@ -1404,70 +1404,6 @@ a.gear-name {
 
 .tea-card { position: relative; }
 
-.fav-toggle {
-  display: none;
-  position: absolute;
-  z-index: 2;
-  top: 0.45rem;
-  right: 0.45rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 252, 245, 0.92);
-  color: var(--teeblatt);
-  cursor: pointer;
-}
-
-html.js .fav-toggle { display: inline-flex; }
-
-.fav-toggle svg { width: 1.15rem; height: 1.15rem; }
-
-.fav-toggle[aria-pressed="true"] { color: #8b2a17; }
-
-.fav-toggle[aria-pressed="true"] path { fill: currentColor; }
-
-.merkliste {
-  margin: 0 0 1.5rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--linie);
-  border-radius: 16px;
-  background: var(--sage);
-}
-
-.merkliste h3 { margin: 0 0 0.55rem; }
-
-.merkliste-empty { margin: 0; color: var(--muted); }
-
-.merkliste-list {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.merkliste-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 12px;
-  background: var(--paper);
-}
-
-.merkliste-remove {
-  min-height: 2.75rem;
-  min-width: 2.75rem;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
 .tea-card[data-accessory="teekanne"] .tea-photo {
   border: 1.5px solid rgba(31, 60, 45, 0.28);
 }
@@ -2155,6 +2091,12 @@ address.contact {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .daily-card,
+  .daily-card:hover,
+  .daily-card:focus-visible {
+    transform: none;
+    transition: none;
+  }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
@@ -2182,7 +2124,7 @@ address.contact {
   color: inherit;
   text-decoration: none;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 .cart-count {
   display: inline-flex;
@@ -2199,7 +2141,7 @@ address.contact {
 
 .hero.daily-hero {
   min-height: 0;
-  padding: 3.2rem 0 1.4rem;
+  padding: 1.35rem 0 0.35rem;
   text-align: center;
   color: var(--tinte);
   background:
@@ -2210,7 +2152,8 @@ address.contact {
 .daily-hero .daily-hero-lead,
 .daily-hero .daily-lockup,
 .daily-hero .daily-link { color: var(--tinte); }
-.daily-hero-inner { max-width: 42rem; }
+.daily-hero-inner { max-width: 46rem; }
+.daily-hero .daily-lockup { margin-bottom: 0.35rem; }
 .daily-lockup {
   display: inline-flex;
   align-items: center;
@@ -2231,7 +2174,7 @@ address.contact {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-.daily-hero-title { font-size: clamp(3rem, 8vw, 5.4rem); margin: 0 0 0.8rem; }
+.daily-hero-title { font-size: clamp(1.85rem, 4.2vw, 2.7rem); margin: 0; }
 .daily-hero-lead { max-width: 34rem; margin: 0 auto 1.2rem; }
 .daily-hero-actions,
 .daily-card-actions,
@@ -2242,7 +2185,7 @@ address.contact {
   gap: 0.7rem;
   justify-content: center;
 }
-.daily-section { padding: 1.6rem 0 2.2rem; }
+.daily-section { padding: 0.85rem 0 2.2rem; }
 .daily-section-title { text-align: center; margin-bottom: 1.2rem; }
 .daily-grid {
   display: grid;
@@ -2253,10 +2196,26 @@ address.contact {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
   border-radius: 1.1rem;
   background: #fff;
   box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.daily-card:hover,
+.daily-card:focus-visible {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 36px rgba(31, 42, 46, 0.14);
+}
+.daily-card-title {
+  display: block;
+  margin: 0.15rem 0 0.45rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
 }
 .daily-card-gelb { background: #f6e7a8; }
 .daily-card-gruen { background: #d5e8c4; }

@@ -109,14 +109,39 @@ export function blendBySlug(slug: string): DailyBlend | undefined {
 
 const SUN_ARC = `<path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M12 30a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="1.25"/>`;
 
+/** Halbkreis: Mittelpunkt (32, 30), Radius 20. 0° rechts, 90° Scheitel, 180° links. */
+function arcPoint(degrees: number): { x: string; y: string } {
+  const radians = (degrees * Math.PI) / 180;
+  return {
+    x: (32 + 20 * Math.cos(radians)).toFixed(2),
+    y: (30 - 20 * Math.sin(radians)).toFixed(2),
+  };
+}
+
 export function dayMarkSvg(mark: DayMark): string {
   if (mark === 'morgen') {
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="16.2" cy="24.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
+    const point = arcPoint(155);
+    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="${point.x}" cy="${point.y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
   }
   if (mark === 'mittag') {
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="32" cy="9.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
+    const point = arcPoint(90);
+    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="${point.x}" cy="${point.y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
   }
-  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<path d="M50.2 21.4a4.1 4.1 0 1 0 1.3 7.4 3.15 3.15 0 1 1-1.3-7.4z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>`;
+  const point = arcPoint(25);
+  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<path d="${crescentPath(Number(point.x), Number(point.y))}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>`;
+}
+
+/** Mondsichel, deren äußerer Kreis auf dem Bogenpunkt zentriert ist und nach links öffnet. */
+function crescentPath(cx: number, cy: number): string {
+  const outer = 3.4;
+  const inner = 2.65;
+  const offset = 1.35;
+  const along = (outer * outer - inner * inner + offset * offset) / (2 * offset);
+  const rise = Math.sqrt(outer * outer - along * along);
+  const x = (cx + along).toFixed(2);
+  const top = (cy - rise).toFixed(2);
+  const bottom = (cy + rise).toFixed(2);
+  return `M${x} ${bottom}A${outer} ${outer} 0 1 1 ${x} ${top}A${inner} ${inner} 0 0 0 ${x} ${bottom}Z`;
 }
 
 export function dailyLockup(mark: DayMark): string {
@@ -134,22 +159,16 @@ function picture(blend: DailyBlend, eager: boolean): string {
 }
 
 export function blendCardHtml(blend: DailyBlend): string {
-  return `<article class="daily-card daily-card-${blend.tone}">
-          <a class="daily-card-media" href="${blend.path}">
+  return `<a class="daily-card daily-card-${blend.tone}" href="${blend.path}">
+          <div class="daily-card-media">
             ${picture(blend, false)}
-          </a>
+          </div>
           <div class="daily-card-copy">
             ${dailyLockup(blend.mark)}
-            <h3><a class="daily-card-title" href="${blend.path}">${blend.name}</a></h3>
-            <p class="daily-brew">${blend.brew}</p>
-            <p class="daily-idea">${blend.idea}</p>
-            <p class="daily-price">${PRICE_LABEL}</p>
-            <div class="daily-card-actions">
-              <a class="daily-link" href="${blend.path}">Zur Sorte</a>
-              <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
-            </div>
+            <span class="daily-card-title">${blend.name}</span>
+            <span class="daily-price">${PRICE_LABEL}</span>
           </div>
-        </article>`;
+        </a>`;
 }
 
 export function homeDailyHtml(): string {
@@ -157,12 +176,7 @@ export function homeDailyHtml(): string {
   return `<section class="hero daily-hero" aria-labelledby="hero-title">
       <div class="wrap daily-hero-inner">
         ${dailyLockup('mittag')}
-        <h1 id="hero-title" class="daily-hero-title">Daily Line</h1>
-        <p class="daily-hero-lead">Drei Tees für den Tag: First Light am Morgen, Midday Pause am Mittag, Slow Down am Abend.</p>
-        <div class="daily-hero-actions">
-          <a class="daily-cart-btn" href="#daily-sorten">Zu den Sorten</a>
-          <a class="daily-link" href="#daily-set">Zum 3er-Set</a>
-        </div>
+        <h1 id="hero-title" class="daily-hero-title">First Light, Midday Pause &amp; Slow Down</h1>
       </div>
     </section>
 
@@ -175,39 +189,24 @@ export function homeDailyHtml(): string {
       </div>
     </section>
 
-    <section id="daily-set" class="daily-section daily-set" aria-labelledby="daily-set-titel">
-      <div class="wrap daily-set-inner">
-        <div>
-          <p class="daily-kicker">Daily Line</p>
-          <h2 id="daily-set-titel" class="daily-section-title">Das 3er-Set</h2>
-          <p>First Light, Midday Pause und Slow Down zusammen. Auf Wunsch mit Teesieb.</p>
-          <p class="daily-price">${PRICE_LABEL}</p>
-        </div>
-        <div class="daily-set-actions">
-          <button type="button" class="daily-cart-btn" data-add-cart="daily-line-set">3er-Set in den Warenkorb</button>
-          <button type="button" class="daily-cart-btn daily-cart-btn-ghost" data-add-cart="daily-line-set-sieb">3er-Set mit Teesieb in den Warenkorb</button>
-        </div>
-      </div>
-    </section>
-
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
         <h2 id="daily-routine-titel" class="daily-section-title">So funktioniert die Routine</h2>
         <ol class="daily-routine-list">
           <li>
             ${dailyLockup('morgen')}
-            <h3>Morgen</h3>
-            <p>First Light: 2,5 g auf 250 ml, 75–80 °C, 2–3 Minuten. Sencha, Zitrus und leichte Würze.</p>
+            <h3>Morgens</h3>
+            <p>Klarer Start in den Tag – mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.</p>
           </li>
           <li>
             ${dailyLockup('mittag')}
-            <h3>Mittag</h3>
-            <p>Midday Pause: 4 g auf 250 ml, kochendes Wasser, 8–10 Minuten abgedeckt. Minze, Kamille, Melisse und Apfel.</p>
+            <h3>Mittags</h3>
+            <p>Leichte, minzige Pause nach dem Essen – klar, frisch und koffeinfrei für den Nachmittag.</p>
           </li>
           <li>
             ${dailyLockup('abend')}
-            <h3>Abend</h3>
-            <p>Slow Down: 4 g auf 250 ml, kochendes Wasser, 8–10 Minuten abgedeckt. Kamille, Melisse, Lavendel und Rosenblüten.</p>
+            <h3>Abends</h3>
+            <p>Ruhiges Ausklingen am Abend – sanft, blumig mit Lavendel und koffeinfrei für dein Abendritual.</p>
           </li>
         </ol>
       </div>

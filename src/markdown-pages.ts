@@ -155,7 +155,7 @@ function findenMarkdown(): string {
     .join('\n');
   return `# Finden
 
-Tee für den Moment vorschlagen lassen. Pflicht ist ein Moment, mehrere sind möglich. Geschmack kann leer bleiben. Koffein steht vorausgewählt auf Egal. Die Finder-Auswahl wird nicht gespeichert. Eine Merkliste bleibt nur in diesem Browser. Es gibt kein Konto. Die Vorschläge sind ein bis drei Tees, nach denselben Regeln wie auf der Seite.
+Tee für den Moment vorschlagen lassen. Pflicht ist ein Moment, mehrere sind möglich. Geschmack kann leer bleiben. Koffein steht vorausgewählt auf Egal. Die Finder-Auswahl wird nicht gespeichert. Es gibt kein Konto. Die Vorschläge sind ein bis drei Tees, nach denselben Regeln wie auf der Seite.
 
 ## Momente
 
