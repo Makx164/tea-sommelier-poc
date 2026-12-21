@@ -65,7 +65,7 @@ export function initReveal(): void {
 }
 
 function keep(el: HTMLElement): boolean {
-  if (el.closest('.hero, .site-head, .footer, .daily-page')) return false;
+  if (el.closest('.hero, .site-head, .footer, .daily-page, .routine-stage')) return false;
   if (el.closest('[hidden]')) return false;
   const card = el.closest('.tea-card, .blog-card, .daily-routine-list > li');
   return !card || card === el;

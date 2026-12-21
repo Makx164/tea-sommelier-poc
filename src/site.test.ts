@@ -110,14 +110,26 @@ describe('Hero', () => {
     expect(hero).not.toContain('Das 3er-Set');
     expect(hero).not.toContain('daily-line-set');
     expect(hero).not.toContain('In den Warenkorb');
-    expect(hero).toContain('So funktioniert die Routine');
-    expect(hero).toContain('Drei Sorten · 365 Tage · 24/7');
-    expect(hero).toContain('Kein langes Suchen · Kein Mixen · Einfache Routine');
+    expect(hero).toContain('routine-mindmap');
+    expect(hero).not.toContain('So funktioniert die Routine');
+    expect(hero).not.toContain('365 Tage');
+    expect(hero).not.toContain('Kein langes Suchen');
     expect(hero).not.toContain('Einfache Routine ohne Aufwand');
+    for (const trait of [
+      '3 Sorten',
+      'täglich',
+      'feste Routine',
+      'kleiner Aufwand',
+      'kein Mixen',
+      'Softdrink-Alternative',
+      'ungesüßt',
+    ]) {
+      expect(hero, trait).toContain(`<span>${trait}</span>`);
+    }
     expect(hero).toContain('routine-botanicals');
-    expect(hero).toContain('>Routine<');
+    expect(hero).toContain('>Routine</h2>');
     expect(hero).not.toContain('Drei abgestimmte Sorten für jeden Tag im Jahr');
-    const routine = hero.slice(hero.indexOf('So funktioniert die Routine'));
+    const routine = hero.slice(hero.indexOf('class="routine-stage"'));
     expect(routine).not.toContain('daily-sun');
     expect(hero).toContain('Mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.');
     expect(hero).toContain('Minzige Pause nach dem Essen – klar und frisch für den Nachmittag.');

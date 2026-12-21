@@ -144,8 +144,9 @@
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
         <div class="routine-stage">
-          <p class="routine-display" aria-hidden="true">Routine</p>
-          <svg class="routine-botanicals" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+          <div class="routine-lead">
+            <h2 id="daily-routine-titel" class="routine-display">Routine</h2>
+            <svg class="routine-botanicals" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
           <path d="M38 186c8-30 18-62 36-96 10-18 22-34 38-50" fill="none" stroke="#4F6F58" stroke-width="1.15" stroke-linecap="round"/>
           <path d="M70 108c-4-16-16-26-30-28 2 14 12 24 30 28Z" fill="#4F6F58" fill-opacity="0.8"/>
           <path d="M78 92c14-8 28-6 36 6-12 6-24 6-36-6Z" fill="#B65A3A" fill-opacity="0.74"/>
@@ -163,10 +164,23 @@
           <path d="M158 154c-14-4-26 2-30 12 12 2 22-2 30-12Z" fill="#B65A3A" fill-opacity="0.66"/>
           <path d="M188 126c8-12 20-18 32-16-4 12-14 18-32 16Z" fill="#4F6F58" fill-opacity="0.82"/>
         </svg>
-          <div class="routine-copy">
-            <h2 id="daily-routine-titel" class="routine-kicker">So funktioniert die Routine</h2>
-            <p class="routine-core">Drei Sorten · 365 Tage · 24/7</p>
-            <p class="routine-points">Kein langes Suchen · Kein Mixen · Einfache Routine</p>
+          </div>
+          <div class="routine-mindmap">
+            <svg class="routine-mindmap-web" viewBox="0 0 560 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M255 82 C232 64 214 52 192 48" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M308 82 C336 60 362 46 390 42" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M256 118 C242 132 228 140 212 144" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M308 118 C332 138 354 152 378 158" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+            </svg>
+            <ul class="routine-mindmap-list" aria-label="Merkmale der Routine">
+              <li class="rm-node rm-sorten"><span>3 Sorten</span></li>
+              <li class="rm-node rm-taeglich"><span>täglich</span></li>
+              <li class="rm-node rm-mixen"><span>kein Mixen</span></li>
+              <li class="rm-node rm-hub"><span>feste Routine</span></li>
+              <li class="rm-node rm-aufwand"><span>kleiner Aufwand</span></li>
+              <li class="rm-node rm-softdrink"><span>Softdrink-Alternative</span></li>
+              <li class="rm-node rm-ungesuesst"><span>ungesüßt</span></li>
+            </ul>
           </div>
         </div>
         <ol class="daily-routine-list">

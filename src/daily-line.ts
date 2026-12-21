@@ -196,6 +196,15 @@ function routineBotanicalsSvg(): string {
         </svg>`;
 }
 
+function routineMindmapSvg(): string {
+  return `<svg class="routine-mindmap-web" viewBox="0 0 560 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M255 82 C232 64 214 52 192 48" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M308 82 C336 60 362 46 390 42" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M256 118 C242 132 228 140 212 144" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+              <path d="M308 118 C332 138 354 152 378 158" fill="none" stroke="rgba(31, 60, 45, 0.18)" stroke-width="1"/>
+            </svg>`;
+}
+
 export function homeDailyHtml(): string {
   const cards = DAILY_BLENDS.map((blend, index) => blendCardHtml(blend, { eager: true, priority: index === 0 })).join(
     '\n        ',
@@ -221,12 +230,21 @@ export function homeDailyHtml(): string {
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
         <div class="routine-stage">
-          <p class="routine-display" aria-hidden="true">Routine</p>
-          ${routineBotanicalsSvg()}
-          <div class="routine-copy">
-            <h2 id="daily-routine-titel" class="routine-kicker">So funktioniert die Routine</h2>
-            <p class="routine-core">Drei Sorten · 365 Tage · 24/7</p>
-            <p class="routine-points">Kein langes Suchen · Kein Mixen · Einfache Routine</p>
+          <div class="routine-lead">
+            <h2 id="daily-routine-titel" class="routine-display">Routine</h2>
+            ${routineBotanicalsSvg()}
+          </div>
+          <div class="routine-mindmap">
+            ${routineMindmapSvg()}
+            <ul class="routine-mindmap-list" aria-label="Merkmale der Routine">
+              <li class="rm-node rm-sorten"><span>3 Sorten</span></li>
+              <li class="rm-node rm-taeglich"><span>täglich</span></li>
+              <li class="rm-node rm-mixen"><span>kein Mixen</span></li>
+              <li class="rm-node rm-hub"><span>feste Routine</span></li>
+              <li class="rm-node rm-aufwand"><span>kleiner Aufwand</span></li>
+              <li class="rm-node rm-softdrink"><span>Softdrink-Alternative</span></li>
+              <li class="rm-node rm-ungesuesst"><span>ungesüßt</span></li>
+            </ul>
           </div>
         </div>
         <ol class="daily-routine-list">
