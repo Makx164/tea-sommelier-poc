@@ -93,7 +93,11 @@ describe('Hero', () => {
     expect(cssFonts).toContain('bebas-neue-latin-400-normal.woff2');
     expect(hero).toContain('deine Routine leicht gemacht');
     expect(hero).toContain('daily-hero-arc');
+    expect(hero).toContain('daily-hero-medallion');
+    expect(hero).toContain('daily-sunrise');
     expect(hero).toContain('DAILY');
+    expect(hero).toContain('fill="#4F6F58"');
+    expect(hero).toContain('fill="#B65A3A"');
     expect(hero).not.toContain('>Die drei Sorten<');
     expect(hero).not.toContain('Preis folgt');
     expect(hero).toContain('First Light');

@@ -150,30 +150,49 @@ export function blendCardHtml(blend: DailyBlend): string {
         </a>`;
 }
 
-function heroFrameSvg(): string {
-  return `<svg class="daily-hero-arc" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-          <path d="M48 438 A352 352 0 0 1 356 72" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
-          <path d="M356 72 A44 44 0 0 1 444 72" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
-          <path d="M444 72 A352 352 0 0 1 752 438" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
-          <g fill="none" stroke="#4A5A4E" stroke-width="1" stroke-linecap="round">
-            <path d="M380 50h40"/>
-            <path d="M389 50a11 11 0 0 1 22 0"/>
-            <path d="M400 36v-5M391 39l-3-4M409 39l3-4M385 45l-4-2M415 45l4-2"/>
-          </g>
-          <text x="400" y="67" text-anchor="middle" fill="#4A5A4E" font-size="10" letter-spacing="2.8" font-family="Inter, sans-serif">DAILY</text>
+function heroFrameSvg(compact = false): string {
+  const left = compact ? 'M48 438 A352 352 0 0 1 310 118' : 'M48 438 A352 352 0 0 1 356 72';
+  const dome = compact ? 'M310 118 A90 90 0 0 1 490 118' : 'M356 72 A44 44 0 0 1 444 72';
+  const right = compact ? 'M490 118 A352 352 0 0 1 752 438' : 'M444 72 A352 352 0 0 1 752 438';
+  const cls = compact ? 'daily-hero-arc daily-hero-arc-compact' : 'daily-hero-arc';
+  return `<svg class="${cls}" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+          <path d="${left}" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+          <path d="${dome}" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
+          <path d="${right}" fill="none" stroke="rgba(31, 60, 45, 0.16)" stroke-width="1"/>
         </svg>`;
 }
 
+function heroMedallionHtml(): string {
+  return `<div class="daily-hero-medallion" aria-hidden="true">
+          <svg class="daily-sunrise" viewBox="0 0 40 22" focusable="false">
+            <g fill="none" stroke="#4A5A4E" stroke-width="1.15" stroke-linecap="round">
+              <path d="M3.5 16.5h33"/>
+              <path d="M12 16.5a8 8 0 0 1 16 0"/>
+              <path d="M20 6.2V2.8M13.1 8.1 11.2 5.4M26.9 8.1 28.8 5.4M8.4 12.1 5.8 10.4M31.6 12.1 34.2 10.4"/>
+            </g>
+          </svg>
+          <span>DAILY</span>
+        </div>`;
+}
+
 function routineBotanicalsSvg(): string {
-  return `<svg class="routine-botanicals" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
-          <path d="M28 168c18-28 34-62 42-108" fill="none" stroke="#4F6F58" stroke-width="1.1" stroke-linecap="round"/>
-          <path d="M70 78c-16-8-28-6-38 4 14 2 26 8 38-4Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
-          <path d="M66 104c18-4 30 2 36 14-16 0-28-4-36-14Z" fill="none" stroke="#B65A3A" stroke-width="1"/>
-          <path d="M58 132c-14-2-24 4-28 14 12-1 22-4 28-14Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
-          <path d="M118 160c8-36 22-70 48-104" fill="none" stroke="#B65A3A" stroke-width="1.1" stroke-linecap="round"/>
-          <path d="M150 78c14-10 28-10 40-2-12 6-26 10-40 2Z" fill="none" stroke="#B65A3A" stroke-width="1"/>
-          <path d="M140 108c-16-6-28-2-34 10 14 0 26-2 34-10Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
-          <path d="M158 128c16-2 28 4 32 16-14-1-24-6-32-16Z" fill="none" stroke="#4F6F58" stroke-width="1"/>
+  return `<svg class="routine-botanicals" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+          <path d="M38 186c8-30 18-62 36-96 10-18 22-34 38-50" fill="none" stroke="#4F6F58" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M70 108c-4-16-16-26-30-28 2 14 12 24 30 28Z" fill="#4F6F58" fill-opacity="0.8"/>
+          <path d="M78 92c14-8 28-6 36 6-12 6-24 6-36-6Z" fill="#B65A3A" fill-opacity="0.74"/>
+          <path d="M58 136c-14-8-28-6-36 6 12 4 24 4 36-6Z" fill="#4F6F58" fill-opacity="0.72"/>
+          <path d="M96 62c6-16 18-26 32-28-2 14-12 24-32 28Z" fill="#4F6F58" fill-opacity="0.84"/>
+          <path d="M86 78c-16-4-28 2-34 14 12 2 24-2 34-14Z" fill="#B65A3A" fill-opacity="0.68"/>
+          <path d="M104 184c12-36 30-70 58-104 12-14 26-28 42-40" fill="none" stroke="#B65A3A" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M154 92c16-10 32-10 42 0-12 8-28 10-42 0Z" fill="#B65A3A" fill-opacity="0.76"/>
+          <path d="M140 118c-16-8-32-4-40 8 14 4 28 2 40-8Z" fill="#4F6F58" fill-opacity="0.78"/>
+          <path d="M168 70c8-14 20-24 34-26-2 14-12 24-34 26Z" fill="#4F6F58" fill-opacity="0.8"/>
+          <path d="M176 108c16-4 30 2 36 14-14 2-26-2-36-14Z" fill="#B65A3A" fill-opacity="0.7"/>
+          <path d="M196 48c4-12 14-22 26-26 0 12-8 22-26 26Z" fill="#B65A3A" fill-opacity="0.72"/>
+          <path d="M126 188c14-24 34-44 64-60" fill="none" stroke="#4F6F58" stroke-width="1.05" stroke-linecap="round"/>
+          <path d="M176 136c14-8 28-6 36 4-12 6-24 8-36-4Z" fill="#4F6F58" fill-opacity="0.76"/>
+          <path d="M158 154c-14-4-26 2-30 12 12 2 22-2 30-12Z" fill="#B65A3A" fill-opacity="0.66"/>
+          <path d="M188 126c8-12 20-18 32-16-4 12-14 18-32 16Z" fill="#4F6F58" fill-opacity="0.82"/>
         </svg>`;
 }
 
@@ -182,6 +201,8 @@ export function homeDailyHtml(): string {
   return `<section class="hero daily-hero" aria-labelledby="hero-title">
       <div class="daily-hero-stage">
         ${heroFrameSvg()}
+        ${heroFrameSvg(true)}
+        ${heroMedallionHtml()}
         <h1 id="hero-title" class="daily-hero-title">Dein Tee für morgens,<br>mittags und abends</h1>
         <p class="daily-hero-slogan">deine Routine leicht gemacht</p>
       </div>
