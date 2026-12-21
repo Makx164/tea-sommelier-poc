@@ -46,18 +46,23 @@ function renderCartPage(): void {
   const empty = root.querySelector<HTMLElement>('[data-cart-empty]');
   const checkout = root.querySelector<HTMLFormElement>('[data-cart-checkout]');
   const itemsField = root.querySelector<HTMLInputElement>('[data-cart-items]');
-  if (!list || !empty || !checkout || !itemsField) return;
+  const summary = root.querySelector<HTMLElement>('[data-cart-summary]');
+  const sum = root.querySelector<HTMLElement>('[data-cart-sum]');
+  if (!list || !empty || !checkout || !itemsField || !summary || !sum) return;
 
   const paint = (): void => {
     const lines = namedCart();
+    const count = lines.reduce((total, line) => total + line.qty, 0);
     list.replaceChildren();
     empty.hidden = lines.length > 0;
     checkout.hidden = lines.length === 0;
+    summary.hidden = lines.length === 0;
+    sum.textContent = count === 1 ? '1 Artikel' : `${count} Artikel`;
     itemsField.value = JSON.stringify(readCart());
     for (const line of lines) {
       const item = document.createElement('li');
       item.className = 'cart-line';
-      item.innerHTML = `<img class="cart-thumb" src="${escapeHtml(line.thumb)}" alt="" width="72" height="72"><div class="cart-copy"><strong>${escapeHtml(line.name)}</strong><p>${escapeHtml(line.priceLabel)}</p></div>`;
+      item.innerHTML = `<img class="cart-thumb" src="${escapeHtml(line.thumb)}" alt="" width="88" height="88"><div class="cart-copy"><strong>${escapeHtml(line.name)}</strong></div>`;
       const stepper = document.createElement('div');
       stepper.className = 'cart-stepper';
       const minus = document.createElement('button');

@@ -1,5 +1,4 @@
 import { blendBySlug, blendPageMain, DAILY_BLENDS } from './daily-line';
-import { PRICE_LABEL, shopMode } from './shop-config';
 import { applyBrandHtml } from './brand-html';
 import { pageUrl, renderHead, sliceMarked } from './site-html';
 
@@ -84,31 +83,33 @@ export function renderCartDocument(options: {
   styleHref: string;
   scriptHref: string;
 }): string {
-  const preview =
-    shopMode === 'preview'
-      ? '<p class="daily-preview-note">Vorschaumodus: Es gibt keine Zahlungsfelder. Die Kasse führt zu einer Demo-Bestätigung.</p>'
-      : '<p class="daily-preview-note">Die Kasse öffnet Stripe Checkout.</p>';
   return shopDocument({
     sourceHtml: options.sourceHtml,
     title: 'Warenkorb – Teelotse',
-    description: 'Warenkorb der Daily Line. Preise folgen. Im Vorschaumodus wird nichts berechnet.',
+    description: 'Warenkorb der Daily Line.',
     path: '/warenkorb',
     robots: 'noindex, follow',
     styleHref: options.styleHref,
     scriptHref: options.scriptHref,
-    main: `<section class="daily-section cart-page" data-cart-page aria-labelledby="cart-title">
-      <div class="wrap">
+    bodyClass: 'shop-body',
+    main: `<section class="cart-page" data-cart-page aria-labelledby="cart-title">
+      <div class="wrap cart-wrap">
+        <p class="cart-kicker">Daily Line</p>
         <h1 id="cart-title">Warenkorb</h1>
-        <p>Daily Line, ${PRICE_LABEL}.</p>
-        ${preview}
-        <p data-cart-empty>Der Warenkorb ist leer. <a class="daily-text-link" href="/#daily-sorten">Zu den Sorten</a></p>
+        <div class="cart-empty" data-cart-empty>
+          <p class="cart-empty-title">Dein Warenkorb ist leer.</p>
+          <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
+        </div>
         <ul class="cart-list" data-cart-list></ul>
+        <div class="cart-summary" data-cart-summary hidden>
+          <p data-cart-sum>0 Artikel</p>
+        </div>
         <form method="post" action="/api/checkout" data-cart-checkout hidden>
           <input type="hidden" name="items" data-cart-items value="[]">
           <button type="submit" class="daily-cart-btn">Zur Kasse</button>
         </form>
         <noscript>
-          <p>Ohne JavaScript bleibt der Warenkorb leer. Die Sorten stehen auf der Startseite.</p>
+          <p>Die Sorten stehen auf der Startseite.</p>
         </noscript>
       </div>
     </section>`,
@@ -123,22 +124,20 @@ export function renderThanksDocument(options: {
   return shopDocument({
     sourceHtml: options.sourceHtml,
     title: 'Danke – Teelotse',
-    description: 'Bestätigung der Daily-Line-Vorschau.',
+    description: 'Bestätigung der Daily Line.',
     path: '/danke',
     robots: 'noindex, follow',
     styleHref: options.styleHref,
     scriptHref: options.scriptHref,
-    main: `<section class="daily-section thanks-page" aria-labelledby="thanks-title">
-      <div class="wrap">
+    bodyClass: 'shop-body',
+    main: `<section class="thanks-page" aria-labelledby="thanks-title">
+      <div class="wrap cart-wrap">
+        <p class="cart-kicker">Daily Line</p>
         <h1 id="thanks-title">Danke</h1>
-        <div data-demo-thanks hidden>
-          <p>Demo-Bestätigung: Im Vorschaumodus wurde nichts berechnet und keine Zahlung angenommen.</p>
-          <p>Die Daily Line bleibt eine Vorschau. Der Preis folgt.</p>
-        </div>
-        <div data-plain-thanks>
-          <p>Danke für den Besuch der Daily Line. Eine echte Bestellung ist in dieser Vorschau nicht möglich.</p>
-        </div>
-        <p><a class="daily-text-link" href="/">Zur Daily Line</a></p>
+        <p class="thanks-lead">Deine Auswahl ist angekommen.</p>
+        <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
+        <div data-demo-thanks hidden></div>
+        <div data-plain-thanks hidden></div>
       </div>
     </section>`,
   });

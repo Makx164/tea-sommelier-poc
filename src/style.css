@@ -2093,7 +2093,8 @@ address.contact {
 @media (prefers-reduced-motion: reduce) {
   .daily-card,
   .daily-card:hover,
-  .daily-card:focus-visible {
+  .daily-card:focus-visible,
+  .daily-card::before {
     transform: none;
     transition: none;
   }
@@ -2141,7 +2142,7 @@ address.contact {
 
 .hero.daily-hero {
   min-height: 0;
-  padding: 1.35rem 0 0.35rem;
+  padding: 3.6rem 0 2.8rem;
   text-align: center;
   color: var(--tinte);
   background:
@@ -2152,8 +2153,15 @@ address.contact {
 .daily-hero .daily-hero-lead,
 .daily-hero .daily-lockup,
 .daily-hero .daily-link { color: var(--tinte); }
-.daily-hero-inner { max-width: 46rem; }
-.daily-hero .daily-lockup { margin-bottom: 0.35rem; }
+.daily-hero-inner { max-width: 52rem; }
+.daily-hero .daily-lockup { margin-bottom: 0.85rem; }
+.daily-hero-slogan {
+  max-width: 28rem;
+  margin: 1rem auto 0;
+  color: var(--tinte);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.45;
+}
 .daily-lockup {
   display: inline-flex;
   align-items: center;
@@ -2174,7 +2182,7 @@ address.contact {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-.daily-hero-title { font-size: clamp(1.85rem, 4.2vw, 2.7rem); margin: 0; }
+.daily-hero-title { font-size: clamp(2.45rem, 6.2vw, 4.5rem); line-height: 1.02; margin: 0; }
 .daily-hero-lead { max-width: 34rem; margin: 0 auto 1.2rem; }
 .daily-hero-actions,
 .daily-card-actions,
@@ -2185,7 +2193,8 @@ address.contact {
   gap: 0.7rem;
   justify-content: center;
 }
-.daily-section { padding: 0.85rem 0 2.2rem; }
+.daily-section { padding: 0.4rem 0 2.4rem; }
+#daily-sorten.daily-section { padding-top: 0.2rem; }
 .daily-section-title { text-align: center; margin-bottom: 1.2rem; }
 .daily-grid {
   display: grid;
@@ -2193,6 +2202,7 @@ address.contact {
   gap: 1.1rem;
 }
 .daily-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2202,12 +2212,40 @@ address.contact {
   box-shadow: var(--shadow);
   color: inherit;
   text-decoration: none;
+  isolation: isolate;
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
+.daily-card::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% -8%;
+  z-index: -1;
+  border-radius: 1.4rem;
+  opacity: 0;
+  filter: blur(22px);
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+.daily-card-gelb::before { background: radial-gradient(circle at 50% 70%, rgba(240, 206, 102, 0.7), transparent 68%); }
+.daily-card-gruen::before { background: radial-gradient(circle at 50% 70%, rgba(145, 206, 138, 0.7), transparent 68%); }
+.daily-card-lila::before { background: radial-gradient(circle at 50% 70%, rgba(186, 152, 224, 0.7), transparent 68%); }
 .daily-card:hover,
 .daily-card:focus-visible {
   transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 18px 36px rgba(31, 42, 46, 0.14);
+}
+.daily-card:hover::before,
+.daily-card:focus-visible::before { opacity: 1; }
+.daily-card-gelb:hover,
+.daily-card-gelb:focus-visible {
+  box-shadow: 0 18px 36px rgba(31, 42, 46, 0.1), 0 14px 42px rgba(240, 206, 102, 0.45);
+}
+.daily-card-gruen:hover,
+.daily-card-gruen:focus-visible {
+  box-shadow: 0 18px 36px rgba(31, 42, 46, 0.1), 0 14px 42px rgba(145, 206, 138, 0.45);
+}
+.daily-card-lila:hover,
+.daily-card-lila:focus-visible {
+  box-shadow: 0 18px 36px rgba(31, 42, 46, 0.1), 0 14px 42px rgba(186, 152, 224, 0.45);
 }
 .daily-card-title {
   display: block;
@@ -2307,6 +2345,13 @@ address.contact {
   background: #f3eee4;
   text-align: center;
 }
+.daily-routine-intro {
+  max-width: 40rem;
+  margin: -0.2rem auto 1.5rem;
+  text-align: center;
+  color: var(--tinte);
+  line-height: 1.55;
+}
 .daily-routine-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2327,7 +2372,18 @@ address.contact {
   color: var(--muted);
 }
 .mehr-tee-title { color: var(--tinte); }
-.daily-page { padding: 1.6rem 0 3rem; }
+.daily-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin: 0.4rem 0 0.2rem;
+  color: var(--tinte);
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+.daily-back svg { width: 1.15rem; height: 1.15rem; }
+.daily-page { padding: 0.6rem 0 3rem; }
 .daily-page-gelb { background: #f6e7a8; }
 .daily-page-gruen { background: #d5e8c4; }
 .daily-page-lila { background: #e0d0ea; }
@@ -2363,23 +2419,58 @@ address.contact {
 .daily-ingredients li span { min-width: 3.4rem; font-weight: 650; }
 .daily-preview-note { color: var(--muted); }
 .daily-page-lila .daily-preview-note { color: #4A504C; }
-.cart-page, .thanks-page { padding: 2.2rem 0 3rem; }
-.cart-list { margin: 1rem 0; padding: 0; list-style: none; }
+body.shop-body { background: #FAF9F5; }
+.cart-page, .thanks-page { padding: 3.2rem 0 4rem; }
+.cart-wrap { max-width: 46rem; }
+.cart-kicker {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: #1F3C2D;
+}
+.cart-page h1,
+.thanks-page h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  margin: 0 0 1.6rem;
+}
+.cart-empty { padding: 1.4rem 0 0.4rem; }
+.cart-empty-title {
+  margin: 0 0 1.1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.cart-list { margin: 0.4rem 0 0; padding: 0; list-style: none; }
 .cart-line {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
-  gap: 0.8rem;
+  gap: 1rem;
   align-items: center;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--linie);
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgba(31, 60, 45, 0.12);
 }
 .cart-thumb {
-  width: 72px;
-  height: 72px;
+  width: 88px;
+  height: 88px;
   object-fit: cover;
-  border-radius: 0.7rem;
+  border-radius: 0.85rem;
 }
-.cart-copy p { margin: 0.15rem 0 0; }
+.cart-copy strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+.cart-summary {
+  display: flex;
+  justify-content: flex-end;
+  margin: 1.1rem 0 1.2rem;
+  color: #1F3C2D;
+  letter-spacing: 0.02em;
+}
+.cart-summary p { margin: 0; }
+.thanks-lead { margin: 0 0 1.4rem; font-size: 1.08rem; }
 .cart-stepper {
   display: inline-flex;
   align-items: center;

@@ -86,6 +86,9 @@ describe('Hero', () => {
     const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero'), indexHtml.indexOf('id="finden"'));
     expect(hero).toContain('id="hero-title"');
     expect(hero).toContain('First Light, Midday Pause &amp; Slow Down');
+    expect(hero).toContain('Deine Tee-Routine – ganz ohne Nachdenken.');
+    expect(hero).not.toContain('>Die drei Sorten<');
+    expect(hero).not.toContain('Preis folgt');
     expect(hero).toContain('First Light');
     expect(hero).toContain('Midday Pause');
     expect(hero).toContain('Slow Down');
@@ -97,6 +100,9 @@ describe('Hero', () => {
     expect(hero).not.toContain('daily-line-set');
     expect(hero).not.toContain('In den Warenkorb');
     expect(hero).toContain('So funktioniert die Routine');
+    expect(hero).toContain('Drei abgestimmte Sorten für jeden Tag im Jahr – ohne langes Suchen, ohne komplizierte Regeln. So entsteht ganz von selbst eine gute Routine, aus der du ohne Aufwand das Meiste herausholst.');
+    const routine = hero.slice(hero.indexOf('So funktioniert die Routine'));
+    expect(routine).not.toContain('daily-sun');
     expect(hero).toContain('Klarer Start in den Tag – mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.');
     expect(hero).toContain('Leichte, minzige Pause nach dem Essen – klar, frisch und koffeinfrei für den Nachmittag.');
     expect(hero).toContain('Ruhiges Ausklingen am Abend – sanft, blumig mit Lavendel und koffeinfrei für dein Abendritual.');

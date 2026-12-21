@@ -1,4 +1,4 @@
-import { PRICE_LABEL, type ProductId } from './shop-config';
+import type { ProductId } from './shop-config';
 
 export type DayMark = 'morgen' | 'mittag' | 'abend';
 
@@ -119,29 +119,9 @@ function arcPoint(degrees: number): { x: string; y: string } {
 }
 
 export function dayMarkSvg(mark: DayMark): string {
-  if (mark === 'morgen') {
-    const point = arcPoint(155);
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="${point.x}" cy="${point.y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
-  }
-  if (mark === 'mittag') {
-    const point = arcPoint(90);
-    return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="${point.x}" cy="${point.y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
-  }
-  const point = arcPoint(25);
-  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<path d="${crescentPath(Number(point.x), Number(point.y))}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>`;
-}
-
-/** Mondsichel, deren äußerer Kreis auf dem Bogenpunkt zentriert ist und nach links öffnet. */
-function crescentPath(cx: number, cy: number): string {
-  const outer = 3.4;
-  const inner = 2.65;
-  const offset = 1.35;
-  const along = (outer * outer - inner * inner + offset * offset) / (2 * offset);
-  const rise = Math.sqrt(outer * outer - along * along);
-  const x = (cx + along).toFixed(2);
-  const top = (cy - rise).toFixed(2);
-  const bottom = (cy + rise).toFixed(2);
-  return `M${x} ${bottom}A${outer} ${outer} 0 1 1 ${x} ${top}A${inner} ${inner} 0 0 0 ${x} ${bottom}Z`;
+  const degrees = mark === 'morgen' ? 155 : mark === 'mittag' ? 90 : 25;
+  const point = arcPoint(degrees);
+  return `<svg class="daily-sun" viewBox="0 0 64 36" aria-hidden="true" focusable="false">${SUN_ARC}<circle cx="${point.x}" cy="${point.y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
 }
 
 export function dailyLockup(mark: DayMark): string {
@@ -166,7 +146,6 @@ export function blendCardHtml(blend: DailyBlend): string {
           <div class="daily-card-copy">
             ${dailyLockup(blend.mark)}
             <span class="daily-card-title">${blend.name}</span>
-            <span class="daily-price">${PRICE_LABEL}</span>
           </div>
         </a>`;
 }
@@ -177,12 +156,12 @@ export function homeDailyHtml(): string {
       <div class="wrap daily-hero-inner">
         ${dailyLockup('mittag')}
         <h1 id="hero-title" class="daily-hero-title">First Light, Midday Pause &amp; Slow Down</h1>
+        <p class="daily-hero-slogan">Deine Tee-Routine – ganz ohne Nachdenken.</p>
       </div>
     </section>
 
-    <section id="daily-sorten" class="daily-section" aria-labelledby="daily-sorten-titel">
+    <section id="daily-sorten" class="daily-section" aria-label="Die drei Sorten">
       <div class="wrap">
-        <h2 id="daily-sorten-titel" class="daily-section-title">Die drei Sorten</h2>
         <div class="daily-grid">
         ${cards}
         </div>
@@ -192,19 +171,17 @@ export function homeDailyHtml(): string {
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
         <h2 id="daily-routine-titel" class="daily-section-title">So funktioniert die Routine</h2>
+        <p class="daily-routine-intro">Drei abgestimmte Sorten für jeden Tag im Jahr – ohne langes Suchen, ohne komplizierte Regeln. So entsteht ganz von selbst eine gute Routine, aus der du ohne Aufwand das Meiste herausholst.</p>
         <ol class="daily-routine-list">
           <li>
-            ${dailyLockup('morgen')}
             <h3>Morgens</h3>
             <p>Klarer Start in den Tag – mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.</p>
           </li>
           <li>
-            ${dailyLockup('mittag')}
             <h3>Mittags</h3>
             <p>Leichte, minzige Pause nach dem Essen – klar, frisch und koffeinfrei für den Nachmittag.</p>
           </li>
           <li>
-            ${dailyLockup('abend')}
             <h3>Abends</h3>
             <p>Ruhiges Ausklingen am Abend – sanft, blumig mit Lavendel und koffeinfrei für dein Abendritual.</p>
           </li>
@@ -218,6 +195,12 @@ export function blendPageMain(blend: DailyBlend): string {
     .map((item) => `<li><span>${item.grams}</span> ${item.name}</li>`)
     .join('\n            ');
   return `<article class="daily-page daily-page-${blend.tone}">
+      <div class="wrap">
+        <a class="daily-back" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Zurück</span>
+        </a>
+      </div>
       <div class="wrap daily-page-hero">
         <figure class="daily-page-figure">
           ${picture(blend, true)}
@@ -227,8 +210,6 @@ export function blendPageMain(blend: DailyBlend): string {
           <h1>${blend.name}</h1>
           <p class="daily-brew">${blend.brew}</p>
           <p class="daily-caffeine">${blend.caffeineNote}</p>
-          <p class="daily-price">${PRICE_LABEL}</p>
-          <p class="daily-preview-note">Vorschau: Der Preis folgt. Im Vorschaumodus wird nichts berechnet.</p>
           <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
         </div>
       </div>

@@ -5,7 +5,6 @@ import { formatDate, loadPosts, visiblePosts, type Post } from './blog';
 import { DISCOVER_LISTS, teasForList } from './collections';
 import { DAILY_BLENDS, blendBySlug } from './daily-line';
 import { MIXER_TEXT } from './mixer';
-import { PRICE_LABEL } from './shop-config';
 import { teas } from './recommender';
 import { MARKDOWN_TYPE, notFoundMarkdown, wantsMarkdown } from './markdown-negotiate';
 import { OCCASIONS, OCCASION_LABEL, OCCASION_NOTE, TASTES, TASTE_LABEL } from './types';
@@ -139,8 +138,6 @@ ${blend.idea}
 ## Kräuter- und Aromaporträt
 
 ${blend.portrait}
-
-${PRICE_LABEL}
 `;
 }
 
@@ -267,8 +264,8 @@ function buildPages(includeDrafts: boolean): Map<string, string> {
   for (const blend of DAILY_BLENDS) {
     pages.set(blend.path, blendMarkdown(blend.id));
   }
-  pages.set('/warenkorb', `# Warenkorb\n\nDaily Line, ${PRICE_LABEL}. Im Vorschaumodus wird nichts berechnet.\n`);
-  pages.set('/danke', '# Danke\n\nDemo-Bestätigung der Daily-Line-Vorschau. Es wurde nichts berechnet.\n');
+  pages.set('/warenkorb', '# Warenkorb\n\nWarenkorb der Daily Line.\n');
+  pages.set('/danke', '# Danke\n\nDeine Auswahl ist angekommen.\n');
   pages.set('/finden', findenMarkdown());
   pages.set('/entdecken', entdeckenMarkdown());
   pages.set('/create', createMarkdown());

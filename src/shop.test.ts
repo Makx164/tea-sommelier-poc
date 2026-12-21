@@ -47,7 +47,10 @@ describe('Daily Line Shop', () => {
       expect(html, blend.id).toContain('Zutaten je 100 g');
       expect(html, blend.id).toContain(blend.caffeineNote);
       expect(html, blend.id).toContain('In den Warenkorb');
-      expect(html, blend.id).toContain(PRICE_LABEL);
+      expect(html, blend.id).not.toContain('Preis folgt');
+      expect(html, blend.id).not.toContain('Vorschau');
+      expect(html, blend.id).toContain('class="daily-back"');
+      expect(html, blend.id).toContain('href="/"');
       expect(html, blend.id).toContain('daily-sun');
       expect(html, blend.id).not.toContain('type="card"');
       expect(html, blend.id).not.toContain('Kreditkarte');
@@ -78,10 +81,14 @@ describe('Daily Line Shop', () => {
       scriptHref: '/src/main.ts',
     });
     expect(cart).toContain('action="/api/checkout"');
-    expect(cart).toContain('Vorschaumodus');
+    expect(cart).not.toContain('Vorschaumodus');
+    expect(cart).not.toContain('Preis folgt');
+    expect(cart).toContain('Zu den Sorten');
     expect(cart).not.toContain('autocomplete="cc-');
     expect(cart).not.toContain('Kartennummer');
-    expect(thanks).toContain('Demo-Bestätigung');
+    expect(thanks).toContain('Deine Auswahl ist angekommen.');
+    expect(thanks).not.toContain('Demo-Bestätigung');
+    expect(thanks).not.toContain('Preis folgt');
     expect(thanks).toContain('data-demo-thanks');
     expect(indexHtml).toContain('data-cart-count');
     expect(readFileSync('impressum.html', 'utf8')).toContain('data-cart-count');
