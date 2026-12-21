@@ -155,7 +155,7 @@ export function homeDailyHtml(): string {
   return `<section class="hero daily-hero" aria-labelledby="hero-title">
       <div class="wrap daily-hero-inner">
         ${dailyLockup('mittag')}
-        <h1 id="hero-title" class="daily-hero-title">First Light, Midday Pause &amp; Slow Down</h1>
+        <h1 id="hero-title" class="daily-hero-title">First Light, Midday Pause <em>&amp;</em> Slow Down</h1>
         <p class="daily-hero-slogan">Deine Tee-Routine – ganz ohne Nachdenken.</p>
       </div>
     </section>
@@ -171,7 +171,13 @@ export function homeDailyHtml(): string {
     <section class="daily-section daily-routine" aria-labelledby="daily-routine-titel">
       <div class="wrap">
         <h2 id="daily-routine-titel" class="daily-section-title">So funktioniert die Routine</h2>
-        <p class="daily-routine-intro">Drei abgestimmte Sorten für jeden Tag im Jahr – ohne langes Suchen, ohne komplizierte Regeln. So entsteht ganz von selbst eine gute Routine, aus der du ohne Aufwand das Meiste herausholst.</p>
+        <div class="daily-mindmap">
+          <p class="daily-mindmap-note daily-mindmap-a"><em>Ohne langes Suchen</em></p>
+          <p class="daily-mindmap-note daily-mindmap-b">Einfache Routine</p>
+          <p class="daily-mindmap-core">Drei abgestimmte Sorten <span>·</span> 365 Tage</p>
+          <p class="daily-mindmap-note daily-mindmap-c"><em>Ohne Aufwand</em></p>
+          <p class="daily-mindmap-note daily-mindmap-d">Jeden Tag im Rhythmus</p>
+        </div>
         <ol class="daily-routine-list">
           <li>
             <h3>Morgens</h3>
@@ -179,11 +185,11 @@ export function homeDailyHtml(): string {
           </li>
           <li>
             <h3>Mittags</h3>
-            <p>Leichte, minzige Pause nach dem Essen – klar, frisch und koffeinfrei für den Nachmittag.</p>
+            <p>Leichte, minzige Pause nach dem Essen – klar und frisch für den Nachmittag.</p>
           </li>
           <li>
             <h3>Abends</h3>
-            <p>Ruhiges Ausklingen am Abend – sanft, blumig mit Lavendel und koffeinfrei für dein Abendritual.</p>
+            <p>Ruhiges Ausklingen am Abend – sanft blumig mit Lavendel, koffeinfrei ins Abendritual.</p>
           </li>
         </ol>
       </div>
