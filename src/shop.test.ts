@@ -4,7 +4,7 @@ import { addToCart, cartCount, clearCart, namedCart, readCart, setCartQty } from
 import { handleCheckout, handleStripeWebhook } from './checkout-handler';
 import { FORBIDDEN_COPY, visibleTextFromHtml } from './copy-guard';
 import { AFFILIATE_NOTE } from './types';
-import { DAILY_BLENDS, homeDailyHtml } from './daily-line';
+import { DAILY_BLENDS, dailyBlendForPreferences, homeDailyHtml } from './daily-line';
 import { CART_STORAGE_KEY, PRICE_LABEL, SHOP_PRODUCTS, shopMode } from './shop-config';
 import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 
@@ -173,5 +173,19 @@ describe('Daily Line Shop', () => {
     const webhook = handleStripeWebhook(new Request('http://127.0.0.1/api/stripe-webhook', { method: 'POST' }));
     expect(webhook.status).toBe(503);
     expect(await webhook.text()).toContain('Vorschaumodus');
+  });
+
+  it('ordnet den Finder-Ergebnissen die passende Daily-Line-Sorte zu und empfiehlt bei Koffeinfrei niemals First Light', () => {
+    expect(dailyBlendForPreferences({ occasions: ['fokus'], tastes: [], caffeine: 'egal' }).id).toBe('first-light');
+    expect(dailyBlendForPreferences({ occasions: ['fokus'], tastes: [], caffeine: 'ja' }).id).toBe('first-light');
+    expect(dailyBlendForPreferences({ occasions: ['fokus'], tastes: [], caffeine: 'nein' }).id).toBe('midday-pause');
+    expect(dailyBlendForPreferences({ occasions: ['nach_essen'], tastes: [], caffeine: 'egal' }).id).toBe('midday-pause');
+    expect(dailyBlendForPreferences({ occasions: ['erfrischen'], tastes: [], caffeine: 'egal' }).id).toBe('midday-pause');
+    expect(dailyBlendForPreferences({ occasions: ['abend'], tastes: [], caffeine: 'egal' }).id).toBe('slow-down');
+    expect(dailyBlendForPreferences({ occasions: ['aufwaermen'], tastes: [], caffeine: 'egal' }).id).toBe('slow-down');
+    expect(dailyBlendForPreferences({ occasions: ['suesses'], tastes: [], caffeine: 'egal' }).id).toBe('slow-down');
+    expect(dailyBlendForPreferences({ occasions: ['fokus', 'abend'], tastes: [], caffeine: 'nein' }).id).toBe('slow-down');
+    expect(indexHtml).toContain('id="ergebnis-daily"');
+    expect(readFileSync('src/main.ts', 'utf8')).toContain("submitButton.setAttribute('aria-disabled'");
   });
 });

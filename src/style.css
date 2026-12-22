@@ -899,17 +899,44 @@ main:has(#blog):not(:has(.hero)) #blog .wrap {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   min-height: 2.75rem;
   font-family: var(--sans);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
+  transition: color 200ms ease, opacity 200ms ease;
 }
 
-.progress li[data-state="current"],
-.progress li[data-state="done"] { color: var(--teeblatt); }
+.progress li[data-state="idle"] {
+  opacity: 0.62;
+}
+
+.progress li[data-state="ready"] {
+  color: #495D50;
+  opacity: 0.9;
+}
+
+.progress li[data-state="current"] {
+  color: var(--teeblatt);
+  font-weight: 700;
+}
+
+.progress li[data-state="done"] {
+  color: var(--teeblatt);
+}
+
+.progress li[data-state="done"]::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--teeblatt);
+  opacity: 0.72;
+  flex: none;
+}
 
 .progress-track {
   height: 2px;
@@ -1053,6 +1080,137 @@ legend {
 }
 
 .btn-primary:hover { background: #2C5344; }
+
+.btn-primary[aria-disabled="true"] {
+  background: #ECEFE9;
+  border-color: rgba(31, 60, 45, 0.14);
+  color: #54665B;
+}
+
+.btn-primary[aria-disabled="true"]:hover {
+  background: #E4E9E0;
+  border-color: rgba(31, 60, 45, 0.24);
+  color: #364B3E;
+}
+
+.daily-bridge {
+  margin-top: 1.5rem;
+  border: 1px solid var(--linie);
+  border-left: 3px solid var(--bridge-accent, #86B37E);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.daily-bridge[data-tone="gelb"] {
+  --bridge-accent: #DFC25A;
+  --bridge-tint: rgba(246, 236, 191, 0.26);
+}
+.daily-bridge[data-tone="gruen"] {
+  --bridge-accent: #82B07A;
+  --bridge-tint: rgba(226, 239, 222, 0.3);
+}
+.daily-bridge[data-tone="lila"] {
+  --bridge-accent: #AD8CC3;
+  --bridge-tint: rgba(235, 224, 243, 0.28);
+}
+.daily-bridge-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--bridge-tint, transparent) 0%, transparent 58%);
+}
+.daily-bridge-copy {
+  min-width: 0;
+}
+.daily-bridge-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin: 0 0 0.32rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.daily-bridge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.daily-bridge-meta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.daily-bridge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bridge-accent, #86B37E);
+  flex: none;
+}
+.daily-bridge-title {
+  margin: 0 0 0.2rem;
+  color: var(--teeblatt);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.42rem, 2.2vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.daily-bridge-line {
+  margin: 0;
+  color: var(--tinte);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+.daily-bridge-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid rgba(31, 60, 45, 0.24);
+  border-radius: 999px;
+  background: var(--creme);
+  color: var(--teeblatt);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.daily-bridge-link:hover,
+.daily-bridge-link:focus-visible {
+  background: var(--teeblatt);
+  border-color: var(--teeblatt);
+  color: var(--creme);
+}
+@media (max-width: 640px) {
+  .daily-bridge {
+    border-left: 1px solid var(--linie);
+    border-top: 3px solid var(--bridge-accent, #86B37E);
+  }
+  .daily-bridge-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.05rem 1.1rem 1.15rem;
+    background: linear-gradient(180deg, var(--bridge-tint, transparent) 0%, transparent 55%);
+  }
+}
 
 .btn-back,
 .btn-ghost {

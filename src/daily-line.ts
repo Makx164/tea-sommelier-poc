@@ -1,4 +1,5 @@
 import type { ProductId } from './shop-config';
+import type { Occasion, Preferences } from './types';
 
 export type DayMark = 'morgen' | 'mittag' | 'abend';
 
@@ -105,6 +106,22 @@ export const DAILY_BLENDS: readonly DailyBlend[] = [
 
 export function blendBySlug(slug: string): DailyBlend | undefined {
   return DAILY_BLENDS.find((blend) => blend.id === slug);
+}
+
+/** Ordnet einer Finder-Auswahl die passende Daily-Line-Sorte zu; bei Koffeinfrei niemals First Light. */
+export function dailyBlendForPreferences(prefs: Preferences): DailyBlend {
+  const has = (occasion: Occasion): boolean => prefs.occasions.includes(occasion);
+  let id: DailyBlend['id'];
+  if (has('fokus') && prefs.caffeine !== 'nein') {
+    id = 'first-light';
+  } else if (has('nach_essen') || has('erfrischen')) {
+    id = 'midday-pause';
+  } else if (has('abend') || has('aufwaermen') || has('suesses')) {
+    id = 'slow-down';
+  } else {
+    id = 'midday-pause';
+  }
+  return blendBySlug(id) ?? DAILY_BLENDS[1]!;
 }
 
 const SUN_ARC = `<path d="M6 30h52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M12 30a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="1.25"/>`;

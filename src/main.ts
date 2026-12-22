@@ -1,5 +1,6 @@
 import './analytics';
 import './header';
+import { dailyBlendForPreferences, type DailyBlend } from './daily-line';
 import { initMixer } from './mixer-ui';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
@@ -46,6 +47,8 @@ function mountFinder(finder: HTMLFormElement): void {
   const ergebnisLead = required<HTMLParagraphElement>('#ergebnis-lead');
   const ergebnisHinweis = required<HTMLParagraphElement>('#ergebnis-hinweis');
   const ergebnisListe = required<HTMLElement>('#ergebnis-liste');
+  const ergebnisDaily = finder.closest('#finden')?.querySelector<HTMLElement>('#ergebnis-daily') ?? null;
+  const submitButton = required<HTMLButtonElement>('#finder button[type="submit"]');
   const progressFill = required<HTMLElement>('#progress-fill');
   const progressText = required<HTMLElement>('#progress-text');
 
@@ -56,6 +59,7 @@ function mountFinder(finder: HTMLFormElement): void {
   };
 
   let tasteSkipped = false;
+  let caffeineTouched = false;
 
   finder.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -66,13 +70,18 @@ function mountFinder(finder: HTMLFormElement): void {
     showResults(recommend(prefs), prefs);
   });
 
-  finder.addEventListener('change', () => {
+  finder.addEventListener('change', (event) => {
     formError.hidden = true;
     occasionField.setAttribute('aria-invalid', 'false');
+    if (event.target instanceof HTMLElement && caffeineField.contains(event.target)) {
+      caffeineTouched = true;
+      if (checkedValues('taste', TASTES).length === 0) tasteSkipped = true;
+    }
     updateProgress();
   });
 
   caffeineField.addEventListener('focusin', () => {
+    caffeineTouched = true;
     if (checkedValues('taste', TASTES).length === 0) tasteSkipped = true;
     updateProgress();
   });
@@ -85,6 +94,7 @@ function mountFinder(finder: HTMLFormElement): void {
     button.addEventListener('click', () => {
       finder.reset();
       tasteSkipped = false;
+      caffeineTouched = false;
       for (const field of [occasionField, tasteField, caffeineField]) {
         field.setAttribute('aria-invalid', 'false');
       }
@@ -138,8 +148,14 @@ function mountFinder(finder: HTMLFormElement): void {
   }
 
   function updateProgress(): void {
-    const momentDone = checkedValues('occasion', OCCASIONS).length > 0;
-    const tasteDone = checkedValues('taste', TASTES).length > 0 || tasteSkipped;
+    const momentCount = checkedValues('occasion', OCCASIONS).length;
+    const momentDone = momentCount > 0;
+    if (!momentDone) {
+      tasteSkipped = false;
+      caffeineTouched = false;
+    }
+    const tasteChosen = checkedValues('taste', TASTES).length > 0;
+    const tasteDone = momentDone && (tasteChosen || tasteSkipped);
     const current = !momentDone ? 'moment' : !tasteDone ? 'taste' : 'caffeine';
     const stateOf = (step: 'moment' | 'taste' | 'caffeine'): string => {
       if (step === 'moment') return momentDone ? 'done' : 'current';
@@ -147,9 +163,11 @@ function mountFinder(finder: HTMLFormElement): void {
         if (!momentDone) return 'idle';
         return tasteDone ? 'done' : 'current';
       }
-      return momentDone && tasteDone ? 'done' : 'idle';
+      if (!momentDone) return 'idle';
+      if (caffeineTouched) return 'done';
+      return tasteDone ? 'current' : 'ready';
     };
-    progressFill.style.width = current === 'moment' ? '33%' : current === 'taste' ? '66%' : '100%';
+    progressFill.style.width = !momentDone ? '33%' : !tasteDone ? '66%' : '100%';
     for (const key of ['moment', 'taste', 'caffeine'] as const) {
       const node = stepNodes[key];
       node.dataset.state = stateOf(key);
@@ -159,9 +177,9 @@ function mountFinder(finder: HTMLFormElement): void {
     const labels = { moment: 'Moment', taste: 'Geschmack', caffeine: 'Koffein' };
     const index = current === 'moment' ? 1 : current === 'taste' ? 2 : 3;
     progressText.textContent = `Schritt ${index} von 3: ${labels[current]}`;
-    const momentOn = checkedValues('occasion', OCCASIONS).length > 0;
-    setFold(tasteField, momentOn);
-    setFold(caffeineField, momentOn);
+    submitButton.setAttribute('aria-disabled', momentDone ? 'false' : 'true');
+    setFold(tasteField, momentDone);
+    setFold(caffeineField, momentDone);
   }
 
   function setFold(field: HTMLFieldSetElement, open: boolean): void {
@@ -184,6 +202,12 @@ function mountFinder(finder: HTMLFormElement): void {
     ergebnisListe.dataset.count = String(items.length);
     ergebnisListe.replaceChildren(...items.map((item) => renderCard(item)));
     bindTeaCards(ergebnisListe);
+    if (ergebnisDaily) {
+      const blend = dailyBlendForPreferences(prefs);
+      ergebnisDaily.dataset.tone = blend.tone;
+      ergebnisDaily.replaceChildren(renderDailyBridge(blend));
+      ergebnisDaily.hidden = false;
+    }
     auswahl.hidden = true;
     ergebnis.hidden = false;
     ergebnis.classList.add('is-in');
@@ -194,9 +218,12 @@ function mountFinder(finder: HTMLFormElement): void {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-function cardIcon(kind: 'chevron' | 'external'): SVGSVGElement {
+function cardIcon(kind: 'chevron' | 'external' | 'arrow'): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', kind === 'chevron' ? 'card-icon card-chevron' : 'card-icon card-arrow-ext');
+  svg.setAttribute(
+    'class',
+    kind === 'chevron' ? 'card-icon card-chevron' : kind === 'arrow' ? 'card-icon card-arrow' : 'card-icon card-arrow-ext',
+  );
   svg.setAttribute('viewBox', '0 0 16 16');
   svg.setAttribute('width', '14');
   svg.setAttribute('height', '14');
@@ -206,13 +233,59 @@ function cardIcon(kind: 'chevron' | 'external'): SVGSVGElement {
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
-  const paths = kind === 'chevron' ? ['M4.25 6.25 8 10l3.75-3.75'] : ['M5 11 11 5', 'M6.25 5H11v4.75'];
+  const paths =
+    kind === 'chevron'
+      ? ['M4.25 6.25 8 10l3.75-3.75']
+      : kind === 'arrow'
+        ? ['M3.5 8h9', 'M8.75 4.25 12.5 8l-3.75 3.75']
+        : ['M5 11 11 5', 'M6.25 5H11v4.75'];
   for (const d of paths) {
     const path = document.createElementNS(SVG_NS, 'path');
     path.setAttribute('d', d);
     svg.append(path);
   }
   return svg;
+}
+
+function renderDailyBridge(blend: DailyBlend): HTMLElement {
+  const inner = document.createElement('div');
+  inner.className = 'daily-bridge-inner';
+
+  const copy = document.createElement('div');
+  copy.className = 'daily-bridge-copy';
+
+  const kicker = document.createElement('p');
+  kicker.className = 'daily-bridge-kicker';
+  const labelWrap = document.createElement('span');
+  labelWrap.className = 'daily-bridge-label';
+  const dot = document.createElement('span');
+  dot.className = 'daily-bridge-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  labelWrap.append(dot, document.createTextNode('Passend aus unserer Daily Line'));
+  const meta = document.createElement('span');
+  meta.className = 'daily-bridge-meta';
+  meta.textContent = blend.caffeine;
+  kicker.append(labelWrap, meta);
+
+  const title = document.createElement('h3');
+  title.className = 'daily-bridge-title';
+  title.textContent = blend.name;
+
+  const line = document.createElement('p');
+  line.className = 'daily-bridge-line';
+  line.textContent = blend.idea;
+
+  copy.append(kicker, title, line);
+
+  const link = document.createElement('a');
+  link.className = 'daily-bridge-link';
+  link.href = blend.path;
+  const label = document.createElement('span');
+  label.textContent = 'Zur Sorte';
+  link.append(label, cardIcon('arrow'));
+
+  inner.append(copy, link);
+  return inner;
 }
 
 function renderCard(item: Recommendation): HTMLElement {
