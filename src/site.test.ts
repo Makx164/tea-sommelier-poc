@@ -7,6 +7,7 @@ import affiliateLinks from './affiliate.json';
 import { loadPosts, parsePost } from './blog';
 import { FORBIDDEN_COPY, visibleTextFromHtml } from './copy-guard';
 import { readPublisher } from './publisher';
+import { photoCreditsHtml } from './tea-photos';
 import {
   NAV,
   articleJsonLd,
@@ -158,9 +159,14 @@ describe('Hero', () => {
 });
 
 describe('Zubehör', () => {
-  it('steht als typografische Karten mit /go/-Links im HTML', () => {
+  it('steht als typografische Karten mit /go/-Links im HTML, Bildnachweise im Impressum', () => {
     expect(indexHtml).toContain(accessoryCardsHtml());
-    expect(indexHtml).toContain(accessoryCreditsHtml());
+    expect(indexHtml).not.toContain('id="bildnachweis-zubehoer"');
+    expect(indexHtml).not.toContain('Bildnachweis');
+    const impressum = readFileSync('impressum.html', 'utf8');
+    expect(impressum).toContain('<h2 id="bildnachweise">Bildnachweise</h2>');
+    expect(impressum).toContain(photoCreditsHtml());
+    expect(impressum).toContain(accessoryCreditsHtml());
     expect(indexHtml).toContain('<h2 id="zubehoer-titel" class="area-title">Zubehör</h2>');
     expect(indexHtml).not.toContain('id="werbung-zubehoer"');
     expect(indexHtml).not.toContain('Für den Aufguss');
@@ -388,7 +394,7 @@ describe('Eigene Adressen', () => {
     }
   });
 
-  it('lässt Finden in der bekannten Form inklusive Bildnachweis', () => {
+  it('lässt Finden in der bekannten Form ohne losen Bildnachweis', () => {
     const finden = renderSectionDocument({
       sourceHtml: indexHtml,
       section: 'finden',
@@ -400,7 +406,8 @@ describe('Eigene Adressen', () => {
     expect(finden).toContain('id="finder"');
     expect(finden).toContain('data-action="zurueck"');
     expect(finden).toContain('data-action="neu"');
-    expect(finden).toContain('id="bildnachweis"');
+    expect(finden).not.toContain('id="bildnachweis"');
+    expect(finden).not.toContain('Bildnachweis');
     expect(finden).not.toContain('/entdecken');
   });
 });

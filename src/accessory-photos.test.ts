@@ -35,7 +35,7 @@ describe('Zubehörbilder', () => {
     }
   });
 
-  it('sammelt den Bildnachweis unter den Karten', () => {
+  it('sammelt den Bildnachweis für das Impressum', () => {
     const html = accessoryCreditsHtml();
     expect(html).toContain('id="bildnachweis-zubehoer"');
     for (const photo of ACCESSORY_PHOTOS) {

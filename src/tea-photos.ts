@@ -278,10 +278,10 @@ function escapeHtml(value: string): string {
     .replaceAll('"', '&quot;');
 }
 
-/** Gesammelt, nicht auf der Karte. Pexels und Unsplash bitten um Nennung, verlangen sie nicht. */
+/** Gesammelt im Impressum, nicht auf den Karten. Pexels und Unsplash bitten um Nennung, verlangen sie nicht. */
 export function photoCreditsHtml(): string {
   const items = TEA_PHOTOS.map((photo) => {
     return `<li>${escapeHtml(photo.label)}: <a href="${escapeHtml(photo.creditUrl)}" rel="noopener noreferrer">${escapeHtml(photo.creditName)}</a>, <a href="${escapeHtml(photo.licenseUrl)}" rel="noopener noreferrer">${escapeHtml(photo.licenseName)}</a></li>`;
   }).join('');
-  return `<details class="photo-credits" id="bildnachweis"><summary>Bildnachweis</summary><ul>${items}</ul></details>`;
+  return `<ul class="credit-list" id="bildnachweis">${items}</ul>`;
 }

@@ -69,7 +69,8 @@ describe('Entdecken', () => {
     expect(ergebnis.match(/data-action="neu"/g)).toHaveLength(1);
     expect(ergebnis).not.toContain('data-care-note');
     expect(ergebnis).not.toContain('Schwangerschaft');
-    expect(ergebnis).toContain('id="bildnachweis"');
+    expect(ergebnis).not.toContain('id="bildnachweis"');
+    expect(ergebnis).not.toContain('Bildnachweis');
     expect(ergebnis.indexOf('id="ergebnis-liste"')).toBeLessThan(ergebnis.indexOf('data-action="zurueck"'));
     expect(html).not.toContain('>Werbung</p>');
     expect(html).not.toContain('class="affiliate-note"');
