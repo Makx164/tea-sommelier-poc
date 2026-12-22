@@ -1,7 +1,13 @@
-import { handleCheckout } from '../src/checkout-handler';
+import { handleCheckout } from '../src/stripe-backend';
 
-export const config = { runtime: 'edge' };
-
-export default function handler(request: Request): Promise<Response> {
-  return handleCheckout(request);
+export async function POST(request: Request): Promise<Response> {
+  try {
+    return await handleCheckout(request);
+  } catch (error) {
+    console.error('[api/checkout] Unerwarteter Fehler:', error);
+    return Response.json(
+      { error: 'Die Kasse konnte gerade nicht geöffnet werden.' },
+      { status: 500 },
+    );
+  }
 }

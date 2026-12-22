@@ -2597,9 +2597,22 @@ body:has(.daily-hero) { background: #FAF9F5; }
   box-shadow: 0 10px 22px rgba(31, 60, 45, 0.16);
 }
 .daily-cart-btn:active { transform: translateY(1px); }
+.daily-cart-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 .daily-cart-btn[data-added="true"] {
   background: #1F3C2D;
   border-color: #1F3C2D;
+}
+.daily-price {
+  margin: 0.9rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--teeblatt);
 }
 .daily-go-cart {
   display: inline-flex;
@@ -3154,7 +3167,99 @@ body.shop-body { background: #FAF9F5; }
   display: flex;
   justify-content: flex-end;
 }
+.cart-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.cart-line-price {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cart-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgba(31, 60, 45, 0.12);
+  border-bottom: 1px solid rgba(31, 60, 45, 0.12);
+}
+.cart-totals[hidden] { display: none; }
+.cart-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.94rem;
+  color: #2E3934;
+  font-variant-numeric: tabular-nums;
+}
+.cart-total-row.is-total {
+  margin-top: 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(31, 60, 45, 0.1);
+  font-weight: 600;
+  color: #1F3C2D;
+}
+.cart-total-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.cart-error {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid rgba(139, 46, 36, 0.28);
+  border-radius: 12px;
+  background: rgba(139, 46, 36, 0.05);
+  color: #7A241B;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.cart-error[hidden] { display: none; }
 .thanks-lead { margin: 0 0 1.6rem; font-size: 1.08rem; color: #2E3934; }
+.thanks-order {
+  margin: 0 0 1.8rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--paper);
+  border: 1px solid rgba(31, 60, 45, 0.12);
+  border-radius: 16px;
+}
+.thanks-order[hidden] { display: none; }
+.thanks-order-ref {
+  margin: 0 0 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1F3C2D;
+}
+.thanks-order-list {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.thanks-order-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.94rem;
+  color: #1B2820;
+  font-variant-numeric: tabular-nums;
+}
+.thanks-order-totals {
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(31, 60, 45, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
 .cart-stepper {
   display: inline-flex;
   align-items: center;

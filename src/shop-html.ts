@@ -143,6 +143,8 @@ export function renderCartDocument(options: {
             <a class="cart-continue" href="/#daily-sorten">Weiter stöbern</a>
             <p data-cart-sum>0 Artikel</p>
           </div>
+          <div class="cart-totals" data-cart-totals hidden></div>
+          <p class="cart-error" data-cart-error role="alert" hidden></p>
           <form method="post" action="/api/checkout" data-cart-checkout>
             <input type="hidden" name="items" data-cart-items value="[]">
             <button type="submit" class="daily-cart-btn">Zur Kasse</button>
@@ -175,7 +177,8 @@ export function renderThanksDocument(options: {
         <div class="thanks-mark" aria-hidden="true">${sunriseSvg()}</div>
         <p class="cart-kicker">Daily Line</p>
         <h1 id="thanks-title">Danke</h1>
-        <p class="thanks-lead">Deine Auswahl ist angekommen.</p>
+        <p class="thanks-lead" data-thanks-lead>Deine Auswahl ist angekommen.</p>
+        <div class="thanks-order" data-order-summary hidden></div>
         <div class="thanks-actions">
           <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
           <a class="cart-continue" href="/finden">Zum Teefinder</a>

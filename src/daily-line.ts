@@ -1,4 +1,4 @@
-import type { ProductId } from './shop-config';
+import { formatPriceCents, productById, type ProductId } from './shop-config';
 import type { Occasion, Preferences } from './types';
 
 export type DayMark = 'morgen' | 'mittag' | 'abend';
@@ -317,6 +317,9 @@ export function blendPageMain(blend: DailyBlend): string {
   const others = DAILY_BLENDS.filter((item) => item.id !== blend.id)
     .map((item) => blendCardHtml(item, { eager: false }))
     .join('\n          ');
+  const product = productById(blend.id);
+  const price = formatPriceCents(product?.priceCents ?? null);
+  const priceMarkup = price ? `\n          <p class="daily-price">${price}</p>` : '';
   return `<article class="daily-page daily-page-${blend.tone}">
       <div class="wrap">
         <a class="daily-back" href="/">
@@ -332,7 +335,7 @@ export function blendPageMain(blend: DailyBlend): string {
           ${dailyLockup(blend.mark)}
           <h1>${blend.name}</h1>
           <p class="daily-brew">${blend.brew}</p>
-          <p class="daily-caffeine">${blend.caffeineNote}</p>
+          <p class="daily-caffeine">${blend.caffeineNote}</p>${priceMarkup}
           <div class="daily-cart-actions">
             <button type="button" class="daily-cart-btn" data-add-cart="${blend.id}">In den Warenkorb</button>
             <a class="daily-go-cart" href="/warenkorb" data-go-cart hidden>Zum Warenkorb</a>

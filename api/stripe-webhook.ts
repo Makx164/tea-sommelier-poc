@@ -1,7 +1,11 @@
-import { handleStripeWebhook } from '../src/checkout-handler';
+import { handleWebhook } from '../src/stripe-backend';
 
-export const config = { runtime: 'edge' };
-
-export default function handler(request: Request): Response {
-  return handleStripeWebhook(request);
+/** Rückwärtskompatibler Alias für `/api/webhook`. */
+export async function POST(request: Request): Promise<Response> {
+  try {
+    return await handleWebhook(request);
+  } catch (error) {
+    console.error('[api/stripe-webhook] Unerwarteter Fehler:', error);
+    return Response.json({ error: 'Webhook-Verarbeitung fehlgeschlagen.' }, { status: 500 });
+  }
 }

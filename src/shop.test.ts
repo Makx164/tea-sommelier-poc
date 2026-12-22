@@ -39,7 +39,7 @@ describe('Daily Line Shop', () => {
     expect(indexHtml).toContain(homeDailyHtml());
   });
 
-  it('steht im Vorschaumodus mit Platzhalterpreisen', () => {
+  it('steht im Vorschaumodus ohne gesetzte Cent-Preise', () => {
     expect(shopMode).toBe('preview');
     expect(PRICE_LABEL).toBe('Preis folgt');
     expect(SHOP_PRODUCTS.map((product) => product.id)).toEqual([
@@ -49,7 +49,7 @@ describe('Daily Line Shop', () => {
       'daily-line-set',
       'daily-line-set-sieb',
     ]);
-    expect(readFileSync('src/shop-config.ts', 'utf8')).toContain('shopMode: ShopMode = \'preview\'');
+    expect(SHOP_PRODUCTS.every((product) => product.priceCents === null)).toBe(true);
   });
 
   it('zeigt die drei QR-Zielseiten mit Zutaten, Zubereitung, eigenen Share-Bildern und Querverweisen', () => {
@@ -166,13 +166,24 @@ describe('Daily Line Shop', () => {
     expect(readCart()).toEqual([]);
   });
 
-  it('leitet die Vorschau-Kasse auf die Demo-Danke-Seite und lässt den Webhook aus', async () => {
-    const checkout = await handleCheckout(new Request('http://127.0.0.1/api/checkout', { method: 'POST' }));
-    expect(checkout.status).toBe(303);
-    expect(checkout.headers.get('Location')).toBe('http://127.0.0.1/danke?demo=1');
-    const webhook = handleStripeWebhook(new Request('http://127.0.0.1/api/stripe-webhook', { method: 'POST' }));
+  it('leitet die Vorschau-Kasse sauber auf die Demo-Danke-Seite und lässt unkonfigurierte Webhooks aus', async () => {
+    const checkout = await handleCheckout(
+      new Request('http://127.0.0.1/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: 'first-light', qty: 1 }] }),
+      }),
+      { env: {} },
+    );
+    expect(checkout.status).toBe(200);
+    expect(await checkout.json()).toEqual({ mode: 'preview', url: '/danke?demo=1' });
+
+    const webhook = await handleStripeWebhook(
+      new Request('http://127.0.0.1/api/webhook', { method: 'POST' }),
+      { env: {} },
+    );
     expect(webhook.status).toBe(503);
-    expect(await webhook.text()).toContain('Vorschaumodus');
+    expect(await webhook.json()).toEqual({ error: 'Stripe-Webhook ist noch nicht konfiguriert.' });
   });
 
   it('ordnet den Finder-Ergebnissen die passende Daily-Line-Sorte zu und empfiehlt bei Koffeinfrei niemals First Light', () => {

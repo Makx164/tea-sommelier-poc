@@ -78,7 +78,15 @@ const THUMBS: Record<ProductId, string> = {
 
 export function namedCart(
   lines: readonly CartLine[] = readCart(),
-): { id: ProductId; name: string; path: string; qty: number; priceLabel: string; thumb: string }[] {
+): {
+  id: ProductId;
+  name: string;
+  path: string;
+  qty: number;
+  priceCents: number | null;
+  priceLabel: string;
+  thumb: string;
+}[] {
   return lines.flatMap((line) => {
     const product = productById(line.id);
     if (!product) return [];
@@ -88,6 +96,7 @@ export function namedCart(
         name: product.name,
         path: product.path,
         qty: line.qty,
+        priceCents: product.priceCents,
         priceLabel: product.priceLabel,
         thumb: THUMBS[line.id],
       },

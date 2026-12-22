@@ -16,7 +16,7 @@ import {
   type SectionId,
 } from './site-html';
 import { DAILY_BLENDS } from './daily-line';
-import { handleCheckout, handleStripeWebhook } from './checkout-handler';
+import { handleCheckout, handleOrderStatus, handleWebhook } from './stripe-backend';
 import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 
 const SECTIONS: readonly SectionId[] = ['finden', 'create', 'zubehoer', 'blog'];
@@ -206,12 +206,43 @@ export function sitePages(): Plugin {
   };
 }
 
+async function readBody(req: IncomingMessage): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
 async function serveApi(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
   const path = normalize(req.url ?? '');
-  if (path !== '/api/checkout' && path !== '/api/stripe-webhook') return false;
+  if (
+    path !== '/api/checkout' &&
+    path !== '/api/webhook' &&
+    path !== '/api/stripe-webhook' &&
+    path !== '/api/order-status'
+  ) {
+    return false;
+  }
   const host = req.headers.host ?? '127.0.0.1';
-  const request = new Request(`http://${host}${req.url ?? path}`, { method: req.method ?? 'GET' });
-  const response = path === '/api/checkout' ? await handleCheckout(request) : handleStripeWebhook(request);
+  const method = req.method ?? 'GET';
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (typeof value === 'string') headers.set(key, value);
+    else if (Array.isArray(value)) headers.set(key, value.join(', '));
+  }
+  const init: RequestInit = { method, headers };
+  if (method !== 'GET' && method !== 'HEAD') {
+    const raw = await readBody(req);
+    if (raw.length > 0) init.body = new Uint8Array(raw);
+  }
+  const request = new Request(`http://${host}${req.url ?? path}`, init);
+  const response =
+    path === '/api/checkout'
+      ? await handleCheckout(request)
+      : path === '/api/order-status'
+        ? await handleOrderStatus(request)
+        : await handleWebhook(request);
   res.statusCode = response.status;
   response.headers.forEach((value, key) => {
     res.setHeader(key, value);
