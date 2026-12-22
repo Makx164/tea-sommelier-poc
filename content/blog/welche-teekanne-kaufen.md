@@ -53,7 +53,7 @@ Eine Kyusu ist eine kleine Kanne mit dem Griff an der Seite, oft mit einem Sieb 
 
 ## Dazu passt
 
-Ob Sieb oder Kanne die richtige Frage für eine oder mehrere Tassen ist, steht in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Wo die losen Blätter zwischen den Aufgüssen liegen, steht in [Teedose für losen Tee](/blog/teedose-fuer-losen-tee). Die Geräte liegen unter [Zubehör](/zubehoer). Die Sorten liegen unter [Entdecken](/entdecken).
+Ob Sieb oder Kanne die richtige Frage für eine oder mehrere Tassen ist, steht in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Wo die losen Blätter zwischen den Aufgüssen liegen, steht in [Teedose für losen Tee](/blog/teedose-fuer-losen-tee). Die Geräte liegen unter [Zubehör](/zubehoer). Die Sorten findest du unter [Finden](/finden).
 
 ## Häufige Fragen
 

@@ -1,6 +1,6 @@
 import './analytics';
-import { bindFavorites, favButtonHtml } from './favorites';
-import { initHeader } from './header';
+import './header';
+import { dailyBlendForPreferences, type DailyBlend } from './daily-line';
 import { initMixer } from './mixer-ui';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
@@ -30,8 +30,6 @@ function required<T extends Element>(selector: string): T {
   return node;
 }
 
-initHeader();
-initDiscover();
 initTeaCards();
 initMixer();
 
@@ -49,6 +47,8 @@ function mountFinder(finder: HTMLFormElement): void {
   const ergebnisLead = required<HTMLParagraphElement>('#ergebnis-lead');
   const ergebnisHinweis = required<HTMLParagraphElement>('#ergebnis-hinweis');
   const ergebnisListe = required<HTMLElement>('#ergebnis-liste');
+  const ergebnisDaily = finder.closest('#finden')?.querySelector<HTMLElement>('#ergebnis-daily') ?? null;
+  const submitButton = required<HTMLButtonElement>('#finder button[type="submit"]');
   const progressFill = required<HTMLElement>('#progress-fill');
   const progressText = required<HTMLElement>('#progress-text');
 
@@ -59,6 +59,7 @@ function mountFinder(finder: HTMLFormElement): void {
   };
 
   let tasteSkipped = false;
+  let caffeineTouched = false;
 
   finder.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -69,13 +70,18 @@ function mountFinder(finder: HTMLFormElement): void {
     showResults(recommend(prefs), prefs);
   });
 
-  finder.addEventListener('change', () => {
+  finder.addEventListener('change', (event) => {
     formError.hidden = true;
     occasionField.setAttribute('aria-invalid', 'false');
+    if (event.target instanceof HTMLElement && caffeineField.contains(event.target)) {
+      caffeineTouched = true;
+      if (checkedValues('taste', TASTES).length === 0) tasteSkipped = true;
+    }
     updateProgress();
   });
 
   caffeineField.addEventListener('focusin', () => {
+    caffeineTouched = true;
     if (checkedValues('taste', TASTES).length === 0) tasteSkipped = true;
     updateProgress();
   });
@@ -88,6 +94,7 @@ function mountFinder(finder: HTMLFormElement): void {
     button.addEventListener('click', () => {
       finder.reset();
       tasteSkipped = false;
+      caffeineTouched = false;
       for (const field of [occasionField, tasteField, caffeineField]) {
         field.setAttribute('aria-invalid', 'false');
       }
@@ -141,8 +148,14 @@ function mountFinder(finder: HTMLFormElement): void {
   }
 
   function updateProgress(): void {
-    const momentDone = checkedValues('occasion', OCCASIONS).length > 0;
-    const tasteDone = checkedValues('taste', TASTES).length > 0 || tasteSkipped;
+    const momentCount = checkedValues('occasion', OCCASIONS).length;
+    const momentDone = momentCount > 0;
+    if (!momentDone) {
+      tasteSkipped = false;
+      caffeineTouched = false;
+    }
+    const tasteChosen = checkedValues('taste', TASTES).length > 0;
+    const tasteDone = momentDone && (tasteChosen || tasteSkipped);
     const current = !momentDone ? 'moment' : !tasteDone ? 'taste' : 'caffeine';
     const stateOf = (step: 'moment' | 'taste' | 'caffeine'): string => {
       if (step === 'moment') return momentDone ? 'done' : 'current';
@@ -150,9 +163,11 @@ function mountFinder(finder: HTMLFormElement): void {
         if (!momentDone) return 'idle';
         return tasteDone ? 'done' : 'current';
       }
-      return momentDone && tasteDone ? 'done' : 'idle';
+      if (!momentDone) return 'idle';
+      if (caffeineTouched) return 'done';
+      return tasteDone ? 'current' : 'ready';
     };
-    progressFill.style.width = current === 'moment' ? '33%' : current === 'taste' ? '66%' : '100%';
+    progressFill.style.width = !momentDone ? '33%' : !tasteDone ? '66%' : '100%';
     for (const key of ['moment', 'taste', 'caffeine'] as const) {
       const node = stepNodes[key];
       node.dataset.state = stateOf(key);
@@ -162,10 +177,9 @@ function mountFinder(finder: HTMLFormElement): void {
     const labels = { moment: 'Moment', taste: 'Geschmack', caffeine: 'Koffein' };
     const index = current === 'moment' ? 1 : current === 'taste' ? 2 : 3;
     progressText.textContent = `Schritt ${index} von 3: ${labels[current]}`;
-    const momentOn = checkedValues('occasion', OCCASIONS).length > 0;
-    const tasteOn = checkedValues('taste', TASTES).length > 0;
-    setFold(tasteField, momentOn);
-    setFold(caffeineField, momentOn && tasteOn);
+    submitButton.setAttribute('aria-disabled', momentDone ? 'false' : 'true');
+    setFold(tasteField, momentDone);
+    setFold(caffeineField, momentDone);
   }
 
   function setFold(field: HTMLFieldSetElement, open: boolean): void {
@@ -188,12 +202,90 @@ function mountFinder(finder: HTMLFormElement): void {
     ergebnisListe.dataset.count = String(items.length);
     ergebnisListe.replaceChildren(...items.map((item) => renderCard(item)));
     bindTeaCards(ergebnisListe);
+    if (ergebnisDaily) {
+      const blend = dailyBlendForPreferences(prefs);
+      ergebnisDaily.dataset.tone = blend.tone;
+      ergebnisDaily.replaceChildren(renderDailyBridge(blend));
+      ergebnisDaily.hidden = false;
+    }
     auswahl.hidden = true;
     ergebnis.hidden = false;
     ergebnis.classList.add('is-in');
-    ergebnisTitel.focus();
-    scrollTo(ergebnis);
+    ergebnisTitel.focus({ preventScroll: true });
+    scrollTo(ergebnis.closest<HTMLElement>('#finden') ?? ergebnis);
   }
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function cardIcon(kind: 'chevron' | 'external' | 'arrow'): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute(
+    'class',
+    kind === 'chevron' ? 'card-icon card-chevron' : kind === 'arrow' ? 'card-icon card-arrow' : 'card-icon card-arrow-ext',
+  );
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const paths =
+    kind === 'chevron'
+      ? ['M4.25 6.25 8 10l3.75-3.75']
+      : kind === 'arrow'
+        ? ['M3.5 8h9', 'M8.75 4.25 12.5 8l-3.75 3.75']
+        : ['M5 11 11 5', 'M6.25 5H11v4.75'];
+  for (const d of paths) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+function renderDailyBridge(blend: DailyBlend): HTMLElement {
+  const inner = document.createElement('div');
+  inner.className = 'daily-bridge-inner';
+
+  const copy = document.createElement('div');
+  copy.className = 'daily-bridge-copy';
+
+  const kicker = document.createElement('p');
+  kicker.className = 'daily-bridge-kicker';
+  const labelWrap = document.createElement('span');
+  labelWrap.className = 'daily-bridge-label';
+  const dot = document.createElement('span');
+  dot.className = 'daily-bridge-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  labelWrap.append(dot, document.createTextNode('Passend aus unserer Daily Line'));
+  const meta = document.createElement('span');
+  meta.className = 'daily-bridge-meta';
+  meta.textContent = blend.caffeine;
+  kicker.append(labelWrap, meta);
+
+  const title = document.createElement('h3');
+  title.className = 'daily-bridge-title';
+  title.textContent = blend.name;
+
+  const line = document.createElement('p');
+  line.className = 'daily-bridge-line';
+  line.textContent = blend.idea;
+
+  copy.append(kicker, title, line);
+
+  const link = document.createElement('a');
+  link.className = 'daily-bridge-link';
+  link.href = blend.path;
+  const label = document.createElement('span');
+  label.textContent = 'Zur Sorte';
+  link.append(label, cardIcon('arrow'));
+
+  inner.append(copy, link);
+  return inner;
 }
 
 function renderCard(item: Recommendation): HTMLElement {
@@ -202,33 +294,27 @@ function renderCard(item: Recommendation): HTMLElement {
   card.className = 'tea-card';
   card.dataset.type = tea.type;
   card.dataset.tea = tea.id;
-  card.insertAdjacentHTML('afterbegin', favButtonHtml(tea.id, tea.name));
-  bindFavorites(card);
 
+  const body = document.createElement('div');
+  body.className = 'tea-body';
+
+  const copy = document.createElement('div');
+  copy.className = 'tea-copy';
+  const kind = document.createElement('p');
+  kind.className = 'tea-kind';
+  kind.textContent = tea.type;
   const heading = document.createElement('h3');
   heading.className = 'tea-heading';
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'tea-toggle';
-  button.setAttribute('aria-expanded', 'false');
-  const moreId = `mehr-ergebnis-${tea.id}`;
-  button.setAttribute('aria-controls', moreId);
-
-  const copy = document.createElement('span');
-  copy.className = 'tea-copy';
   const name = document.createElement('span');
   name.className = 'tea-name';
   name.textContent = tea.name;
-  const kind = document.createElement('span');
-  kind.className = 'tea-kind';
-  kind.textContent = tea.type;
-  const line = document.createElement('span');
+  heading.append(name);
+  const line = document.createElement('p');
   line.className = 'tea-line';
   line.textContent = MOMENT_LINE[tea.id] ?? tea.summary;
-  copy.append(name, kind, line);
-  button.append(teaPhotoElement(tea), copy);
-  heading.append(button);
+  copy.append(kind, heading, line);
 
+  const moreId = `mehr-ergebnis-${tea.id}`;
   const more = document.createElement('div');
   more.className = 'tea-more';
   more.id = moreId;
@@ -237,9 +323,22 @@ function renderCard(item: Recommendation): HTMLElement {
   inner.append(prepLine(tea), caffeineLine(tea));
   const ingredients = tea.ingredients?.trim();
   if (ingredients) inner.append(ingredientLine(ingredients));
-  inner.append(renderPurchase(tea));
   more.append(inner);
-  card.append(heading, more);
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tea-toggle';
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', moreId);
+  const toggleLabel = document.createElement('span');
+  toggleLabel.textContent = 'Zubereitung';
+  button.append(toggleLabel, cardIcon('chevron'));
+  actions.append(button, renderBuyLink(tea));
+
+  body.append(copy, more, actions);
+  card.append(teaPhotoElement(tea), body);
   return card;
 }
 
@@ -285,9 +384,7 @@ function bindTeaCards(root: ParentNode): void {
     const button = card.querySelector<HTMLButtonElement>('.tea-toggle');
     if (!button || card.dataset.bound === '1') continue;
     card.dataset.bound = '1';
-    card.addEventListener('click', (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest('a, .fav-toggle, .merkliste-remove')) return;
+    button.addEventListener('click', () => {
       const open = card.classList.contains('is-open');
       if (open) {
         closeTeaCard(card);
@@ -314,52 +411,18 @@ function closeTeaCard(card: HTMLElement): void {
   card.querySelector('.tea-toggle')?.setAttribute('aria-expanded', 'false');
 }
 
-function initDiscover(): void {
-  for (const rest of document.querySelectorAll<HTMLElement>('.discover-rest')) {
-    const button = document.querySelector<HTMLButtonElement>(`[aria-controls="${CSS.escape(rest.id)}"]`);
-    if (!button) continue;
-    const extra = rest.querySelectorAll('.tea-card').length;
-    const collapse = (): void => {
-      if (rest.contains(document.activeElement)) button.focus();
-      rest.classList.add('is-collapsed');
-      rest.setAttribute('aria-hidden', 'true');
-      rest.inert = true;
-      button.setAttribute('aria-expanded', 'false');
-      button.textContent = `Mehr anzeigen · ${extra}`;
-    };
-    const expand = (): void => {
-      rest.classList.remove('is-collapsed');
-      rest.removeAttribute('aria-hidden');
-      rest.inert = false;
-      button.setAttribute('aria-expanded', 'true');
-      button.textContent = 'Weniger anzeigen';
-    };
-    button.hidden = false;
-    collapse();
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-expanded') === 'true') collapse();
-      else expand();
-    });
-  }
-}
-
 function renderBuyLink(tea: Tea): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.className = 'btn btn-primary';
+  link.className = 'card-action-shop';
   link.href = `/go/${tea.id}`;
-  link.textContent = 'Hier kaufen';
+  const label = document.createElement('span');
+  label.textContent = 'Zum Shop';
+  link.append(label, cardIcon('external'));
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'sponsored noopener');
-  link.setAttribute('aria-label', `Hier kaufen: ${tea.name}`);
+  link.setAttribute('aria-label', `Zum Shop: ${tea.name}`);
   link.setAttribute('aria-describedby', 'affiliate-hinweis');
   return link;
-}
-
-function renderPurchase(tea: Tea): HTMLElement {
-  const block = document.createElement('p');
-  block.className = 'tea-buy';
-  block.append(renderBuyLink(tea));
-  return block;
 }
 
 function scrollTo(node: HTMLElement): void {

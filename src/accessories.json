@@ -10,21 +10,6 @@
     "line": "Nimmt den Aufguss auf, wenn mehrere Tassen aus demselben Ziehen kommen."
   },
   {
-    "slug": "thermokanne",
-    "name": "Thermoskanne",
-    "line": "Hält den Aufguss heiß für unterwegs. Gemeint ist eine Isolierflasche für Tee."
-  },
-  {
-    "slug": "teebecher",
-    "name": "Teebecher und Teetasse",
-    "line": "Für eine Tasse unterwegs oder am Tisch."
-  },
-  {
-    "slug": "teefilter",
-    "name": "Teefilter",
-    "line": "Nimmt feine Blätter auf, wenn kein Sieb zur Hand ist."
-  },
-  {
     "slug": "wasserkocher",
     "name": "Wasserkocher",
     "line": "Stellt das Wasser auf eine gewählte Temperatur."
@@ -35,8 +20,9 @@
     "line": "Wiegt lose Blätter in Schritten von 0,1 g."
   },
   {
-    "slug": "bambusbesen",
-    "name": "Bambusbesen",
-    "line": "Rührt Matcha in der Schale an."
+    "slug": "portionierungsloeffel",
+    "name": "Portionierungslöffel",
+    "line": "Dosiert losen Tee sauber aus Dose oder Beutel. Worauf achten: Edelstahl oder glattes Holz mit rund 2–3 g Fassung.",
+    "shopLink": false
   }
 ]

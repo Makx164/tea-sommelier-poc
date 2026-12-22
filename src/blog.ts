@@ -37,7 +37,7 @@ export type Post = {
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const IMAGE = /^!\[([^\]]+)\]\((\/bilder\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.webp) "([^"|]+)\|\s*(https:\/\/[^"\s]+)"\)$/;
+const IMAGE = /^!\[([^\]]+)\]\((\/bilder\/(?:blog\/[a-z0-9-]+\/[a-z0-9-]+|daily-line\/[a-z0-9-]+)\.webp) "([^"|]+)\|\s*(https:\/\/[^"\s]+)"\)$/;
 const HEADING = /^(#{2,3}) (.+?)(?: \{(step|faq)\})?$/;
 
 function escapeHtml(value: string): string {
@@ -85,7 +85,8 @@ function licenseFor(url: string): { licenseUrl: string; licenseName: string } {
   const host = parsed.hostname.replace(/^www\./, '');
   if (host === 'pexels.com') return { licenseUrl: 'https://www.pexels.com/license/', licenseName: 'Pexels' };
   if (host === 'unsplash.com') return { licenseUrl: 'https://unsplash.com/license', licenseName: 'Unsplash' };
-  throw new Error(`Bildnachweis nur von Unsplash oder Pexels: ${url}`);
+  if (host === 'teelotse.de') return { licenseUrl: 'https://teelotse.de/impressum', licenseName: 'Teelotse' };
+  throw new Error(`Bildnachweis nur von Unsplash, Pexels oder Teelotse: ${url}`);
 }
 
 function loadFigure(logicalWebp: string): { width: number; height: number; src: string } {
@@ -120,13 +121,17 @@ function figureHtml(options: {
   const base = options.src.replace(/-1280\.webp$/, '');
   const sizes = '(min-width: 640px) 34rem, calc(100vw - 2.5rem)';
   const loading = options.eager ? 'eager' : 'lazy';
+  const caption =
+    options.licenseName === 'Teelotse'
+      ? `Foto: <a href="${escapeHtml(options.creditUrl)}">${escapeHtml(options.creditName)}</a>`
+      : `Foto: <a href="${escapeHtml(options.creditUrl)}" rel="noopener noreferrer">${escapeHtml(options.creditName)}</a>, <a href="${escapeHtml(options.licenseUrl)}" rel="noopener noreferrer">${escapeHtml(options.licenseName)}</a>`;
   return `<figure class="post-figure">
   <picture>
     <source type="image/avif" srcset="${base}-640.avif 640w, ${base}-1280.avif 1280w" sizes="${sizes}">
     <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="${sizes}">
     <img src="${options.src}" alt="${escapeHtml(options.alt)}" width="${options.width}" height="${options.height}" loading="${loading}" decoding="async">
   </picture>
-  <figcaption>Foto: <a href="${escapeHtml(options.creditUrl)}" rel="noopener noreferrer">${escapeHtml(options.creditName)}</a>, <a href="${escapeHtml(options.licenseUrl)}" rel="noopener noreferrer">${escapeHtml(options.licenseName)}</a></figcaption>
+  <figcaption>${caption}</figcaption>
 </figure>`;
 }
 

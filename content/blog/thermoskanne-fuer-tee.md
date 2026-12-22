@@ -49,7 +49,7 @@ Scheuermilch und ein harter Schwamm sind für eine beschichtete Innenseite ungee
 
 ## Dazu passt
 
-Ob Sieb oder Kanne die Frage für eine oder mehrere Tassen am Tisch ist, steht in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Geräte liegen unter [Zubehör](/zubehoer). Die Sorten, die du in die Flasche füllst, liegen unter [Entdecken](/entdecken).
+Ob Sieb oder Kanne die Frage für eine oder mehrere Tassen am Tisch ist, steht in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Geräte liegen unter [Zubehör](/zubehoer). Die Sorten, die du in die Flasche füllst, findest du unter [Finden](/finden).
 
 ## Häufige Fragen
 

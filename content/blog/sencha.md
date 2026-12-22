@@ -17,13 +17,13 @@ Im Datensatz steht die Herkunft als Japan, die Art als Grüntee. Der Satz auf de
 
 Neben Sencha liegen zwei weitere Grüntees, die du nicht verwechseln solltest. [Gunpowder](/go/gunpowder) ist zu Perlen gerollt, herb und etwas kräftiger, aus China, bei 80 °C und 2 Min. [Hojicha](/go/hojicha) ist geröstet, nussig-erdig, wenig bitter, bei 85–90 °C und nur 30–60 Sek. Sencha bleibt der grasige, mit der meerigen Note und der kürzeren, kühleren Angabe.
 
-Die Blätter sind nadelförmig. In der Schale siehst du lange, dunkelgrüne Nadeln, nicht die Perlen des Gunpowder und nicht das Pulver von [Matcha](/go/matcha). Matcha ist derselbe Kulturkreis, Japan, aber fein vermahlen und zum Mittrinken. Sencha wird abgegossen.
+Die Blätter sind nadelförmig. In der Schale siehst du lange, dunkelgrüne Nadeln, nicht die Perlen des Gunpowder. Sencha wird immer als loser Aufguss zubereitet und nach der Ziehzeit abgegossen. Auf Teelotse bildet Sencha auch die Basis unserer Morgenmischung [First Light](/tee/first-light) (55 g je 100 g), zusammen mit Zitronengras, Zitrusschalen, Thymian, Ingwer und Kardamom.
 
 ## Koffein und der Moment {step}
 
-Die Karte sagt „Enthält Koffein“. Im Datensatz steht die Stufe auf mittel. Hoch wäre Assam oder Matcha, niedrig wäre Hojicha. Eine Menge in Milligramm steht auf der Karte nicht.
+Die Karte sagt „Enthält Koffein“. Im Datensatz steht die Stufe auf mittel. Hoch wäre Assam oder Mate, niedrig wäre Hojicha. Eine Menge in Milligramm steht auf der Karte nicht.
 
-Sencha steht in zwei Listen unter [Entdecken](/entdecken). Vorn bei [Für den fokussierten Start](/entdecken#liste-fokus), neben Assam, Ceylon, Darjeeling, English Breakfast, Matcha und Mate. Und bei [Beliebt nach dem Training](/entdecken#liste-training), neben Hibiskus, Pfefferminze und Zitronenverbene. Die Zubereitung bleibt in beiden Listen dieselbe.
+Sencha passt unter [Finden](/finden) zu zwei Momenten. Vorn bei Fokussierter Start, neben Assam, Ceylon, Darjeeling, English Breakfast und Mate. Und bei Erfrischen & Aktiv, neben Hibiskus, Pfefferminze und Zitronenverbene. Die Zubereitung bleibt in beiden Momenten dieselbe.
 
 Die Tageszeit folgt auf Teelotse aus dem Moment. Fokussierter Start zählt als Morgen. Abendritual zählt als Abend. Nach dem Essen, Aufwärmen und Etwas Süßes hängen an mehr als einer Tageszeit. Eine eigene Uhrzeit fragst du nicht ab. Wer abends eine Tasse ohne Koffein sucht, liegt bei Sencha daneben. Dafür steht [Rooibos](/go/rooibos) in der Liste für den Feierabend, koffeinfrei.
 
@@ -43,7 +43,7 @@ Die 2 g gelten für Loser Tee. Ein Beutel bringt seine Füllmenge von der Packun
 
 ## Dazu passt
 
-Unter [Create](/create) stellst du bis zu fünf Sorten anteilig zusammen, noch ohne Bestellung. Sencha bleibt in der eigenen Tasse bei 70–80 °C. Die Geräte liegen unter [Zubehör](/zubehoer). Den [Sencha](/go/sencha) selbst findest du über den Kauf-Link, lose, wie die Mengenangabe es meint.
+Wenn du Sencha mit Zitrus und leichter Würze für den Morgen suchst, schau dir [First Light](/tee/first-light) aus unserer Daily Line an. Alle Praxisregeln für Grüntee stehen in [Tee richtig aufgießen](/blog/tee-richtig-aufgiessen). Die Geräte liegen unter [Zubehör](/zubehoer). Den [Sencha](/go/sencha) selbst findest du über den Kauf-Link, lose, wie die Mengenangabe es meint.
 
 ## Häufige Fragen
 
@@ -55,9 +55,9 @@ Unter [Create](/create) stellst du bis zu fünf Sorten anteilig zusammen, noch o
 
 Ja. Im Datensatz steht die Stufe auf mittel, die Karte schreibt „Enthält Koffein“. Eine Milligramm-Angabe steht dort nicht.
 
-### Ist Sencha dasselbe wie Matcha? {faq}
+### Passt Sencha auch in Mischungen? {faq}
 
-Nein. Beide kommen im Datensatz aus Japan und enthalten Koffein. Matcha ist Pulver, 75 °C, nicht ziehen lassen, 1–2 g auf etwa 70 ml, das Blatt wird mitgetrunken. Sencha ist ein Aufguss, das Sieb kommt nach 60–90 Sek. heraus.
+Ja. In unserer Morgenmischung First Light bildet Sencha mit 55 g je 100 g die grüne Basis neben Zitronengras, Zitrusschalen, Thymian, Ingwer und Kardamom. First Light zieht bei 75–80 °C für 2–3 Min.
 
 ### Zu welchem Moment steht Sencha? {faq}
 

@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/entdecken(?:\\.html)?/?$",
+      "headers": { "Location": "/finden" },
+      "status": 308
+    },
+    {
+      "src": "^/blog/(?:cold-brew-flasche|matcha-starterset)(?:\\.html)?/?$",
+      "headers": { "Location": "/blog" },
+      "status": 308
+    },
+    {
       "src": "^/(?:(.+)/)?index(?:\\.html)?/?$",
       "headers": { "Location": "/$1" },
       "status": 308
@@ -17,7 +27,7 @@
       "status": 308
     },
     {
-      "src": "^/(?!assets/|bilder/|brand/|hero/|favicon).*$",
+      "src": "^/(?!api(?:/|$)|assets/|bilder/|brand/|hero/|favicon).*$",
       "headers": { "Vary": "Accept" },
       "continue": true
     },
@@ -31,7 +41,7 @@
       }
     },
     {
-      "src": "^/(?!go(?:/|$)|agent-md(?:/|$)|assets(?:/|$)|bilder(?:/|$)|brand(?:/|$)|hero(?:/|$)|favicon)((?:[a-z0-9-]+/)*[a-z0-9-]+)$",
+      "src": "^/(?!api(?:/|$)|go(?:/|$)|agent-md(?:/|$)|assets(?:/|$)|bilder(?:/|$)|brand(?:/|$)|hero(?:/|$)|favicon)((?:[a-z0-9-]+/)*[a-z0-9-]+)$",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
       "dest": "/agent-md/$1.md",
       "check": true,
@@ -41,7 +51,7 @@
       }
     },
     {
-      "src": "^/(?!go(?:/|$)|agent-md(?:/|$)|assets(?:/|$)|bilder(?:/|$)|brand(?:/|$)|hero(?:/|$)|favicon)((?:[a-z0-9-]+/)*[a-z0-9-]+)$",
+      "src": "^/(?!api(?:/|$)|go(?:/|$)|agent-md(?:/|$)|assets(?:/|$)|bilder(?:/|$)|brand(?:/|$)|hero(?:/|$)|favicon)((?:[a-z0-9-]+/)*[a-z0-9-]+)$",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
       "status": 404,
       "dest": "/agent-md/404.md",

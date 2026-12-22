@@ -39,6 +39,11 @@ export const FORBIDDEN_COPY: readonly { id: string; pattern: RegExp }[] = [
   { id: 'medizin', pattern: /medizin|krankheit/i },
   { id: 'entspannend', pattern: /entspann/i },
   { id: 'wach-machend', pattern: /wach machend|macht wach/i },
+  { id: 'foerdert', pattern: /fördert|foerdert/i },
+  { id: 'lindert', pattern: /\blindert\b/i },
+  { id: 'heilsam', pattern: /heilsam/i },
+  { id: 'stress', pattern: /\bstress\b/i },
+  { id: 'beruhigt', pattern: /beruhigt/i },
 ];
 
 export function visibleTextFromHtml(html: string): string {

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { ServerResponse } from 'node:http';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { applyBrandHtml } from './brand-html';
@@ -15,18 +15,34 @@ import {
   sitemapPaths,
   type SectionId,
 } from './site-html';
+import { DAILY_BLENDS } from './daily-line';
+import { handleCheckout, handleOrderStatus, handleWebhook } from './stripe-backend';
+import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 
-const SECTIONS: readonly SectionId[] = ['finden', 'entdecken', 'create', 'zubehoer', 'blog'];
+const SECTIONS: readonly SectionId[] = ['finden', 'create', 'zubehoer', 'blog'];
+
+const REDIRECTS: Record<string, string> = {
+  '/entdecken': '/finden',
+  '/entdecken.html': '/finden',
+  '/blog/cold-brew-flasche': '/blog',
+  '/blog/cold-brew-flasche.html': '/blog',
+  '/blog/matcha-starterset': '/blog',
+  '/blog/matcha-starterset.html': '/blog',
+};
 
 const CLEAN: Record<string, string> = {
   '/finden': '/finden.html',
-  '/entdecken': '/entdecken.html',
   '/create': '/create.html',
   '/zubehoer': '/zubehoer.html',
   '/blog': '/blog.html',
   '/sitemap.xml': '/sitemap.xml',
   '/robots.txt': '/robots.txt',
   '/llms.txt': '/llms.txt',
+  '/warenkorb': '/warenkorb.html',
+  '/danke': '/danke.html',
+  '/tee/first-light': '/tee/first-light.html',
+  '/tee/midday-pause': '/tee/midday-pause.html',
+  '/tee/slow-down': '/tee/slow-down.html',
 };
 
 function draftsInThisBuild(): boolean {
@@ -58,34 +74,54 @@ export function sitePages(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const path = normalize(req.url ?? '');
-        if (isPageLike(path)) res.setHeader('Vary', 'Accept');
-        const markdown = negotiate(path, headerValue(req.headers.accept), true);
-        if (markdown) {
-          writeMarkdown(res, markdown.status, markdown.body);
-          return;
-        }
-        const body = routeBody(path, source(), posts(), true, '/src/style.css', '/src/main.ts');
-        if (!body) return next();
-        res.statusCode = 200;
-        res.setHeader('Content-Type', body.type);
-        res.end(body.type.startsWith('text/html') ? applyBrandHtml(body.text) : body.text);
+        void serveApi(req, res).then((handled) => {
+          if (handled) return;
+          const path = normalize(req.url ?? '');
+          const redirectTarget = REDIRECTS[path];
+          if (redirectTarget) {
+            res.statusCode = 308;
+            res.setHeader('Location', redirectTarget);
+            res.end();
+            return;
+          }
+          if (isPageLike(path)) res.setHeader('Vary', 'Accept');
+          const markdown = negotiate(path, headerValue(req.headers.accept), true);
+          if (markdown) {
+            writeMarkdown(res, markdown.status, markdown.body);
+            return;
+          }
+          const body = routeBody(path, source(), posts(), true, '/src/style.css', '/src/main.ts');
+          if (!body) return next();
+          res.statusCode = 200;
+          res.setHeader('Content-Type', body.type);
+          res.end(body.type.startsWith('text/html') ? applyBrandHtml(body.text) : body.text);
+        }, next);
       });
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = req.url ?? '';
-        const path = normalize(url);
-        if (isPageLike(path)) res.setHeader('Vary', 'Accept');
-        const markdown = negotiate(path, headerValue(req.headers.accept), draftsInThisBuild());
-        if (markdown) {
-          writeMarkdown(res, markdown.status, markdown.body);
-          return;
-        }
-        const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
-        const mapped = CLEAN[path] ?? blogFile(path);
-        if (mapped) req.url = `${mapped}${query}`;
-        next();
+        void serveApi(req, res).then((handled) => {
+          if (handled) return;
+          const url = req.url ?? '';
+          const path = normalize(url);
+          const redirectTarget = REDIRECTS[path];
+          if (redirectTarget) {
+            res.statusCode = 308;
+            res.setHeader('Location', redirectTarget);
+            res.end();
+            return;
+          }
+          if (isPageLike(path)) res.setHeader('Vary', 'Accept');
+          const markdown = negotiate(path, headerValue(req.headers.accept), draftsInThisBuild());
+          if (markdown) {
+            writeMarkdown(res, markdown.status, markdown.body);
+            return;
+          }
+          const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
+          const mapped = CLEAN[path] ?? blogFile(path);
+          if (mapped) req.url = `${mapped}${query}`;
+          next();
+        }, next);
       });
     },
     generateBundle(_options, bundle) {
@@ -146,8 +182,73 @@ export function sitePages(): Plugin {
         this.emitFile({ type: 'asset', fileName, source: body });
       }
       this.emitFile({ type: 'asset', fileName: 'agent-md/404.md', source: negotiate('/fehlt', 'text/markdown', includeDrafts)?.body ?? '' });
+      for (const blend of DAILY_BLENDS) {
+        const page = renderBlendDocument({
+          sourceHtml: html,
+          slug: blend.id,
+          styleHref,
+          scriptHref,
+        });
+        if (!page) this.error(`Sortenseite fehlt: ${blend.id}`);
+        this.emitFile({ type: 'asset', fileName: `tee/${blend.id}.html`, source: page! });
+      }
+      this.emitFile({
+        type: 'asset',
+        fileName: 'warenkorb.html',
+        source: renderCartDocument({ sourceHtml: html, styleHref, scriptHref }),
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'danke.html',
+        source: renderThanksDocument({ sourceHtml: html, styleHref, scriptHref }),
+      });
     },
   };
+}
+
+async function readBody(req: IncomingMessage): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+async function serveApi(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+  const path = normalize(req.url ?? '');
+  if (
+    path !== '/api/checkout' &&
+    path !== '/api/webhook' &&
+    path !== '/api/stripe-webhook' &&
+    path !== '/api/order-status'
+  ) {
+    return false;
+  }
+  const host = req.headers.host ?? '127.0.0.1';
+  const method = req.method ?? 'GET';
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (typeof value === 'string') headers.set(key, value);
+    else if (Array.isArray(value)) headers.set(key, value.join(', '));
+  }
+  const init: RequestInit = { method, headers };
+  if (method !== 'GET' && method !== 'HEAD') {
+    const raw = await readBody(req);
+    if (raw.length > 0) init.body = new Uint8Array(raw);
+  }
+  const request = new Request(`http://${host}${req.url ?? path}`, init);
+  const response =
+    path === '/api/checkout'
+      ? await handleCheckout(request)
+      : path === '/api/order-status'
+        ? await handleOrderStatus(request)
+        : await handleWebhook(request);
+  res.statusCode = response.status;
+  response.headers.forEach((value, key) => {
+    res.setHeader(key, value);
+  });
+  res.end(await response.text());
+  return true;
 }
 
 function headerValue(value: string | string[] | undefined): string | null {
@@ -180,6 +281,24 @@ function routeBody(
   }
   if (path === '/robots.txt') return { type: 'text/plain; charset=utf-8', text: renderRobots() };
   if (path === '/llms.txt') return { type: 'text/plain; charset=utf-8', text: renderLlms(allPosts) };
+  if (path === '/warenkorb') {
+    return {
+      type: 'text/html; charset=utf-8',
+      text: renderCartDocument({ sourceHtml: html, styleHref, scriptHref }),
+    };
+  }
+  if (path === '/danke') {
+    return {
+      type: 'text/html; charset=utf-8',
+      text: renderThanksDocument({ sourceHtml: html, styleHref, scriptHref }),
+    };
+  }
+  const blendSlug = path.match(/^\/tee\/([a-z0-9]+(?:-[a-z0-9]+)*)$/)?.[1];
+  if (blendSlug) {
+    const page = renderBlendDocument({ sourceHtml: html, slug: blendSlug, styleHref, scriptHref });
+    if (!page) return null;
+    return { type: 'text/html; charset=utf-8', text: page };
+  }
   const section = SECTIONS.find((item) => `/${item}` === path);
   if (section) {
     return {

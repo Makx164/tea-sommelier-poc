@@ -25,7 +25,7 @@ Eine Metalldose ist die gewöhnliche Antwort. Der Deckel sitzt auf dem Rand, du 
 
 Ein Innendeckel ist ein zweiter Deckel. Du drückst ihn in die Öffnung, danach kommt der äußere Deckel darüber. Zwei Verschlüsse, nicht einer. Fehlt der Innendeckel, reicht der äußere Deckel, wenn er allein fest schließt. Er ist eine Zugabe, keine zweite Sorte Tee.
 
-Ein Set aus mehreren kleinen Dosen nimmst du, wenn mehr als ein Tee im Schrank steht. [Sencha](/blog/sencha) und [Earl Grey](/blog/earl-grey) teilen sich keine Dose. Jeder behält seinen eigenen Geruch, der grasige und der mit Bergamotte. Rooibos, koffeinfrei und bei 100 °C im Datensatz, liegt ebenso für sich. Drei kleine Dosen sind hier klarer als eine große, in der du die Sorten schichtest.
+Ein Set aus mehreren kleinen Dosen nimmst du, wenn mehr als ein Tee im Schrank steht. [Sencha](/blog/sencha) und [Earl Grey](/blog/earl-grey) teilen sich keine Dose. Genauso bleiben die drei Sorten unserer Daily Line – [First Light](/tee/first-light) mit Zitrus, [Midday Pause](/tee/midday-pause) mit Pfefferminze und [Slow Down](/tee/slow-down) mit Lavendel – am besten getrennt verpackt, damit jede Mischung ihr eigenes Aroma behält. Drei kleine Dosen sind hier klarer als eine große, in der du die Sorten schichtest.
 
 Einen eigenen Kauf-Link für eine Teedose führt Teelotse nicht. Die Sorten selbst sind verlinkt, lose, so wie die Mengenangabe es meint. Einen Preis und eine Bewertung für eine Dose nennt die Seite nicht.
 
@@ -45,7 +45,7 @@ Zum Aufguss kommen die Blätter aus der Dose auf die Waage und dann in ein [Tees
 
 Welche Kanne Glas, Porzellan oder Gusseisen ist, steht in [Welche Teekanne kaufen](/blog/welche-teekanne-kaufen). Die Handgriffe mit Temperatur und Ziehzeit stehen in [Tee zubereiten](/blog/tee-zubereiten). Für eine Tasse reicht das Sieb, für mehrere Tassen die Kanne. Die Dose bleibt in beiden Fällen dieselbe.
 
-Unter [Entdecken](/entdecken) suchst du die Sorte aus, bevor du sie in eine eigene Dose legst. Unter [Zubehör](/zubehoer) liegen Waage, Sieb und Kanne. Eine Dose ist dort nicht als eigene Karte geführt.
+Unter [Finden](/finden) suchst du die Sorte aus, bevor du sie in eine eigene Dose legst. Unter [Zubehör](/zubehoer) liegen Waage, Sieb und Kanne. Eine Dose ist dort nicht als eigene Karte geführt.
 
 ## Dazu passt
 

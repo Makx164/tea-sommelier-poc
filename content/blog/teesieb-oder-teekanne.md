@@ -33,17 +33,17 @@ Rechne die Milliliter um und lass das Verhältnis stehen. Steht bei der Sorte 2,
 
 ## Was weder Sieb noch Kanne ersetzt {step}
 
-Ein Teebeutel ist kein Sieb. Er bringt seine eigene Füllmenge mit, die auf der Packung steht und nicht im Datensatz. Wann der Beutel die einfachere Tasse ist, steht in [Loser Tee oder Teebeutel](/blog/loser-tee-oder-teebeutel).
+Ein Teebeutel ist kein Sieb. Er bringt seine eigene Füllmenge mit, die auf der Packung steht und nicht im Datensatz. Wann der Beutel die einfachere Tasse ist, steht in [Loser Tee oder Teebeutel](/blog/loser-tee-oder-teebeutel). Welche praktischen Vorteile lose Blätter im Alltag haben, steht in [Loser Tee statt Teebeutel: die praktischen Vorteile](/blog/loser-tee-vorteile).
 
-Matcha gehört in keine der beiden Geräte. Das Pulver wird mitgetrunken, ein Sieb würde es zurückhalten. Dafür sind Schale und [Bambusbesen](/go/bambusbesen) da, nachzulesen im [Matcha-Starterset](/blog/matcha-starterset).
+Für die Kräutermischungen unserer Daily Line wie [Midday Pause](/tee/midday-pause) und [Slow Down](/tee/slow-down) lohnt sich ein Deckel auf Becher oder Kanne, weil beide bei 100 °C für 8–10 Min. abgedeckt ziehen. Bei [First Light](/tee/first-light) hebst du das Sieb schon nach 2–3 Min. aus der Tasse, damit die Sencha-Note klar bleibt.
 
 In eine [Thermoskanne](/go/thermokanne) kommt nur der fertige Aufguss, ohne Blätter und ohne Sieb. Mit Blättern in der Flasche zieht der Tee auf dem Weg weiter.
 
-Die Temperatur bleibt die der Sorte, egal welches Gefäß du nimmst. Sencha bleibt bei 70–80 °C, Rooibos bei 100 °C. Welcher Kocher die Stufe trifft, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Sorten selbst liegen unter [Entdecken](/entdecken), die Geräte unter [Zubehör](/zubehoer).
+Die Temperatur bleibt die der Sorte, egal welches Gefäß du nimmst. Sencha bleibt bei 70–80 °C, Rooibos bei 100 °C. Welcher Kocher die Stufe trifft, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Sorten selbst findest du unter [Finden](/finden), die Geräte unter [Zubehör](/zubehoer).
 
 ## Dazu passt
 
-Die Handgriffe mit Menge und Uhr stehen in [Tee zubereiten](/blog/tee-zubereiten). Die Entscheidung Beutel oder lose Blätter steht in [Loser Tee oder Teebeutel](/blog/loser-tee-oder-teebeutel). Glas, Porzellan oder Gusseisen, Größe und Siebeinsatz stehen in [Welche Teekanne kaufen](/blog/welche-teekanne-kaufen). Unter [Create](/create) stellst du bis zu fünf Sorten zusammen, noch ohne Bestellung. Für den Aufguss daraus brauchst du trotzdem Sieb oder Kanne, die Anteile ändern das Gefäß nicht.
+Die Handgriffe mit Menge und Uhr stehen in [Tee zubereiten](/blog/tee-zubereiten) und kompakt für die Daily Line in [Tee richtig aufgießen](/blog/tee-richtig-aufgiessen). Die Entscheidung Beutel oder lose Blätter steht in [Loser Tee oder Teebeutel](/blog/loser-tee-oder-teebeutel). Glas, Porzellan oder Gusseisen, Größe und Siebeinsatz stehen in [Welche Teekanne kaufen](/blog/welche-teekanne-kaufen).
 
 ## Häufige Fragen
 
@@ -59,6 +59,6 @@ Wenn die Blätter sehr fein sind und ein grobes Sieb den Staub durchlässt. Der 
 
 Nur bis die Ziehzeit um ist. Danach kommt Sieb oder Einsatz heraus. Sonst zieht der Aufguss weiter und wird bei vielen Sorten bitter.
 
-### Gilt eine Kanne auch für Matcha? {faq}
+### Brauche ich für Kräutermischungen einen Deckel? {faq}
 
-Nein. Matcha wird nicht gezogen. 1–2 g Pulver auf etwa 70 ml bei 75 °C werden in der Schale angerührt, das Blatt wird mitgetrunken.
+Ja, bei Mischungen wie Midday Pause und Slow Down hilft ein Deckel auf Kanne oder Becher, weil sie 8–10 Min. abgedeckt ziehen und das Aroma im Gefäß bleibt.

@@ -1,11 +1,16 @@
 import { DISCOVER_LISTS, teasForList } from './collections';
-import { favButtonHtml } from './favorites';
 import { MOMENT_LINE } from './tea-copy';
 import { teaPhotoMarkup } from './tea-photos';
 import { caffeineFact, preparationFact } from './types';
 
 /** Ohne JavaScript sichtbar. Mit JavaScript klappt der Rest zu. */
 const VISIBLE_COUNT = 3;
+
+const ICON_CHEVRON =
+  '<svg class="card-icon card-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.25 6.25 8 10l3.75-3.75"/></svg>';
+
+const ICON_EXTERNAL =
+  '<svg class="card-icon card-arrow-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5"/><path d="M6.25 5H11v4.75"/></svg>';
 
 function escapeHtml(value: string): string {
   return value
@@ -38,22 +43,22 @@ function teaCardHtml(
   const moreId = `mehr-${noteId}-${teaId}`;
   const idAttr = anchor ? ` id="tee-${escapeHtml(teaId)}"` : '';
   return `<article class="tea-card"${idAttr} data-tea="${escapeHtml(teaId)}" data-type="${escapeHtml(type)}">
-            ${favButtonHtml(teaId, name)}
-            <h3 class="tea-heading">
-              <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="${escapeHtml(moreId)}">
-                ${teaPhotoMarkup({ id: teaId })}
-                <span class="tea-copy">
-                  <span class="tea-name">${escapeHtml(name)}</span>
-                  <span class="tea-kind">${escapeHtml(type)}</span>
-                  <span class="tea-line">${escapeHtml(line)}</span>
-                </span>
-              </button>
-            </h3>
-            <div class="tea-more" id="${escapeHtml(moreId)}">
-              <div class="tea-more-inner">
-                <p class="tea-prep"><span>Zubereitung</span> ${escapeHtml(preparation)}</p>
-                <p class="tea-caffeine">${escapeHtml(caffeine)}</p>${ingredientBlock}
-                <p class="tea-buy"><a class="btn btn-primary" href="/go/${escapeHtml(teaId)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Hier kaufen: ${escapeHtml(name)}">Hier kaufen</a></p>
+            ${teaPhotoMarkup({ id: teaId })}
+            <div class="tea-body">
+              <div class="tea-copy">
+                <p class="tea-kind">${escapeHtml(type)}</p>
+                <h3 class="tea-heading"><span class="tea-name">${escapeHtml(name)}</span></h3>
+                <p class="tea-line">${escapeHtml(line)}</p>
+              </div>
+              <div class="tea-more" id="${escapeHtml(moreId)}">
+                <div class="tea-more-inner">
+                  <p class="tea-prep"><span>Zubereitung</span> ${escapeHtml(preparation)}</p>
+                  <p class="tea-caffeine">${escapeHtml(caffeine)}</p>${ingredientBlock}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="tea-toggle" aria-expanded="false" aria-controls="${escapeHtml(moreId)}"><span>Zubereitung</span>${ICON_CHEVRON}</button>
+                <a class="card-action-shop" href="/go/${escapeHtml(teaId)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Zum Shop: ${escapeHtml(name)}"><span>Zum Shop</span>${ICON_EXTERNAL}</a>
               </div>
             </div>
           </article>`;

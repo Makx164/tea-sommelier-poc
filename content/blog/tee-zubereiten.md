@@ -1,10 +1,10 @@
 ---
 title: "Tee zubereiten: Wasser, Menge, Ziehzeit im Überblick"
 date: 2026-10-20
-updated: 2026-11-10
+updated: 2026-12-22
 description: "Temperatur, Menge und Ziehzeit je Sorte aus dem Teelotse-Datensatz, mit den Handgriffen an Kanne, Sieb und Wasserkocher."
 draft: false
-tools: Wasserkocher; Waage; Teekanne; Teesieb; Teefilter; Teebecher; Thermoskanne; Bambusbesen
+tools: Wasserkocher; Waage; Teekanne; Teesieb; Teefilter; Teebecher; Thermoskanne
 supplies: Wasser; Loser Tee
 ---
 
@@ -24,18 +24,17 @@ Das Wasser kommt auf die Temperatur, die im Datensatz zur Sorte steht. Kochend i
 
 ![Hände gießen Tee aus einer Glaskanne in eine Glastasse auf einem Holztisch.](/bilder/blog/tee-zubereiten/wasser.webp "Thirdman | https://www.pexels.com/photo/a-person-pouring-tea-in-glass-cup-6957754/")
 
-Ein [Wasserkocher](/go/wasserkocher) mit Temperaturstufen trifft die Zahl. Steht am Gerät nur „kochend“, gilt: Sorten mit 100 °C oder 95–100 °C bekommen das Wasser, sobald es sprudelt. Sorten mit einer kühleren Angabe, Sencha mit 70–80 °C oder Matcha mit 75 °C, bekommen kein Wasser, das noch wallt. Für Sencha steht im Datensatz: „Nicht mit kochendem Wasser aufgießen, sonst wird der Aufguss bitter.“ Wie viele Minuten ein offener Kessel braucht, bis er von selbst auf eine kühlere Stufe fällt, steht dort nicht. Dafür ist die Stufe am Kocher da.
+Ein [Wasserkocher](/go/wasserkocher) mit Temperaturstufen trifft die Zahl. Steht am Gerät nur „kochend“, gilt: Sorten mit 100 °C oder 95–100 °C bekommen das Wasser, sobald es sprudelt. Sorten mit einer kühleren Angabe, wie Sencha mit 70–80 °C oder [First Light](/tee/first-light) mit 75–80 °C, bekommen kein Wasser, das noch wallt. Für Sencha steht im Datensatz: „Nicht mit kochendem Wasser aufgießen, sonst wird der Aufguss bitter.“ Wie viele Minuten ein offener Kessel braucht, bis er von selbst auf eine kühlere Stufe fällt, steht dort nicht. Dafür ist die Stufe am Kocher da.
 
-Sechs Beispiele, jeweils so, wie sie im Datensatz stehen:
+Fünf Beispiele, jeweils so, wie sie im Datensatz stehen:
 
 - [Assam](/go/assam): 95–100 °C, 3–4 Min., 2,5 g auf 200 ml
 - [Darjeeling First Flush](/go/darjeeling): 85–90 °C, 2–3 Min., 2,5 g auf 200 ml
 - [Sencha](/go/sencha): 70–80 °C, 60–90 Sek., 2 g auf 200 ml
-- [Matcha](/go/matcha): 75 °C, nicht ziehen lassen, 1–2 g auf etwa 70 ml
 - [Kamillentee](/go/kamille): 100 °C, 5–7 Min., 2 g auf 200 ml
 - [Rooibos](/go/rooibos): 100 °C, 5–7 Min., 2,5 g auf 200 ml
 
-Sencha und Matcha liegen in diesen Beispielen kühler als Assam, Darjeeling, Kamillentee und Rooibos. Welche Sorte zu welchem Moment passt, steht im Beitrag [Welche Teesorte passt zu welchem Moment](/blog/welche-teesorte-moment).
+Sencha liegt in diesen Beispielen deutlich kühler als Assam, Darjeeling, Kamillentee und Rooibos. Welche Sorte zu welchem Moment passt, steht im Beitrag [Welche Teesorte passt zu welchem Moment](/blog/welche-teesorte-moment).
 
 ## Die Menge in Gramm abwiegen {step}
 
@@ -54,7 +53,7 @@ Mengen aus dem Datensatz, neben der späteren Ziehzeit:
 - [Lavendeltee](/go/lavendel): 1,5 g auf 200 ml. Im Datensatz steht dazu: „Weniger Blüten nehmen, wenn die Note sonst sehr parfümiert wird.“
 - [Pfefferminztee](/go/pfefferminze), [Zitronenverbene](/go/zitronenverbene), [Fencheltee](/go/fenchel) und [Hibiskustee](/go/hibiskus): 2 g auf 200 ml
 
-Matcha fällt aus der Reihe: 1–2 g auf etwa 70 ml, und das Pulver bleibt im Trunk.
+Für die drei Mischungen unserer Daily Line gelten eigene, feste Mengen je 250 ml Tasse: [First Light](/tee/first-light) mit 2,5 g auf 250 ml, [Midday Pause](/tee/midday-pause) und [Slow Down](/tee/slow-down) mit jeweils 4 g auf 250 ml.
 
 ## Aufgießen und die Ziehzeit halten {step}
 
@@ -94,15 +93,11 @@ Die übrigen Ziehzeiten, damit du nicht raten musst:
 
 Die Karten nennen dazu nur, ob der Tee Koffein enthält oder koffeinfrei ist. Eine Menge in Milligramm steht dort nicht.
 
-## Matcha anrühren, nicht ziehen lassen {step}
+## Daily Line: drei feste Mischungen im Alltag {step}
 
-Matcha wird nicht gezogen. Im Datensatz steht die Ziehzeit als „nicht ziehen lassen“, die Temperatur als 75 °C und die Menge als 1–2 g auf etwa 70 ml. Der Hinweis dazu: „Pulver sieben und mit wenig Wasser klumpenfrei anrühren. Das Blatt wird mitgetrunken.“
+Neben den Einzelsorten aus dem Finder folgen die drei Sorten der Daily Line zwei klaren Grundregeln, je nach Blattart. [First Light](/tee/first-light) basiert auf Sencha und bekommt deshalb kühleres Wasser bei 75–80 °C und eine kurze Ziehzeit von 2–3 Min. bei 2,5 g auf 250 ml. So bleibt die grüne Note klar und Zitrus und Würze stehen sauber im Vordergrund.
 
-![Bambusbesen neben einer Schale mit grünem Pulver auf einem Tuch.](/bilder/blog/tee-zubereiten/matcha.webp "Roman Odintsov | https://www.pexels.com/photo/bamboo-whisk-in-ceramic-bowl-5976078/")
-
-Sieb das Pulver durch ein feines [Teesieb](/go/teesieb) in eine Schale. Ein grobes Küchensieb lässt die Klümpchen liegen, die sich beim Anrühren nicht mehr lösen. Gieß das Wasser mit 75 °C dazu, wenig, etwa 70 ml, und rühr mit einem [Bambusbesen](/go/bambusbesen), bis keine trockenen Punkte mehr auf der Oberfläche schwimmen. Eine Gabel geht zur Not, der Besen trifft das Pulver feiner. Den [Matcha](/go/matcha) selbst schon.
-
-Weil das Blatt mitgetrunken wird, bleibt am Boden kein Satz, den du abgießen müsstest. Du trinkst die Schale aus.
+[Midday Pause](/tee/midday-pause) und [Slow Down](/tee/slow-down) sind koffeinfreie Kräutermischungen. Beide werden mit 100 °C sprudelndem Wasser übergossen, 4 g auf 250 ml, und ziehen 8–10 Min. abgedeckt. Der Deckel hält die feinen Aromen von Pfefferminze, Kamille, Zitronenmelisse und Lavendel in der Tasse. Der kompakte Praxis-Guide dazu steht in [Tee richtig aufgießen](/blog/tee-richtig-aufgiessen).
 
 ## Blätter herausnehmen und einschenken {step}
 
@@ -128,9 +123,9 @@ Gar nicht verlässlich. Die Mengen stehen in Gramm, zum Beispiel 2 g auf 200 ml 
 
 Er bleibt im Wasser und wird bei vielen Sorten bitter. Beim Darjeeling First Flush steht das so im Datensatz: bei langer Zeit wird er schnell bitter. Nimm Sieb oder Filter heraus, wenn die Zeit um ist.
 
-### Zieht Matcha? {faq}
+### Wie gieße ich die Daily-Line-Sorten auf? {faq}
 
-Nein. Die Ziehzeit lautet „nicht ziehen lassen“. 1–2 g Pulver werden mit etwa 70 ml Wasser bei 75 °C klumpenfrei angerührt, das Blatt wird mitgetrunken.
+First Light zieht mit 2,5 g auf 250 ml bei 75–80 °C für 2–3 Min. Midday Pause und Slow Down ziehen jeweils mit 4 g auf 250 ml bei 100 °C für 8–10 Min. abgedeckt.
 
 ### Kann der Aufguss in die Thermoskanne? {faq}
 

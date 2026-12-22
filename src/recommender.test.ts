@@ -462,7 +462,6 @@ describe('Öffentliche Texte', () => {
       'Erkältung',
       'Kopfschmerz',
       'Immunsystem',
-      'Warenkorb',
       'beruhigend',
       'beruhigt',
       'belebend',
@@ -486,10 +485,10 @@ describe('Öffentliche Texte', () => {
 
   it('nennt die sechs Momente ohne Tageszeit-Schritt und ohne Emoji', () => {
     const html = readFileSync('index.html', 'utf8');
-    expect(html).toContain('hero-find">Find your</span>');
-    expect(html).toContain('hero-taste">taste.</span>');
-    expect(html).toContain('hero-moment">moment.</span>');
-    expect(html).toContain('hero-tea">tea.</span>');
+    expect(html).toContain('Daily Line');
+    expect(html).toContain('First Light');
+    expect(html).toContain('Midday Pause');
+    expect(html).toContain('Slow Down');
     expect(html).not.toContain('Dein Tee für den richtigen Moment.');
     expect(html).toContain('data-group="occasion"');
     expect(html).toContain('Fokussierter Start');
@@ -498,13 +497,9 @@ describe('Öffentliche Texte', () => {
     expect(html).toContain('Aufwärmen');
     expect(html).toContain('Erfrischen &amp; Aktiv');
     expect(html).toContain('Etwas Süßes');
-    expect(html).toContain('Für den fokussierten Start');
-    expect(html).toContain('Für den Feierabend');
-    expect(html).toContain('Für kalte Tage');
     expect(html).toContain('Heiß, kuschelig, für kalte Tage');
     expect(html).not.toContain('Würzig, heiß, kuschelig');
     expect(html).toContain('value="erdig"');
-    expect(html).toContain('Beliebt nach dem Training');
     expect(html).toContain('Mehrere möglich.');
     expect(html).toContain('Optional.');
     for (const emoji of ['😴', '⚡', '🧘', '🍽️', '🧊', '🔥', '🍰', '🏃', '💻', '☀️', '🤧']) {
@@ -522,7 +517,7 @@ describe('Öffentliche Texte', () => {
     expect(html).not.toContain('Verdauung');
     expect(html).toContain('Zurück');
     expect(html).toContain('Neue Auswahl');
-    expect(html).toContain('Hier kaufen');
+    expect(html).toContain('Zum Shop');
     expect(html).toContain('data-action="zurueck"');
     expect(html).toContain('data-action="neu"');
     expect(html).toContain('id="ergebnis-hinweis"');

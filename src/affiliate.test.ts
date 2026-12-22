@@ -37,8 +37,15 @@ describe('Affiliate-Konfiguration', () => {
 
   it('führt Zubehör über /go/ mit tag=teelotse-21', () => {
     const teaIds = new Set(teas.map((tea) => tea.id));
-    expect(ACCESSORIES.length).toBeGreaterThan(0);
-    for (const item of ACCESSORIES) {
+    const preservedLegacy: Record<string, string> = {
+      thermokanne: 'Thermoskanne',
+      teebecher: 'Teebecher und Teetasse',
+      teefilter: 'Teefilter',
+      bambusbesen: 'Bambusbesen',
+    };
+    expect(ACCESSORIES).toHaveLength(5);
+    const linkedAccessories = ACCESSORIES.filter((item) => item.shopLink !== false);
+    for (const item of linkedAccessories) {
       expect(teaIds.has(item.slug), item.slug).toBe(false);
       const url = links[item.slug];
       expect(url, item.slug).toEqual(expect.any(String));
@@ -48,8 +55,20 @@ describe('Affiliate-Konfiguration', () => {
       expect(parsed.searchParams.get('tag')).toBe('teelotse-21');
       expect(isSensibleTeaSearch(parsed.searchParams.get('k') ?? '', item.name)).toBe(true);
     }
+    for (const item of ACCESSORIES.filter((entry) => entry.shopLink === false)) {
+      expect(links[item.slug], item.slug).toBeUndefined();
+    }
+    for (const [slug, label] of Object.entries(preservedLegacy)) {
+      const url = links[slug];
+      expect(url, slug).toEqual(expect.any(String));
+      const parsed = new URL(url!);
+      expect(parsed.hostname).toMatch(/(^|\.)amazon\.de$/);
+      expect(parsed.pathname).toBe('/s');
+      expect(parsed.searchParams.get('tag')).toBe('teelotse-21');
+      expect(isSensibleTeaSearch(parsed.searchParams.get('k') ?? '', label)).toBe(true);
+    }
     const extra = Object.keys(links).filter((slug) => !teaIds.has(slug)).sort();
-    expect(extra).toEqual(ACCESSORIES.map((item) => item.slug).sort());
+    expect(extra).toEqual([...linkedAccessories.map((item) => item.slug), ...Object.keys(preservedLegacy)].sort());
   });
 
   it('setzt tag=teelotse-21 mit und ohne Query und ersetzt ein vorhandenes tag', () => {
@@ -75,7 +94,8 @@ describe('Affiliate-Konfiguration', () => {
 
   it('zeigt den Kauf-Button mit Hinweis im Footer und interner Weiterleitung', () => {
     const main = readFileSync('src/main.ts', 'utf8');
-    expect(main).toContain('Hier kaufen');
+    expect(main).toContain('Zum Shop');
+    expect(main).toContain("link.className = 'card-action-shop'");
     expect(main).not.toContain('affiliate-note');
     expect(main).not.toContain('ad-tag');
     expect(main).not.toContain('Werbung/Affiliate-Link');
@@ -108,19 +128,25 @@ describe('Affiliate-Konfiguration', () => {
     }
   });
 
-  it('setzt den Affiliate-Hinweis genau einmal in den Footer jeder Seite', () => {
+  it('hält den Footer schlank und setzt den Affiliate-Hinweis ins Impressum', () => {
     for (const file of ['index.html', 'impressum.html', 'datenschutz.html', 'kontakt.html', 'ueber-uns.html']) {
       const html = readFileSync(file, 'utf8');
-      expect(html.split(AFFILIATE_NOTE).length - 1, file).toBe(1);
       const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
-      expect(footer.match(/<p[\s>]/g)?.length, file).toBe(1);
-      expect(footer, file).not.toContain('Schwangerschaft');
-      expect(footer, file).not.toContain('Geschmacksempfehlung');
-      expect(html, file).toContain('id="affiliate-hinweis"');
-      expect(html, file).toContain('>Kontakt</a>');
+      expect(footer, file).toContain('Impressum');
+      expect(footer, file).toContain('Datenschutz');
+      expect(footer, file).not.toContain('Über uns');
+      expect(footer, file).not.toContain('Kontakt');
+      expect(footer, file).not.toContain(AFFILIATE_NOTE);
+      expect(footer, file).not.toContain('footer-affiliate');
+      expect(footer.match(/<p[\s>]/g)?.length ?? 0, file).toBe(0);
       expect(html, file).not.toContain('class="affiliate-note"');
       expect(html, file).not.toContain('>Werbung</p>');
     }
+    const indexHtml = readFileSync('index.html', 'utf8');
+    expect(indexHtml).toContain('id="affiliate-hinweis"');
+    const impressum = readFileSync('impressum.html', 'utf8');
+    expect(impressum).toContain(AFFILIATE_NOTE);
+    expect(impressum).toContain('Amazon-Partnerprogramm');
     const kontakt = readFileSync('kontakt.html', 'utf8');
     expect(kontakt).toContain('href="mailto:maximilianhillert@mail.grokbot.com"');
     expect(kontakt).toContain('Fragen zur Website erreichst du über diese Adresse.');

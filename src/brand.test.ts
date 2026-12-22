@@ -35,8 +35,7 @@ describe('Teelotse', () => {
       expect(html.match(new RegExp(WORTMARKE_SLOT, 'g'))?.length, file).toBe(2);
     }
     const home = readFileSync('index.html', 'utf8');
-    expect(home).toContain('hero-find">Find your</span>');
-    expect(home).toContain('hero-taste">taste.</span>');
+    expect(home).toContain('Daily Line');
     expect(home).toContain('id="finden"');
     expect(home).toContain('id="finder"');
     expect(home).not.toContain('Tee-Sommelier');
@@ -56,6 +55,7 @@ describe('Teelotse', () => {
     expect(favicon).toContain('M0,-38 C15,-20 15,0 0,0');
     expect(favicon).toContain('fill="#D7DDD4"');
     expect(favicon).toContain('fill="#C8743A"');
+    expect(favicon).not.toContain('<rect');
     expect(favicon).not.toContain('x="100"');
     const head = renderHead({
       title: 'Teelotse',

@@ -7,6 +7,7 @@ import affiliateLinks from './affiliate.json';
 import { loadPosts, parsePost } from './blog';
 import { FORBIDDEN_COPY, visibleTextFromHtml } from './copy-guard';
 import { readPublisher } from './publisher';
+import { photoCreditsHtml } from './tea-photos';
 import {
   NAV,
   articleJsonLd,
@@ -30,7 +31,7 @@ function h1Count(html: string): number {
 }
 
 describe('Navigation und Kopf', () => {
-  it('nennt Finden, Entdecken, Create, Zubehör und Blog', () => {
+  it('nennt Finden, Create, Zubehör und Blog ohne Entdecken', () => {
     for (const file of ['index.html', 'impressum.html', 'datenschutz.html', 'kontakt.html', 'ueber-uns.html']) {
       const html = readFileSync(file, 'utf8');
       const nav = html.slice(html.indexOf('<nav class="topnav"'), html.indexOf('</nav>'));
@@ -38,8 +39,12 @@ describe('Navigation und Kopf', () => {
         expect(nav, file).toContain(`href="${item.href}"`);
         expect(nav, file).toContain(`>${item.label}</a>`);
       }
+      expect(nav, file).not.toContain('Entdecken');
+      expect(nav, file).not.toContain('/entdecken');
       expect(nav, file).not.toContain('Mischen');
     }
+    expect(indexHtml).not.toContain('id="entdecken"');
+    expect(indexHtml).not.toContain('/entdecken');
     expect(indexHtml).toContain('id="create"');
     expect(indexHtml).toContain('>Create</h2>');
     expect(indexHtml).toContain('Bald verfügbar.');
@@ -75,58 +80,93 @@ describe('Einblendung', () => {
     expect(css).toContain('450ms ease-out');
     expect(css).not.toContain('.area.will-reveal');
     expect(header).toContain('initReveal');
+    expect(header).toContain('initCartUi');
     expect(readFileSync('src/main.ts', 'utf8')).not.toContain('initReveal');
   });
 });
 
 describe('Hero', () => {
-  it('setzt die drei Hero-Zeilen, die deutsche Unterzeile und die Tasse', () => {
+  it('setzt die Daily Line mit drei Sorten vor den bisherigen Finder', () => {
     expect(h1Count(indexHtml)).toBe(1);
-    const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero"'), indexHtml.indexOf('id="finden"'));
+    const hero = indexHtml.slice(indexHtml.indexOf('<section class="hero'), indexHtml.indexOf('id="finden"'));
     expect(hero).toContain('id="hero-title"');
-    expect(hero).toContain('hero-find">Find your</span>');
-    expect(hero).toContain('hero-taste">taste.</span>');
-    expect(hero).toContain('hero-moment">moment.</span>');
-    expect(hero).toContain('hero-line-tea');
-    expect(hero).toContain('hero-tea">tea.</span>');
-    expect(hero.indexOf('hero-moment')).toBeLessThan(hero.indexOf('hero-taste'));
-    expect(hero.indexOf('hero-taste')).toBeLessThan(hero.indexOf('hero-tea'));
-    expect(hero).not.toContain('hero-line-moment');
-    expect(hero).not.toContain('font-style: italic');
-    expect(hero).toContain('alt="Illustration einer Teetasse mit Kirschblüten"');
-    expect(hero).toContain('fetchpriority="high"');
-    expect(hero).toContain('width="1288"');
-    expect(hero).toContain('height="1221"');
-    expect(hero).not.toContain('loading="lazy"');
-    expect(hero).toContain('class="hero-scroll" href="#finden"');
-    expect(hero).toContain('Weiter zu Finden');
-    expect(hero).toContain('href="#finden">Los geht\'s</a>');
+    expect(hero).toContain('Dein Tee für morgens,<br>mittags und abends');
+    const cssFonts = readFileSync('src/style.css', 'utf8');
+    expect(cssFonts).toContain('cormorant-garamond-latin-300-normal.woff2');
+    expect(cssFonts).toContain('cormorant-garamond-latin-400-normal.woff2');
+    expect(cssFonts).toContain('cormorant-garamond-latin-400-italic.woff2');
+    expect(cssFonts).toContain('bebas-neue-latin-400-normal.woff2');
+    expect(hero).toContain('deine Routine leicht gemacht');
+    expect(hero).toContain('daily-hero-arc');
+    expect(hero).toContain('daily-hero-medallion');
+    expect(hero).toContain('daily-sunrise');
+    expect(hero).toContain('DAILY');
+    expect(hero).toContain('fill="#4F6F58"');
+    expect(hero).toContain('fill="#B65A3A"');
+    expect(hero).not.toContain('>Die drei Sorten<');
+    expect(hero).not.toContain('Preis folgt');
+    expect(hero).toContain('First Light');
+    expect(hero).toContain('Midday Pause');
+    expect(hero).toContain('Slow Down');
+    expect(hero).toContain('href="/tee/first-light"');
+    expect(hero).toContain('href="/tee/midday-pause"');
+    expect(hero).toContain('href="/tee/slow-down"');
+    expect(hero).toContain('class="daily-card daily-card-gelb"');
+    expect(hero).not.toContain('Das 3er-Set');
+    expect(hero).not.toContain('daily-line-set');
+    expect(hero).not.toContain('In den Warenkorb');
+    expect(hero).toContain('routine-mindmap');
+    expect(hero).not.toContain('So funktioniert die Routine');
+    expect(hero).not.toContain('365 Tage');
+    expect(hero).not.toContain('Kein langes Suchen');
+    expect(hero).not.toContain('Einfache Routine ohne Aufwand');
+    for (const trait of [
+      '3 Sorten',
+      'täglich',
+      'feste Routine',
+      'kleiner Aufwand',
+      'kein Mixen',
+      'Softdrink-Alternative',
+      'ungesüßt',
+    ]) {
+      expect(hero, trait).toContain(`<span>${trait}</span>`);
+    }
+    expect(hero).toContain('routine-botanicals');
+    expect(hero).toContain('>Routine</h2>');
+    expect(hero).not.toContain('Drei abgestimmte Sorten für jeden Tag im Jahr');
+    const routine = hero.slice(hero.indexOf('class="routine-stage"'));
+    expect(routine).not.toContain('daily-sun');
+    expect(hero).toContain('Mit sanftem Grüntee-Koffein statt der nächsten Tasse Kaffee.');
+    expect(hero).toContain('Minzige Pause nach dem Essen – klar und frisch für den Nachmittag.');
+    expect(hero).toContain('Sanft blumig mit Lavendel – koffeinfrei in dein ruhiges Abendritual.');
+    expect(hero).toContain('Mehr Tee entdecken');
+    expect(hero).toContain('daily-sun');
+    expect(hero).not.toContain('Find your');
+    expect(hero).not.toContain('Merkliste');
+    expect(indexHtml).not.toContain('>Daily Line</a>');
+    expect(indexHtml).not.toContain('fav-toggle');
     const css = readFileSync('src/style.css', 'utf8');
-    expect(css).toContain('min-height: calc(100svh - 4.5rem)');
     expect(css).toContain('scroll-behavior: smooth');
     expect(css).toContain('scroll-behavior: auto');
-    expect(css).not.toContain('.hero-line-moment');
-    expect(hero).toContain('class="hero-sub"');
-    expect(hero).toContain('Der passende Tee für deinen Moment – in drei Schritten, ohne Konto.');
-    expect(hero).toContain('href="#entdecken">Entdecken</a>');
-    expect(hero).toContain('520px');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.avif');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.webp');
-    expect(hero).toContain('/hero/tasse-kirschbluete-1288.png');
-    expect(hero).not.toContain('TEELOTSE');
-    expect(hero).not.toContain('Tee für deinen Moment.');
-    expect(hero).not.toContain('hero-kicker');
-    expect(hero).not.toContain('leuchtturm');
-    for (const label of ['DEIN KOMPASS', 'FÜR GUTEN TEE', 'NATÜRLICH', 'BEWUSST']) {
-      expect(hero, label).not.toContain(label);
-    }
+    expect(css).toContain('.routine-stage');
+    expect(css).toContain('overflow: clip');
+    expect(css).toContain('.back-to-top');
+    expect(readFileSync('src/header.ts', 'utf8')).toContain('Nach oben scrollen');
+    expect(css).toContain('.daily-card-gelb');
+    expect(css).toContain('.daily-card-gruen');
+    expect(css).toContain('.daily-card-lila');
   });
 });
 
 describe('Zubehör', () => {
-  it('steht als typografische Karten mit /go/-Links im HTML', () => {
+  it('steht als typografische Karten mit /go/-Links im HTML, Bildnachweise im Impressum', () => {
     expect(indexHtml).toContain(accessoryCardsHtml());
-    expect(indexHtml).toContain(accessoryCreditsHtml());
+    expect(indexHtml).not.toContain('id="bildnachweis-zubehoer"');
+    expect(indexHtml).not.toContain('Bildnachweis');
+    const impressum = readFileSync('impressum.html', 'utf8');
+    expect(impressum).toContain('<h2 id="bildnachweise">Bildnachweise</h2>');
+    expect(impressum).toContain(photoCreditsHtml());
+    expect(impressum).toContain(accessoryCreditsHtml());
     expect(indexHtml).toContain('<h2 id="zubehoer-titel" class="area-title">Zubehör</h2>');
     expect(indexHtml).not.toContain('id="werbung-zubehoer"');
     expect(indexHtml).not.toContain('Für den Aufguss');
@@ -140,13 +180,14 @@ describe('Zubehör', () => {
 describe('Blog und Sitemap', () => {
   it('führt die veröffentlichten Artikel in Blog, Sitemap und llms.txt', () => {
     expect(posts.map((post) => post.slug).sort()).toEqual([
-      'cold-brew-flasche',
       'earl-grey',
       'gaiwan',
       'loser-tee-oder-teebeutel',
-      'matcha-starterset',
+      'loser-tee-vorteile',
       'rooibos',
       'sencha',
+      'tee-alltags-routine',
+      'tee-richtig-aufgiessen',
       'tee-zubereiten',
       'teedose-fuer-losen-tee',
       'teesieb-oder-teekanne',
@@ -160,12 +201,18 @@ describe('Blog und Sitemap', () => {
     const sitemap = renderSitemap(sitemapPaths(posts));
     expect(sitemap).toContain('https://teelotse.de/blog');
     expect(sitemap).toContain('https://teelotse.de/finden');
+    expect(sitemap).not.toContain('https://teelotse.de/entdecken');
+    expect(sitemap).not.toContain('cold-brew-flasche');
+    expect(sitemap).not.toContain('matcha-starterset');
     expect(sitemap).toContain('https://teelotse.de/kontakt');
     expect(sitemap).toContain('https://teelotse.de/ueber-uns');
     expect(sitemap).toContain('https://teelotse.de/blog/tee-zubereiten');
     expect(sitemap).toContain('https://teelotse.de/blog/welche-teesorte-moment');
     expect(sitemap).not.toContain('/go/');
     const llms = renderLlms(posts);
+    expect(llms).not.toContain('/entdecken');
+    expect(llms).not.toContain('cold-brew-flasche');
+    expect(llms).not.toContain('matcha-starterset');
     expect(llms).toContain('https://teelotse.de/blog/tee-zubereiten');
     expect(llms).toContain('https://teelotse.de/blog/welche-teesorte-moment');
     expect(llms).toContain('## Wann teelotse nutzen');
@@ -185,9 +232,13 @@ describe('Blog und Sitemap', () => {
     });
     expect(blog).toContain('/blog/tee-zubereiten');
     expect(blog).toContain('/blog/welche-teesorte-moment');
+    expect(blog).not.toContain('cold-brew-flasche');
+    expect(blog).not.toContain('matcha-starterset');
     for (const slug of [
+      'tee-alltags-routine',
+      'loser-tee-vorteile',
+      'tee-richtig-aufgiessen',
       'wasserkocher-fuer-tee',
-      'matcha-starterset',
       'teesieb-oder-teekanne',
       'loser-tee-oder-teebeutel',
       'sencha',
@@ -197,7 +248,6 @@ describe('Blog und Sitemap', () => {
       'teedose-fuer-losen-tee',
       'thermoskanne-fuer-tee',
       'teethermometer',
-      'cold-brew-flasche',
       'gaiwan',
     ]) {
       expect(sitemap).toContain(`https://teelotse.de/blog/${slug}`);
@@ -332,7 +382,7 @@ describe('Blog und Sitemap', () => {
 
 describe('Eigene Adressen', () => {
   it('liefert je Bereich Titel, Canonical und genau eine h1', () => {
-    for (const section of ['finden', 'entdecken', 'create', 'zubehoer', 'blog'] as const) {
+    for (const section of ['finden', 'create', 'zubehoer', 'blog'] as const) {
       const html = renderSectionDocument({
         sourceHtml: indexHtml,
         section,
@@ -352,7 +402,7 @@ describe('Eigene Adressen', () => {
     }
   });
 
-  it('lässt Finden, Entdecken und Create in der bekannten Form', () => {
+  it('lässt Finden in der bekannten Form ohne losen Bildnachweis', () => {
     const finden = renderSectionDocument({
       sourceHtml: indexHtml,
       section: 'finden',
@@ -364,16 +414,9 @@ describe('Eigene Adressen', () => {
     expect(finden).toContain('id="finder"');
     expect(finden).toContain('data-action="zurueck"');
     expect(finden).toContain('data-action="neu"');
-    const entdecken = renderSectionDocument({
-      sourceHtml: indexHtml,
-      section: 'entdecken',
-      posts,
-      includeDrafts: false,
-      styleHref: '/src/style.css',
-      scriptHref: '/src/main.ts',
-    });
-    expect(entdecken).toContain('Mehr anzeigen · 7');
-    expect(entdecken).toContain('id="rest-fokus"');
+    expect(finden).not.toContain('id="bildnachweis"');
+    expect(finden).not.toContain('Bildnachweis');
+    expect(finden).not.toContain('/entdecken');
   });
 });
 
@@ -417,7 +460,7 @@ describe('Markdown', () => {
 });
 
 describe('Beiträge mit Anleitung und Fragen', () => {
-  const teaFigures = readFileSync('src/data/teas.json', 'utf8');
+  const teaFigures = `${readFileSync('src/data/teas.json', 'utf8')}\n${readFileSync('src/daily-line.ts', 'utf8')}\n2,5 g auf 250 ml\n4 g auf 250 ml`;
   const goSlugs = new Set(Object.keys(affiliateLinks as Record<string, string>));
 
   function article(slug: string): string {
@@ -447,7 +490,8 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       expect(html).toContain('BlogPosting');
       expect(html).toContain('dateModified');
       expect(html).toContain('Aktualisiert am');
-      expect(html.split(AFFILIATE_NOTE).length - 1).toBe(1);
+      expect(html).toContain('id="affiliate-hinweis"');
+      expect(html.slice(html.indexOf('<footer'), html.indexOf('</footer>'))).not.toContain(AFFILIATE_NOTE);
       expect(post.bodyHtml).not.toContain('{step}');
       expect(post.bodyHtml).not.toContain('{faq}');
       expect(post.steps.length).toBeGreaterThanOrEqual(2);
@@ -528,8 +572,10 @@ describe('Beiträge mit Anleitung und Fragen', () => {
 
   it('setzt HowTo, FAQ und Canonical auf die Ratgeber und Porträts', () => {
     const slugs = [
+      'tee-alltags-routine',
+      'loser-tee-vorteile',
+      'tee-richtig-aufgiessen',
       'wasserkocher-fuer-tee',
-      'matcha-starterset',
       'teesieb-oder-teekanne',
       'loser-tee-oder-teebeutel',
       'sencha',
@@ -539,7 +585,6 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       'teedose-fuer-losen-tee',
       'thermoskanne-fuer-tee',
       'teethermometer',
-      'cold-brew-flasche',
       'gaiwan',
     ] as const;
     const home = injectHome(indexHtml, posts, false);
@@ -552,29 +597,47 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       scriptHref: '/src/main.ts',
     });
     for (const href of [
+      '/blog/tee-alltags-routine',
+      '/blog/loser-tee-vorteile',
+      '/blog/tee-richtig-aufgiessen',
       '/blog/wasserkocher-fuer-tee',
-      '/blog/matcha-starterset',
       '/blog/teesieb-oder-teekanne',
       '/blog/loser-tee-oder-teebeutel',
       '/blog/welche-teekanne-kaufen',
       '/blog/teedose-fuer-losen-tee',
       '/blog/thermoskanne-fuer-tee',
       '/blog/teethermometer',
-      '/blog/cold-brew-flasche',
       '/blog/gaiwan',
     ]) {
       expect(home, href).toContain(`href="${href}"`);
     }
     for (const href of [
-      '/blog/wasserkocher-fuer-tee',
-      '/blog/matcha-starterset',
       '/blog/teesieb-oder-teekanne',
       '/blog/welche-teekanne-kaufen',
-      '/blog/thermoskanne-fuer-tee',
+      '/blog/wasserkocher-fuer-tee',
+      '/blog/tee-richtig-aufgiessen',
+      '/blog/loser-tee-vorteile',
     ]) {
       expect(zubehoer, href).toContain(`href="${href}"`);
     }
-    expect(zubehoer).toContain('class="gear-card"');
+    for (const removed of [
+      'Bambusbesen',
+      'Thermoskanne',
+      'Teebecher und Teetasse',
+      'Teefilter',
+      '/blog/thermoskanne-fuer-tee',
+      '/blog/matcha-starterset',
+      '/blog/cold-brew-flasche',
+      '/go/portionierungsloeffel',
+    ]) {
+      expect(zubehoer, removed).not.toContain(removed);
+    }
+    for (const name of ['Teesieb', 'Teekanne', 'Wasserkocher', 'Waage', 'Portionierungslöffel']) {
+      expect(zubehoer, name).toContain(name);
+    }
+    const vercelConfig = readFileSync('vercel.json', 'utf8');
+    expect(vercelConfig).toContain('cold-brew-flasche|matcha-starterset');
+    expect(zubehoer.match(/class="gear-card"/g)).toHaveLength(5);
     expect(zubehoer).not.toContain('Ratgeber:');
     expect(indexHtml).toContain(
       'name="google-site-verification" content="qvQoba0fqIVe060UDYl-ltFRo2lQi76GWaGBifwHYfY"',
@@ -608,7 +671,8 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       expect(post.bodyHtml).toContain('rel="sponsored noopener"');
       const blogLinks = new Set(post.bodyHtml.match(/href="\/blog\/[^"]+"/g) ?? []);
       expect(blogLinks.size, slug).toBeGreaterThanOrEqual(2);
-      expect(post.bodyHtml, slug).toMatch(/href="\/(?:entdecken|zubehoer|create)/);
+      expect(post.bodyHtml, slug).toMatch(/href="\/(?:finden|zubehoer|create)/);
+      expect(post.bodyHtml, slug).not.toContain('/entdecken');
       for (const name of [...post.tools, ...post.supplies]) {
         expect(visible, `${slug} ${name}`).toContain(name);
       }

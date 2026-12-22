@@ -47,7 +47,7 @@ Oolong und reifer Pu-Erh gießt du in kurzen Runden auf. [Tie Guan Yin](/go/tie-
 
 Grüntee will die kühle Stufe. [Sencha](/go/sencha) bei 70–80 °C und 60–90 Sek. wird in zu heißem Wasser bitter. In der kleinen Schale gießt du eher früher ab.
 
-Für eine große Kanne mit mehreren Tassen aus einem Ziehen bleibt die Teekanne das passendere Gefäß. Der Gaiwan ist die Runde für eine Tasse, mehrmals aufgegossen. Die Temperaturen und die großen Mengenangaben stehen in [Tee zubereiten](/blog/tee-zubereiten). Die Sorten liegen unter [Entdecken](/entdecken). Sieb, Kanne und Waage liegen unter [Zubehör](/zubehoer).
+Für eine große Kanne mit mehreren Tassen aus einem Ziehen bleibt die Teekanne das passendere Gefäß. Der Gaiwan ist die Runde für eine Tasse, mehrmals aufgegossen. Die Temperaturen und die großen Mengenangaben stehen in [Tee zubereiten](/blog/tee-zubereiten). Die Sorten findest du unter [Finden](/finden). Sieb, Kanne und Waage liegen unter [Zubehör](/zubehoer).
 
 ## Häufige Fragen
 
