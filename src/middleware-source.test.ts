@@ -9,6 +9,7 @@ describe('Vercel-Auslieferung', () => {
       routes: { src?: string; dest?: string; status?: number; handle?: string; headers?: Record<string, string> }[];
     };
     expect(config.cleanUrls).toBeUndefined();
+    expect(config.routes.some((route) => route.src === '^/entdecken(?:\\.html)?/?$' && route.status === 308 && route.headers?.Location === '/finden')).toBe(true);
     expect(config.routes.some((route) => route.handle === 'filesystem')).toBe(true);
     expect(config.routes.some((route) => route.dest === '/agent-md/index.md')).toBe(true);
     expect(config.routes.some((route) => route.dest === '/agent-md/$1.md')).toBe(true);

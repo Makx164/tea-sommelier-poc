@@ -20,8 +20,8 @@ function guides(): readonly { slug: string; title: string; description: string }
   return GUIDE_CATALOG;
 }
 
-function teaUrl(id: string): string {
-  return `${SITE}/entdecken#tee-${id}`;
+function teaUrl(_id: string): string {
+  return `${SITE}/finden`;
 }
 
 function asStrings(value: unknown): string[] {

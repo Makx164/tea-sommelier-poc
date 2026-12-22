@@ -47,7 +47,7 @@ Die Koffeinstufe ändert der kalte Weg auf der Karte nicht. Was im Datensatz „
 
 Stell das Glas in den Kühlschrank. Ist der Aufguss so weit, wie du ihn willst, hebst du das Sieb heraus. Eis im fertigen Aufguss ist nicht der Ersatz für die lange Zeit.
 
-Die heiße Zubereitung bleibt auf der Karte stehen. Kalt ist die Extra-Runde, nicht die neue Pflicht. Wer die Zahlen der Sorte sucht, findet sie unter [Entdecken](/entdecken) und in [Tee zubereiten](/blog/tee-zubereiten). Sieb und Filter liegen unter [Zubehör](/zubehoer). Was eine Flasche für den heißen Aufguss unterwegs anders macht, steht in [Thermoskanne für Tee](/blog/thermoskanne-fuer-tee).
+Die heiße Zubereitung bleibt auf der Karte stehen. Kalt ist die Extra-Runde, nicht die neue Pflicht. Wer die Zahlen der Sorte sucht, findet sie unter [Finden](/finden) und in [Tee zubereiten](/blog/tee-zubereiten). Sieb und Filter liegen unter [Zubehör](/zubehoer). Was eine Flasche für den heißen Aufguss unterwegs anders macht, steht in [Thermoskanne für Tee](/blog/thermoskanne-fuer-tee).
 
 ## Häufige Fragen
 

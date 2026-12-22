@@ -28,7 +28,7 @@ describe('WebMCP', () => {
     const fromPage = recommend({ ...prefs, occasions: [...prefs.occasions], tastes: [...prefs.tastes] });
     const fromTool = findTeas({ moment: ['fokus'], taste: ['malzig'], caffeine: 'egal' });
     expect(fromTool.teas.map((tea) => tea.name)).toEqual(fromPage.map((item) => item.tea.name));
-    expect(fromTool.teas[0]?.url).toBe('https://teelotse.de/entdecken#tee-assam');
+    expect(fromTool.teas[0]?.url).toBe('https://teelotse.de/finden');
     expect(fromTool.teas[0]?.satz).toBe(fromPage[0]?.reason);
 
     const sencha = teas.find((tea) => tea.id === 'sencha');

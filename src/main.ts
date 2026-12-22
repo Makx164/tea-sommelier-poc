@@ -29,7 +29,6 @@ function required<T extends Element>(selector: string): T {
   return node;
 }
 
-initDiscover();
 initTeaCards();
 initMixer();
 
@@ -161,9 +160,8 @@ function mountFinder(finder: HTMLFormElement): void {
     const index = current === 'moment' ? 1 : current === 'taste' ? 2 : 3;
     progressText.textContent = `Schritt ${index} von 3: ${labels[current]}`;
     const momentOn = checkedValues('occasion', OCCASIONS).length > 0;
-    const tasteOn = checkedValues('taste', TASTES).length > 0;
     setFold(tasteField, momentOn);
-    setFold(caffeineField, momentOn && tasteOn);
+    setFold(caffeineField, momentOn);
   }
 
   function setFold(field: HTMLFieldSetElement, open: boolean): void {
@@ -189,8 +187,8 @@ function mountFinder(finder: HTMLFormElement): void {
     auswahl.hidden = true;
     ergebnis.hidden = false;
     ergebnis.classList.add('is-in');
-    ergebnisTitel.focus();
-    scrollTo(ergebnis);
+    ergebnisTitel.focus({ preventScroll: true });
+    scrollTo(ergebnis.closest<HTMLElement>('#finden') ?? ergebnis);
   }
 }
 
@@ -338,35 +336,6 @@ function closeTeaCard(card: HTMLElement): void {
   }
   card.classList.remove('is-open');
   card.querySelector('.tea-toggle')?.setAttribute('aria-expanded', 'false');
-}
-
-function initDiscover(): void {
-  for (const rest of document.querySelectorAll<HTMLElement>('.discover-rest')) {
-    const button = document.querySelector<HTMLButtonElement>(`[aria-controls="${CSS.escape(rest.id)}"]`);
-    if (!button) continue;
-    const extra = rest.querySelectorAll('.tea-card').length;
-    const collapse = (): void => {
-      if (rest.contains(document.activeElement)) button.focus();
-      rest.classList.add('is-collapsed');
-      rest.setAttribute('aria-hidden', 'true');
-      rest.inert = true;
-      button.setAttribute('aria-expanded', 'false');
-      button.textContent = `Mehr anzeigen · ${extra}`;
-    };
-    const expand = (): void => {
-      rest.classList.remove('is-collapsed');
-      rest.removeAttribute('aria-hidden');
-      rest.inert = false;
-      button.setAttribute('aria-expanded', 'true');
-      button.textContent = 'Weniger anzeigen';
-    };
-    button.hidden = false;
-    collapse();
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-expanded') === 'true') collapse();
-      else expand();
-    });
-  }
 }
 
 function renderBuyLink(tea: Tea): HTMLAnchorElement {

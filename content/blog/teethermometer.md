@@ -52,7 +52,7 @@ Schwarztee und Oolong, höher, aber nicht alle gleich:
 
 Kräuter, Frucht, Rooibos und Ingwer auf 100 °C: [Kamillentee](/go/kamille), [Pfefferminztee](/go/pfefferminze), [Fencheltee](/go/fenchel), [Rooibos](/go/rooibos), [Hagebuttentee](/go/hagebutte), [Hibiskustee](/go/hibiskus), [Apfel-Zimt-Tee](/go/apfel-zimt) und [Ingwertee](/go/ingwer). [Zitronenverbene](/go/zitronenverbene) liegt bei 95–100 °C, [Lavendeltee](/go/lavendel) bei 95 °C.
 
-Unter 100 °C wartest du auf die Anzeige. Bei 100 °C und bei 95–100 °C reicht sprudelndes Wasser. Dieselbe Sorte behält ihre Zahl, auch wenn sie in zwei Listen unter [Entdecken](/entdecken) steht. Der Moment ändert die Temperatur nicht.
+Unter 100 °C wartest du auf die Anzeige. Bei 100 °C und bei 95–100 °C reicht sprudelndes Wasser. Dieselbe Sorte behält ihre Zahl, auch wenn sie unter [Finden](/finden) zu zwei Momenten passt. Der Moment ändert die Temperatur nicht.
 
 ## Ablesen, dann aufgießen {step}
 

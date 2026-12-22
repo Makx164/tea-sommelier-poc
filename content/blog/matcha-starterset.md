@@ -17,7 +17,7 @@ Im Datensatz ist [Matcha](/go/matcha) ein fein vermahlener Grüntee aus Japan, d
 
 Weil du das Blatt trinkst, bleibt am Boden kein Satz, den du abgießt. Eine Kanne mit Sieb, die bei [Sencha](/go/sencha) richtig ist, lässt das Pulver nicht in der Tasse. Sencha zieht 60–90 Sek. und kommt danach aus dem Wasser. Matcha bleibt drin.
 
-Auf der Karte steht das Koffein auf hoch, zusammengefasst als „Enthält Koffein“. Eine Menge in Milligramm steht auf der Karte nicht. Matcha steht in der Liste [Für den fokussierten Start](/entdecken#liste-fokus), neben Sencha, Assam und Mate.
+Auf der Karte steht das Koffein auf hoch, zusammengefasst als „Enthält Koffein“. Eine Menge in Milligramm steht auf der Karte nicht. Matcha passt unter [Finden](/finden) zum Moment Fokussierter Start, neben Sencha, Assam und Mate.
 
 ## Schale, Besen und Sieb auf den Tisch stellen {step}
 

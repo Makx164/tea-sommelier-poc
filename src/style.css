@@ -409,7 +409,7 @@ a { color: var(--teeblatt); }
   color: var(--teeblatt);
 }
 
-#finden, #entdecken, #create, #zubehoer, #blog, #ergebnis, #auswahl, #finder {
+#finden, #create, #zubehoer, #blog, #ergebnis, #auswahl, #finder {
   scroll-margin-top: 6.5rem;
 }
 
@@ -599,12 +599,6 @@ a { color: var(--teeblatt); }
 #finden {
   background: linear-gradient(180deg, #FFFCF5 0%, #FFFCF5 76%, #F4F0E6 100%);
 }
-#entdecken {
-  z-index: 1;
-  background: linear-gradient(180deg, #F4F0E6 0%, #E7EEE2 18%, #E3EBDE 100%);
-  padding-bottom: 6.2rem;
-  margin-bottom: 0;
-}
 #create {
   z-index: 2;
   background: var(--teeblatt);
@@ -623,9 +617,9 @@ a { color: var(--teeblatt); }
   margin-bottom: 0;
 }
 
-main:not(:has(.hero)) #finden,
-main:not(:has(.hero)) #entdecken {
-  padding-bottom: 2.2rem;
+main:not(:has(.hero)) #finden {
+  padding-top: 2.2rem;
+  padding-bottom: 2.8rem;
   margin-bottom: 0;
 }
 #blog {
@@ -670,7 +664,6 @@ main:not(:has(.hero)) #create {
 }
 
 main:has(.hero) #finden,
-main:has(.hero) #entdecken,
 main:has(.hero) #zubehoer,
 main:has(.hero) #blog {
   margin-bottom: 0;
@@ -685,13 +678,7 @@ main:has(.hero) #create {
   padding-bottom: 64px;
 }
 main:has(.hero) #create .create-head { flex-wrap: nowrap; }
-main:has(.hero) #entdecken .discover-list:not([data-list="fokus"]),
-main:has(.hero) #entdecken .discover-list > h3,
-main:has(.hero) #entdecken .discover-rest,
-main:has(.hero) #entdecken .discover-toggle,
-main:has(.hero) #entdecken .photo-credits,
 main:has(.hero) #zubehoer .photo-credits,
-main:has(.hero) #entdecken .discover-list .tea-card:nth-child(n+4),
 main:has(.hero) #zubehoer .gear-card:nth-child(n+4),
 main:has(.hero) #blog .blog-card:nth-child(n+4) {
   display: none;
@@ -1079,8 +1066,9 @@ legend {
 .results-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
-  margin: 1rem 0 0;
+  gap: 0.65rem;
+  max-width: 28rem;
+  margin: 1.35rem 0 0;
 }
 
 .results.is-in { animation: rise 220ms ease; }
@@ -1984,29 +1972,10 @@ address.contact {
 @media (max-width: 699px) {
   .page-read .prose { padding-top: 56px; }
   main:has(.hero) #finden,
-  main:has(.hero) #entdecken,
   main:has(.hero) #zubehoer,
   main:has(.hero) #blog {
     padding-top: 64px;
     padding-bottom: 64px;
-  }
-  main:has(.hero) #entdecken .discover-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 12px;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    padding-inline: 20px;
-  }
-  main:has(.hero) #entdecken .discover-grid > .tea-card {
-    flex: 0 0 80vw;
-    width: 80vw;
-    max-width: 80vw;
-    scroll-snap-align: start;
   }
   main:has(.hero) #zubehoer .gear-grid,
   main:has(.hero) #blog .blog-list:has(.blog-card-media) {
@@ -2676,7 +2645,7 @@ body:has(.daily-hero) { background: #FAF9F5; }
   .routine-mindmap {
     max-width: none;
     aspect-ratio: auto;
-    padding: 1.1rem 0 0;
+    padding: 1.05rem 0 0;
     border-top: 1px solid rgba(31, 60, 45, 0.14);
   }
   .routine-mindmap-list {
@@ -2684,29 +2653,40 @@ body:has(.daily-hero) { background: #FAF9F5; }
     inset: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 0.9rem 0.75rem;
+    align-items: stretch;
+    gap: 0;
   }
   .rm-node {
     position: static;
     inset: auto;
     transform: none;
-    justify-self: center;
+  }
+  .rm-node:not(.rm-hub) {
+    justify-self: stretch;
+    justify-content: center;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 3.1rem;
+    padding: 0.65rem 0.35rem;
+    border-top: 1px solid rgba(31, 60, 45, 0.12);
+    text-align: center;
   }
   .rm-node::before {
     content: "";
     width: 6px;
     height: 6px;
     border-radius: 999px;
+    box-shadow: 0 0 0 2px #E6EDE4, 0 0 0 3px rgba(31, 60, 45, 0.16);
     flex: none;
   }
   .rm-hub {
     position: relative;
     grid-column: 1 / -1;
     order: -1;
-    margin-bottom: 0.55rem;
-    padding: 0.32rem 1rem;
-    font-size: 1.55rem;
+    justify-self: center;
+    margin: 0 0 18px;
+    padding: 0.34rem 1.05rem;
+    font-size: 1.5rem;
   }
   .rm-hub::before { content: none; }
   .rm-hub::after {
@@ -2715,39 +2695,42 @@ body:has(.daily-hero) { background: #FAF9F5; }
     left: 50%;
     top: 100%;
     width: 1px;
-    height: 14px;
-    background: rgba(31, 60, 45, 0.22);
+    height: 18px;
+    background: rgba(31, 60, 45, 0.16);
     transform: translateX(-50%);
   }
-  .rm-sorten { grid-column: 1; font-size: 1.65rem; }
-  .rm-sorten::before { background: #E3C766; box-shadow: 0 0 0 2px #E6EDE4, 0 0 0 3px rgba(31, 60, 45, 0.18); }
-  .rm-taeglich { grid-column: 2; font-size: 1.48rem; }
-  .rm-taeglich::before { width: 5px; height: 5px; background: #B65A3A; }
-  .rm-mixen { grid-column: 1; justify-self: center; font-size: 1.38rem; }
-  .rm-mixen::before { width: 5px; height: 5px; background: #B65A3A; }
-  .rm-aufwand {
-    grid-column: 2;
-    justify-self: center;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-  }
-  .rm-aufwand::before {
-    background: #86B37E;
-    box-shadow: 0 0 0 2px #E6EDE4, 0 0 0 3px rgba(31, 60, 45, 0.18);
-  }
+  .rm-sorten,
+  .rm-mixen,
   .rm-softdrink {
-    grid-column: 1 / -1;
-    justify-self: center;
-    font-size: 1.38rem;
+    grid-column: 1;
+    border-right: 1px solid rgba(31, 60, 45, 0.12);
   }
-  .rm-softdrink::before { background: #AE8EC4; box-shadow: 0 0 0 2px #E6EDE4, 0 0 0 3px rgba(31, 60, 45, 0.18); }
+  .rm-taeglich,
+  .rm-aufwand,
   .rm-ungesuesst {
-    grid-column: 1 / -1;
-    justify-self: center;
-    margin-top: -0.2rem;
-    font-size: 1.34rem;
+    grid-column: 2;
   }
-  .rm-ungesuesst::before { width: 5px; height: 5px; background: #4F6F58; }
+  .rm-sorten { font-size: clamp(1.32rem, 4.4vw, 1.55rem); }
+  .rm-sorten::before { background: #E3C766; }
+  .rm-taeglich { font-size: clamp(1.32rem, 4.2vw, 1.52rem); }
+  .rm-taeglich::before { background: #B65A3A; }
+  .rm-mixen { font-size: clamp(1.2rem, 3.9vw, 1.42rem); }
+  .rm-mixen::before { background: #B65A3A; }
+  .rm-aufwand {
+    font-size: clamp(0.66rem, 2.1vw, 0.74rem);
+    letter-spacing: 0.09em;
+  }
+  .rm-aufwand::before { background: #86B37E; }
+  .rm-softdrink {
+    padding-inline: 0.2rem;
+    font-size: clamp(0.93rem, 3.15vw, 1.32rem);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .rm-softdrink::before { background: #AE8EC4; }
+  .rm-ungesuesst { font-size: clamp(1.28rem, 4vw, 1.48rem); }
+  .rm-ungesuesst::before { background: #4F6F58; }
 }
 .daily-routine-list {
   display: grid;

@@ -41,7 +41,7 @@ Nimm losen Tee, wenn du die Sorte sehen willst, die Menge aus dem Datensatz tref
 
 Nimm den Beutel, wenn es eine Tasse ist, die Waage im Schrank bleibt und die Packung die Menge schon nennt. Die Temperatur der Sorte kannst du trotzdem am Kocher einstellen. Welche Stufe das ist, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee).
 
-Die Sorte suchst du vorher aus, nicht das Gefäß. Unter [Entdecken](/entdecken) stehen die Listen nach Moment. Unter [Create](/create) stellst du bis zu fünf Sorten anteilig zusammen, noch ohne Bestellung. Das ist eine Vorschau für losen Tee, nicht für Beutel.
+Die Sorte suchst du vorher aus, nicht das Gefäß. Unter [Finden](/finden) wählst du nach Moment, Geschmack und Koffein. Unter [Create](/create) stellst du bis zu fünf Sorten anteilig zusammen, noch ohne Bestellung. Das ist eine Vorschau für losen Tee, nicht für Beutel.
 
 ## Dazu passt
 

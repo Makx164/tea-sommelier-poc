@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ACCESSORIES } from './accessories';
 import { formatDate, loadPosts, visiblePosts, type Post } from './blog';
-import { DISCOVER_LISTS, teasForList } from './collections';
 import { DAILY_BLENDS, blendBySlug } from './daily-line';
 import { MIXER_TEXT } from './mixer';
 import { teas } from './recommender';
@@ -80,10 +79,6 @@ function articleBody(slug: string): string {
   return body.trim();
 }
 
-function teaLine(id: string, name: string): string {
-  return `[${name}](/entdecken#tee-${id})`;
-}
-
 function homeMarkdown(posts: readonly Post[]): string {
   const articles = posts
     .map((post) => `- [${post.title}](/blog/${post.slug}): ${post.description}`)
@@ -102,7 +97,6 @@ Teelotse ist ein deutscher Teeratgeber. Die Seite zeigt die Daily Line, schlägt
 - [Midday Pause](/tee/midday-pause): Mittagsmischung der Daily Line.
 - [Slow Down](/tee/slow-down): Abendmischung der Daily Line.
 - [Finden](/finden): Moment, Geschmack und Koffein. Ein bis drei Sorten.
-- [Entdecken](/entdecken): Tees nach Anlass.
 - [Create](/create): Vorschau zum Zusammenstellen, noch ohne Bestellung.
 - [Zubehör](/zubehoer): Sieb, Kanne und weiteres Gerät. Kauf-Links sind Werbung.
 - [Blog](/blog): Ratgeber und Sortenporträts.
@@ -147,7 +141,7 @@ function findenMarkdown(): string {
   const rows = teas
     .map(
       (tea) =>
-        `| ${teaLine(tea.id, tea.name)} | ${tea.temperature} | ${tea.steepTime} | ${tea.amount} |`,
+        `| ${tea.name} | ${tea.temperature} | ${tea.steepTime} | ${tea.amount} |`,
     )
     .join('\n');
   return `# Finden
@@ -173,21 +167,6 @@ Ja, Nein oder Egal.
 ${rows}
 
 Mehr zum Aufguss: [Tee zubereiten](/blog/tee-zubereiten).
-`;
-}
-
-function entdeckenMarkdown(): string {
-  const lists = DISCOVER_LISTS.map((list) => {
-    const items = teasForList(list)
-      .map((entry) => `- ${teaLine(entry.tea.id, entry.tea.name)}`)
-      .join('\n');
-    return `## ${list.title}\n\n${items}`;
-  }).join('\n\n');
-  return `# Entdecken
-
-Tees nach Anlass. Jede Sorte verlinkt auf ihre Karte.
-
-${lists}
 `;
 }
 
@@ -267,7 +246,6 @@ function buildPages(includeDrafts: boolean): Map<string, string> {
   pages.set('/warenkorb', '# Warenkorb\n\nWarenkorb der Daily Line.\n');
   pages.set('/danke', '# Danke\n\nDeine Auswahl ist angekommen.\n');
   pages.set('/finden', findenMarkdown());
-  pages.set('/entdecken', entdeckenMarkdown());
   pages.set('/create', createMarkdown());
   pages.set('/zubehoer', zubehoerMarkdown(posts));
   pages.set('/blog', blogIndexMarkdown(posts));

@@ -178,7 +178,7 @@ export function renderThanksDocument(options: {
         <p class="thanks-lead">Deine Auswahl ist angekommen.</p>
         <div class="thanks-actions">
           <a class="daily-cart-btn" href="/#daily-sorten">Zu den Sorten</a>
-          <a class="cart-continue" href="/entdecken">Mehr Tee entdecken</a>
+          <a class="cart-continue" href="/finden">Zum Teefinder</a>
         </div>
         <div data-demo-thanks hidden></div>
         <div data-plain-thanks hidden></div>

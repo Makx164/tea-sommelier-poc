@@ -1,5 +1,4 @@
 import { formatDate, visiblePosts, type Post } from './blog';
-import { DISCOVER_LISTS, teasForList } from './collections';
 import { readPublisher } from './publisher';
 import { SITE } from './site-origin';
 
@@ -7,13 +6,12 @@ export { SITE };
 
 export const NAV = [
   { href: '/finden', label: 'Finden' },
-  { href: '/entdecken', label: 'Entdecken' },
   { href: '/create', label: 'Create' },
   { href: '/zubehoer', label: 'Zubehör' },
   { href: '/blog', label: 'Blog' },
 ] as const;
 
-export type SectionId = 'finden' | 'entdecken' | 'create' | 'zubehoer' | 'blog';
+export type SectionId = 'finden' | 'create' | 'zubehoer' | 'blog';
 
 export const SECTION_META: Record<SectionId, { title: string; description: string; path: string; label: string }> = {
   finden: {
@@ -21,12 +19,6 @@ export const SECTION_META: Record<SectionId, { title: string; description: strin
     description: 'Tee für den Moment vorschlagen lassen. Sechs Momente, Geschmack nach Wunsch, Koffein. Die Auswahl bleibt im Browser.',
     path: '/finden',
     label: 'Finden',
-  },
-  entdecken: {
-    title: 'Entdecken – Teelotse',
-    description: 'Tees nach Anlass: fokussierter Start, Feierabend, nach dem Essen, kalte Tage, nach dem Training, etwas Süßes.',
-    path: '/entdecken',
-    label: 'Entdecken',
   },
   create: {
     title: 'Create – Teelotse',
@@ -90,24 +82,6 @@ function organization(): Record<string, unknown> {
   };
 }
 
-function teaLists(): Record<string, unknown>[] {
-  return DISCOVER_LISTS.map((list) => {
-    const entries = teasForList(list);
-    return {
-      '@type': 'ItemList',
-      name: list.title,
-      url: `${SITE}/entdecken#liste-${list.id}`,
-      numberOfItems: entries.length,
-      itemListElement: entries.map((entry, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: entry.tea.name,
-        url: `${SITE}/entdecken#liste-${list.id}`,
-      })),
-    };
-  });
-}
-
 export function homeJsonLd(): unknown {
   return {
     '@context': 'https://schema.org',
@@ -120,7 +94,6 @@ export function homeJsonLd(): unknown {
         inLanguage: 'de',
       },
       organization(),
-      ...teaLists(),
     ],
   };
 }
@@ -138,7 +111,6 @@ export function sectionJsonLd(section: SectionId): unknown {
     },
     breadcrumbData([{ name: 'Teelotse', path: '/' }, { name: meta.label, path: meta.path }]),
   ];
-  if (section === 'entdecken' || section === 'finden') graph.push(...teaLists());
   if (section === 'zubehoer') {
     graph.push({
       '@type': 'ItemList',
@@ -451,7 +423,7 @@ export function renderSectionDocument(options: {
   const footer = sliceMarked(prepared, 'chrome:footer');
   const sectionHtml = promoteFirstHeading(sliceMarked(prepared, `section:${options.section}`));
   const affiliateNote =
-    options.section === 'finden' || options.section === 'entdecken' || options.section === 'zubehoer'
+    options.section === 'finden' || options.section === 'zubehoer'
       ? '\n    <p class="visually-hidden" id="affiliate-hinweis">Amazon-Partnerlink zu einem externen Shop.</p>'
       : '';
   const main = `${crumbs([
@@ -609,9 +581,8 @@ Sitemap: ${SITE}/sitemap.xml
 }
 
 const LLMS_PAGES: readonly { label: string; path: string; line?: string }[] = [
-  { label: 'Start', path: '/', line: 'Tee nach Moment, Geschmack und Koffein, dazu Listen, Zubehör und Blog.' },
+  { label: 'Start', path: '/', line: 'Daily Line und Teefinder nach Moment, Geschmack und Koffein, dazu Zubehör und Blog.' },
   { label: 'Finden', path: '/finden', line: 'Ein bis drei Sorten aus Moment, Geschmack und Koffein.' },
-  { label: 'Entdecken', path: '/entdecken', line: 'Dieselben Tees in Listen nach Anlass.' },
   { label: 'Create', path: '/create' },
   { label: 'Zubehör', path: '/zubehoer', line: 'Kanne, Sieb, Wasserkocher und weiteres Gerät, Shop-Links als Werbung.' },
   { label: 'Blog', path: '/blog', line: 'Ratgeber zu Zubereitung, Sorten und Zubehör.' },
@@ -634,7 +605,7 @@ export function renderLlms(posts: readonly Post[] = []): string {
   const pages = LLMS_PAGES.map((page) => llmsLink(page.label, page.path, page.line)).join('\n');
   return `# Teelotse
 
-Teelotse ist eine Website für Tee nach Moment, Geschmack und Koffein. Sie schlägt aus einem festen Satz gängiger Tees ein bis drei Sorten vor und listet Tees nach Anlass. Create ist eine Vorschau zum Zusammenstellen, noch ohne Bestellung. Zubehör verlinkt auf Shop-Suchen und ist als Werbung gekennzeichnet. Es gibt keine eigenen Produkte. Die Texte bleiben bei Geschmack, Aroma, Temperatur, Moment, Herkunft und Zubereitung.
+Teelotse ist eine Website für Tee nach Moment, Geschmack und Koffein. Sie schlägt aus einem festen Satz gängiger Tees ein bis drei Sorten vor. Create ist eine Vorschau zum Zusammenstellen, noch ohne Bestellung. Zubehör verlinkt auf Shop-Suchen und ist als Werbung gekennzeichnet. Die Texte bleiben bei Geschmack, Aroma, Temperatur, Moment, Herkunft und Zubereitung.
 
 ## Wann teelotse nutzen
 
@@ -642,7 +613,7 @@ Teelotse passt, wenn ein Tee nach Geschmack, Moment oder Koffein gesucht wird, w
 
 So lässt sich die Website nutzen:
 
-- Die Seiten: Start, Finden, Entdecken, Create, Zubehör, Blog, Über uns und Kontakt. Beiträge liegen unter Blog.
+- Die Seiten: Start, Finden, Create, Zubehör, Blog, Über uns und Kontakt. Beiträge liegen unter Blog.
 - Dieselbe Adresse liefert eine Markdown-Fassung, wenn die Anfrage \`Accept: text/markdown\` sendet. Der Typ ist \`text/markdown; charset=utf-8\`. Die Antwort trägt \`Vary: Accept\`, auch die HTML-Fassung dieser Seiten.
 - Im Browser stehen lesende WebMCP-Werkzeuge bereit, sobald \`navigator.modelContext\` vorhanden ist: \`tee_finden\`, \`zubereitung_abrufen\` und \`ratgeber_suchen\`. Sie lesen nur, speichern nichts und brauchen kein Konto.
 

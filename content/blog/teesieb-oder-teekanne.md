@@ -39,7 +39,7 @@ Matcha gehört in keine der beiden Geräte. Das Pulver wird mitgetrunken, ein Si
 
 In eine [Thermoskanne](/go/thermokanne) kommt nur der fertige Aufguss, ohne Blätter und ohne Sieb. Mit Blättern in der Flasche zieht der Tee auf dem Weg weiter.
 
-Die Temperatur bleibt die der Sorte, egal welches Gefäß du nimmst. Sencha bleibt bei 70–80 °C, Rooibos bei 100 °C. Welcher Kocher die Stufe trifft, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Sorten selbst liegen unter [Entdecken](/entdecken), die Geräte unter [Zubehör](/zubehoer).
+Die Temperatur bleibt die der Sorte, egal welches Gefäß du nimmst. Sencha bleibt bei 70–80 °C, Rooibos bei 100 °C. Welcher Kocher die Stufe trifft, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Die Sorten selbst findest du unter [Finden](/finden), die Geräte unter [Zubehör](/zubehoer).
 
 ## Dazu passt
 

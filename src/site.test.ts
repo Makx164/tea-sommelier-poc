@@ -30,7 +30,7 @@ function h1Count(html: string): number {
 }
 
 describe('Navigation und Kopf', () => {
-  it('nennt Finden, Entdecken, Create, Zubehör und Blog', () => {
+  it('nennt Finden, Create, Zubehör und Blog ohne Entdecken', () => {
     for (const file of ['index.html', 'impressum.html', 'datenschutz.html', 'kontakt.html', 'ueber-uns.html']) {
       const html = readFileSync(file, 'utf8');
       const nav = html.slice(html.indexOf('<nav class="topnav"'), html.indexOf('</nav>'));
@@ -38,8 +38,12 @@ describe('Navigation und Kopf', () => {
         expect(nav, file).toContain(`href="${item.href}"`);
         expect(nav, file).toContain(`>${item.label}</a>`);
       }
+      expect(nav, file).not.toContain('Entdecken');
+      expect(nav, file).not.toContain('/entdecken');
       expect(nav, file).not.toContain('Mischen');
     }
+    expect(indexHtml).not.toContain('id="entdecken"');
+    expect(indexHtml).not.toContain('/entdecken');
     expect(indexHtml).toContain('id="create"');
     expect(indexHtml).toContain('>Create</h2>');
     expect(indexHtml).toContain('Bald verfügbar.');
@@ -190,12 +194,14 @@ describe('Blog und Sitemap', () => {
     const sitemap = renderSitemap(sitemapPaths(posts));
     expect(sitemap).toContain('https://teelotse.de/blog');
     expect(sitemap).toContain('https://teelotse.de/finden');
+    expect(sitemap).not.toContain('https://teelotse.de/entdecken');
     expect(sitemap).toContain('https://teelotse.de/kontakt');
     expect(sitemap).toContain('https://teelotse.de/ueber-uns');
     expect(sitemap).toContain('https://teelotse.de/blog/tee-zubereiten');
     expect(sitemap).toContain('https://teelotse.de/blog/welche-teesorte-moment');
     expect(sitemap).not.toContain('/go/');
     const llms = renderLlms(posts);
+    expect(llms).not.toContain('/entdecken');
     expect(llms).toContain('https://teelotse.de/blog/tee-zubereiten');
     expect(llms).toContain('https://teelotse.de/blog/welche-teesorte-moment');
     expect(llms).toContain('## Wann teelotse nutzen');
@@ -362,7 +368,7 @@ describe('Blog und Sitemap', () => {
 
 describe('Eigene Adressen', () => {
   it('liefert je Bereich Titel, Canonical und genau eine h1', () => {
-    for (const section of ['finden', 'entdecken', 'create', 'zubehoer', 'blog'] as const) {
+    for (const section of ['finden', 'create', 'zubehoer', 'blog'] as const) {
       const html = renderSectionDocument({
         sourceHtml: indexHtml,
         section,
@@ -382,7 +388,7 @@ describe('Eigene Adressen', () => {
     }
   });
 
-  it('lässt Finden, Entdecken und Create in der bekannten Form', () => {
+  it('lässt Finden in der bekannten Form inklusive Bildnachweis', () => {
     const finden = renderSectionDocument({
       sourceHtml: indexHtml,
       section: 'finden',
@@ -394,16 +400,8 @@ describe('Eigene Adressen', () => {
     expect(finden).toContain('id="finder"');
     expect(finden).toContain('data-action="zurueck"');
     expect(finden).toContain('data-action="neu"');
-    const entdecken = renderSectionDocument({
-      sourceHtml: indexHtml,
-      section: 'entdecken',
-      posts,
-      includeDrafts: false,
-      styleHref: '/src/style.css',
-      scriptHref: '/src/main.ts',
-    });
-    expect(entdecken).toContain('Mehr anzeigen · 7');
-    expect(entdecken).toContain('id="rest-fokus"');
+    expect(finden).toContain('id="bildnachweis"');
+    expect(finden).not.toContain('/entdecken');
   });
 });
 
@@ -639,7 +637,8 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       expect(post.bodyHtml).toContain('rel="sponsored noopener"');
       const blogLinks = new Set(post.bodyHtml.match(/href="\/blog\/[^"]+"/g) ?? []);
       expect(blogLinks.size, slug).toBeGreaterThanOrEqual(2);
-      expect(post.bodyHtml, slug).toMatch(/href="\/(?:entdecken|zubehoer|create)/);
+      expect(post.bodyHtml, slug).toMatch(/href="\/(?:finden|zubehoer|create)/);
+      expect(post.bodyHtml, slug).not.toContain('/entdecken');
       for (const name of [...post.tools, ...post.supplies]) {
         expect(visible, `${slug} ${name}`).toContain(name);
       }

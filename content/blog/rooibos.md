@@ -23,11 +23,11 @@ Die Tasse wird rötlich bis braunrot, nicht hellgrün wie [Sencha](/go/sencha) u
 
 Im Datensatz steht die Stufe auf „kein“. Die Karte schreibt „Koffeinfrei“. „Enthält Koffein“ fasst die Stufen niedrig, mittel und hoch zusammen. Rooibos fällt in keine davon. Eine Menge in Milligramm steht auf der Karte nicht, auch nicht als Null mit einer Einheit, die der Datensatz nicht nennt.
 
-Rooibos steht in drei Listen unter [Entdecken](/entdecken):
+Rooibos passt unter [Finden](/finden) zu drei Momenten:
 
-- [Für den Feierabend](/entdecken#liste-feierabend), neben Bai Hao Yinzhen, Jasmin, Jin Xuan, Kamille und Lavendel
-- [Für kalte Tage](/entdecken#liste-kalte-tage), neben Apfel-Zimt und Lapsang Souchong
-- [Etwas Süßes](/entdecken#liste-suesses), neben Apfel-Zimt, Fenchel und Kamille
+- Abendritual, neben Bai Hao Yinzhen, Jasmin, Jin Xuan, Kamille und Lavendel
+- Aufwärmen, neben Apfel-Zimt und Lapsang Souchong
+- Etwas Süßes, neben Apfel-Zimt, Fenchel und Kamille
 
 Abendritual ist der Feierabend. Aufwärmen ist die Liste für kalte Tage. Die Zubereitung bleibt in allen drei Listen dieselbe: 100 °C, 5–7 Min., 2,5 g auf 200 ml. In der Liste nach dem Training steht er nicht: dort liegen die spritzigen Sorten. Welche Liste zu welchem Moment gehört, steht in [Welche Teesorte passt zu welchem Moment](/blog/welche-teesorte-moment).
 

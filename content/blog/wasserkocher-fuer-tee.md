@@ -43,7 +43,7 @@ Schwarztee und Oolong liegen höher, aber nicht alle auf derselben Stufe:
 
 Kräuter, Frucht und Rooibos stehen auf 100 °C. [Kamillentee](/go/kamille), [Pfefferminztee](/go/pfefferminze), [Fencheltee](/go/fenchel), [Rooibos](/go/rooibos), [Hagebuttentee](/go/hagebutte), [Hibiskustee](/go/hibiskus) und [Apfel-Zimt-Tee](/go/apfel-zimt) bekommen das Wasser, sobald es sprudelt. [Hojicha](/go/hojicha) ist die Ausnahme unter den gerösteten Grüntees: 85–90 °C und nur 30–60 Sek.
 
-Wenn du morgens eine kräftige Tasse suchst und abends eine milde, stellst du die Stufe jedes Mal neu. Dieselbe Sorte behält ihre Zahl, auch wenn sie in zwei Listen unter [Entdecken](/entdecken) steht.
+Wenn du morgens eine kräftige Tasse suchst und abends eine milde, stellst du die Stufe jedes Mal neu. Dieselbe Sorte behält ihre Zahl, auch wenn sie unter [Finden](/finden) zu zwei Momenten passt.
 
 ## Aufgießen, ohne die Stufe zu verschenken {step}
 
@@ -75,4 +75,4 @@ Ja. Im Datensatz steht 100 °C, 5–7 Min., 2,5 g auf 200 ml. Rooibos ist koffei
 
 ### Steht die Temperatur auch auf der Karte? {faq}
 
-Ja, als Temperatur und Ziehzeit an der Sorte unter [Entdecken](/entdecken). Die Grammangabe steht im Datensatz und im Beitrag Tee zubereiten. Eine Milligramm-Angabe zum Koffein steht auf der Karte nicht.
+Ja, als Temperatur und Ziehzeit an der Sorte unter [Finden](/finden). Die Grammangabe steht im Datensatz und im Beitrag Tee zubereiten. Eine Milligramm-Angabe zum Koffein steht auf der Karte nicht.

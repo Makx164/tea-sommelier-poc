@@ -45,7 +45,7 @@ Zum Aufguss kommen die Blätter aus der Dose auf die Waage und dann in ein [Tees
 
 Welche Kanne Glas, Porzellan oder Gusseisen ist, steht in [Welche Teekanne kaufen](/blog/welche-teekanne-kaufen). Die Handgriffe mit Temperatur und Ziehzeit stehen in [Tee zubereiten](/blog/tee-zubereiten). Für eine Tasse reicht das Sieb, für mehrere Tassen die Kanne. Die Dose bleibt in beiden Fällen dieselbe.
 
-Unter [Entdecken](/entdecken) suchst du die Sorte aus, bevor du sie in eine eigene Dose legst. Unter [Zubehör](/zubehoer) liegen Waage, Sieb und Kanne. Eine Dose ist dort nicht als eigene Karte geführt.
+Unter [Finden](/finden) suchst du die Sorte aus, bevor du sie in eine eigene Dose legst. Unter [Zubehör](/zubehoer) liegen Waage, Sieb und Kanne. Eine Dose ist dort nicht als eigene Karte geführt.
 
 ## Dazu passt
 

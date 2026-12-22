@@ -6,7 +6,7 @@ description: "Sechs Momente auf Teelotse, die Sorten in jeder Liste und wie Gesc
 draft: false
 ---
 
-Der Moment kommt zuerst. Teelotse hat sechs: Fokussierter Start, Abendritual, Nach dem Essen, Aufwärmen, Erfrischen & Aktiv, Etwas Süßes. Unter [Entdecken](/entdecken) wird daraus je eine Liste. Ein Tee steht dort, wenn er im Datensatz zu diesem Moment passt, und dieselbe Sorte kann in mehr als einer Liste stehen. Die Sätze auf den Karten sind fest. Temperatur und Ziehzeit daneben auch, aus demselben Datensatz.
+Der Moment kommt zuerst. Teelotse hat sechs: Fokussierter Start, Abendritual, Nach dem Essen, Aufwärmen, Erfrischen & Aktiv, Etwas Süßes. Unter [Finden](/finden) wählst du einen oder mehrere davon aus. Ein Tee wird vorgeschlagen, wenn er im Datensatz zu diesem Moment passt, und dieselbe Sorte kann zu mehr als einem Moment passen. Die Sätze auf den Karten sind fest. Temperatur und Ziehzeit daneben auch, aus demselben Datensatz.
 
 ![Kleine Kannen, Schalen und lose Teeblätter auf einem hellen Tisch.](/bilder/blog/welche-teesorte-moment/auswahl.webp "minchephoto photography | https://www.pexels.com/photo/close-up-of-tea-leaves-in-a-bowl-and-tea-in-a-teapot-6990077/")
 
@@ -16,14 +16,14 @@ Ein Moment reicht, mehrere sind erlaubt. Ohne Moment gibt es keinen Vorschlag. D
 
 Fokussierter Start zählt als Morgen, Abendritual als Abend. Nach dem Essen zählt nach dem Mittag- und nach dem Abendessen. Aufwärmen zählt am Morgen, am Nachmittag und am Abend. Etwas Süßes zählt am Nachmittag und am Abend. Erfrischen zählt am Nachmittag. Eine eigene Uhrzeit fragst du nicht ab. Such dir den Anlass: eine klare Tasse zum Anfang des Tages, ein weicher Ausklang, etwas nach dem Essen, eine heiße Tasse bei Kälte, etwas Spritziges, etwas Süßliches.
 
-Die Listen unter Entdecken tragen andere Überschriften als die Kacheln und meinen dasselbe:
+Alle sechs Momente findest du direkt im Teefinder unter [Finden](/finden):
 
-- [Für den fokussierten Start](/entdecken#liste-fokus)
-- [Für den Feierabend](/entdecken#liste-feierabend)
-- [Nach dem Essen](/entdecken#liste-nach-essen)
-- [Für kalte Tage](/entdecken#liste-kalte-tage)
-- [Beliebt nach dem Training](/entdecken#liste-training)
-- [Etwas Süßes](/entdecken#liste-suesses)
+- Fokussierter Start (Für den fokussierten Start)
+- Abendritual (Für den Feierabend)
+- Nach dem Essen
+- Aufwärmen (Für kalte Tage)
+- Erfrischen & Aktiv (Beliebt nach dem Training)
+- Etwas Süßes
 
 ## Geschmack nur dazu nehmen, wenn er schon feststeht {step}
 
@@ -63,7 +63,7 @@ Malzig und voll, das Wasser fast kochend. [Assam](/go/assam) ist malzig und krä
 
 [Matcha](/go/matcha) ist fein vermahlen, dicht grasig und umami, kräftiger als ein Aufguss: 75 °C, nicht ziehen lassen, 1–2 g auf etwa 70 ml. Das Pulver wird mitgetrunken. [Mate](/go/mate) ist geröstet, herb und leicht erdig: 70–80 °C, 4–5 Min., 3 g auf 200 ml. Traditionell nicht mit kochendem Wasser aufgießen. Beide stehen im Datensatz beim Koffein auf hoch.
 
-Die ganze Liste: [Für den fokussierten Start](/entdecken#liste-fokus).
+Passende Sorten nach Moment vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Für den Feierabend
 
@@ -83,7 +83,7 @@ Koffein ist hier gemischt. Kamillentee, Lavendeltee, Rooibos und Fencheltee sind
 
 [Kamillentee](/go/kamille) ist blumig und honigartig: 100 °C, 5–7 Min., 2 g auf 200 ml, koffeinfrei. [Lavendeltee](/go/lavendel) ist mild und deutlich floral: 95 °C, 4–6 Min., 1,5 g auf 200 ml. Weniger Blüten nehmen, wenn die Note sonst sehr parfümiert wird. [Rooibos](/go/rooibos) ist von sich aus mild, holzig-süß und leicht erdig: 100 °C, 5–7 Min., 2,5 g auf 200 ml, koffeinfrei. [Fencheltee](/go/fenchel) ist mild und süßlich, ohne Herbe: 100 °C, 6–8 Min., 2 g auf 200 ml, koffeinfrei. [Hojicha](/go/hojicha) ist geröstet, nussig-erdig, wenig bitter: 85–90 °C, 30–60 Sek., 2 g auf 200 ml. Kurze Ziehzeit reicht, das Röstaroma kommt schnell. [Genmaicha](/go/genmaicha) ist Grüntee mit geröstetem Reis, mild und getreidig: 80–85 °C, 1–2 Min., 2 g auf 200 ml.
 
-Die ganze Liste: [Für den Feierabend](/entdecken#liste-feierabend).
+Passende Sorten für das Abendritual vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Nach dem Essen
 
@@ -93,7 +93,7 @@ Frisch oder erdig, als Abschluss der Mahlzeit. Vorn liegen Fencheltee, Pfeffermi
 
 Dazu [Genmaicha](/go/genmaicha), mild und getreidig: 80–85 °C, 1–2 Min., 2 g auf 200 ml, Koffein niedrig, und [Masala Chai](/go/masala-chai), würzig mit Zimt, Kardamom, Ingwer und Nelke: 95–100 °C, 4–5 Min., 3 g auf 200 ml. Die Gewürze dürfen etwas länger mitziehen. Masala Chai enthält Koffein, im Datensatz auf hoch, und steht auch bei kalten Tagen vorn.
 
-Die ganze Liste: [Nach dem Essen](/entdecken#liste-nach-essen).
+Passende Sorten nach dem Essen vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Für kalte Tage
 
@@ -105,7 +105,7 @@ Heiß, würzig oder rauchig, wenn draußen die Kälte steht. Vorn: Apfel-Zimt-Te
 
 Weiter in der Liste: [Assam](/go/assam), malzig, 95–100 °C, 3–4 Min., 2,5 g auf 200 ml. [Da Hong Pao](/go/da-hong-pao), dunkler Felsen-Oolong, mineralisch, geröstet, erdig-kräftig: 95 °C, 2–3 Min., 2,5 g auf 200 ml, Koffein mittel. [Hojicha](/go/hojicha): 85–90 °C, 30–60 Sek., 2 g auf 200 ml, Koffein niedrig. [Reifer Pu-Erh](/go/pu-erh): 95–100 °C, 3 Min., 2,5 g auf 200 ml. [Rooibos](/go/rooibos): 100 °C, 5–7 Min., 2,5 g auf 200 ml, koffeinfrei.
 
-Die ganze Liste: [Für kalte Tage](/entdecken#liste-kalte-tage).
+Passende Sorten zum Aufwärmen vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Beliebt nach dem Training
 
@@ -117,7 +117,7 @@ Spritzig und frisch. Vorn: Hibiskustee, Pfefferminztee und Zitronenverbene. Alle
 
 Dazu [Hagebuttentee](/go/hagebutte), fruchtig-säuerlich und recht kräftig in der Frucht: 100 °C, 8–10 Min., 3 g auf 200 ml. Hagebutte braucht etwas länger, damit Farbe und Frucht in den Aufguss gehen. Koffeinfrei. [Earl Grey](/go/earl-grey): 90–95 °C, 3 Min., 2,5 g auf 200 ml, enthält Koffein. [Rooibos](/go/rooibos): 100 °C, 5–7 Min., 2,5 g auf 200 ml, koffeinfrei. [Sencha](/go/sencha): 70–80 °C, 60–90 Sek., 2 g auf 200 ml, enthält Koffein, im Datensatz auf mittel.
 
-Die ganze Liste: [Beliebt nach dem Training](/entdecken#liste-training).
+Passende Sorten zum Erfrischen vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Etwas Süßes
 
@@ -127,7 +127,7 @@ Süßlich im Geschmack, ohne Zuckerzusatz. Das ist der Moment, kein Sirup. In de
 
 Dieselben vier tauchen in anderen Listen wieder auf: Apfel-Zimt bei kalten Tagen, Rooibos am Feierabend, Fenchel nach dem Essen, Kamille am Feierabend. Die Zubereitung bleibt dieselbe.
 
-Die ganze Liste: [Etwas Süßes](/entdecken#liste-suesses).
+Passende süßliche Sorten vorschlagen lassen: [Zum Teefinder](/finden).
 
 ## Drei Sorten näher
 

@@ -19,11 +19,10 @@ import { DAILY_BLENDS } from './daily-line';
 import { handleCheckout, handleStripeWebhook } from './checkout-handler';
 import { renderBlendDocument, renderCartDocument, renderThanksDocument } from './shop-html';
 
-const SECTIONS: readonly SectionId[] = ['finden', 'entdecken', 'create', 'zubehoer', 'blog'];
+const SECTIONS: readonly SectionId[] = ['finden', 'create', 'zubehoer', 'blog'];
 
 const CLEAN: Record<string, string> = {
   '/finden': '/finden.html',
-  '/entdecken': '/entdecken.html',
   '/create': '/create.html',
   '/zubehoer': '/zubehoer.html',
   '/blog': '/blog.html',
@@ -69,6 +68,12 @@ export function sitePages(): Plugin {
         void serveApi(req, res).then((handled) => {
           if (handled) return;
           const path = normalize(req.url ?? '');
+          if (path === '/entdecken' || path === '/entdecken.html') {
+            res.statusCode = 308;
+            res.setHeader('Location', '/finden');
+            res.end();
+            return;
+          }
           if (isPageLike(path)) res.setHeader('Vary', 'Accept');
           const markdown = negotiate(path, headerValue(req.headers.accept), true);
           if (markdown) {
@@ -89,6 +94,12 @@ export function sitePages(): Plugin {
           if (handled) return;
           const url = req.url ?? '';
           const path = normalize(url);
+          if (path === '/entdecken' || path === '/entdecken.html') {
+            res.statusCode = 308;
+            res.setHeader('Location', '/finden');
+            res.end();
+            return;
+          }
           if (isPageLike(path)) res.setHeader('Vary', 'Accept');
           const markdown = negotiate(path, headerValue(req.headers.accept), draftsInThisBuild());
           if (markdown) {

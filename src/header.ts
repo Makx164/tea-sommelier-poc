@@ -2,6 +2,10 @@ import { initCartUi } from './cart-ui';
 import { initReveal } from './reveal';
 import { initWebMcp } from './webmcp';
 
+if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/entdecken') {
+  window.location.replace('/finden');
+}
+
 /** Kopfzeile bleibt stehen und wird nach dem Scrollen kompakter. */
 export function initHeader(): void {
   const head = document.querySelector<HTMLElement>('.site-head');

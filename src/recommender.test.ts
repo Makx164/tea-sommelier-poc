@@ -497,13 +497,9 @@ describe('Öffentliche Texte', () => {
     expect(html).toContain('Aufwärmen');
     expect(html).toContain('Erfrischen &amp; Aktiv');
     expect(html).toContain('Etwas Süßes');
-    expect(html).toContain('Für den fokussierten Start');
-    expect(html).toContain('Für den Feierabend');
-    expect(html).toContain('Für kalte Tage');
     expect(html).toContain('Heiß, kuschelig, für kalte Tage');
     expect(html).not.toContain('Würzig, heiß, kuschelig');
     expect(html).toContain('value="erdig"');
-    expect(html).toContain('Beliebt nach dem Training');
     expect(html).toContain('Mehrere möglich.');
     expect(html).toContain('Optional.');
     for (const emoji of ['😴', '⚡', '🧘', '🍽️', '🧊', '🔥', '🍰', '🏃', '💻', '☀️', '🤧']) {
