@@ -47,9 +47,19 @@ function fail(slug, message) {
   failures.push(`${slug}: ${message}`);
 }
 
+const LEGACY_GO_LABELS = {
+  thermokanne: 'Thermoskanne',
+  teebecher: 'Teebecher und Teetasse',
+  teefilter: 'Teefilter',
+  bambusbesen: 'Bambusbesen',
+};
+
 const targets = [
   ...teas.map((tea) => ({ id: tea.id, name: tea.name })),
-  ...accessories.map((item) => ({ id: item.slug, name: item.name })),
+  ...accessories
+    .filter((item) => item.shopLink !== false)
+    .map((item) => ({ id: item.slug, name: item.name })),
+  ...Object.entries(LEGACY_GO_LABELS).map(([id, name]) => ({ id, name })),
 ];
 
 for (const item of targets) {

@@ -37,7 +37,7 @@ Für mehrere Tassen wird der Beutel unpraktisch. Drei Beutel in einer Kanne sind
 
 ## Wann welches von beiden {step}
 
-Nimm losen Tee, wenn du die Sorte sehen willst, die Menge aus dem Datensatz treffen willst oder mehr als eine Tasse aus demselben Ziehen gießt. Dafür liegen Sieb, Filter, Waage und Kanne unter [Zubehör](/zubehoer).
+Nimm losen Tee, wenn du die Sorte sehen willst, die Menge aus dem Datensatz treffen willst oder mehr als eine Tasse aus demselben Ziehen gießt. Dafür liegen Sieb, Löffel, Waage und Kanne unter [Zubehör](/zubehoer).
 
 Nimm den Beutel, wenn es eine Tasse ist, die Waage im Schrank bleibt und die Packung die Menge schon nennt. Die Temperatur der Sorte kannst du trotzdem am Kocher einstellen. Welche Stufe das ist, steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee).
 

@@ -612,18 +612,32 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       expect(home, href).toContain(`href="${href}"`);
     }
     for (const href of [
-      '/blog/wasserkocher-fuer-tee',
       '/blog/teesieb-oder-teekanne',
       '/blog/welche-teekanne-kaufen',
-      '/blog/thermoskanne-fuer-tee',
+      '/blog/wasserkocher-fuer-tee',
+      '/blog/tee-richtig-aufgiessen',
+      '/blog/loser-tee-vorteile',
     ]) {
       expect(zubehoer, href).toContain(`href="${href}"`);
     }
-    expect(zubehoer).not.toContain('/blog/matcha-starterset');
-    expect(zubehoer).not.toContain('/blog/cold-brew-flasche');
+    for (const removed of [
+      'Bambusbesen',
+      'Thermoskanne',
+      'Teebecher und Teetasse',
+      'Teefilter',
+      '/blog/thermoskanne-fuer-tee',
+      '/blog/matcha-starterset',
+      '/blog/cold-brew-flasche',
+      '/go/portionierungsloeffel',
+    ]) {
+      expect(zubehoer, removed).not.toContain(removed);
+    }
+    for (const name of ['Teesieb', 'Teekanne', 'Wasserkocher', 'Waage', 'Portionierungslöffel']) {
+      expect(zubehoer, name).toContain(name);
+    }
     const vercelConfig = readFileSync('vercel.json', 'utf8');
     expect(vercelConfig).toContain('cold-brew-flasche|matcha-starterset');
-    expect(zubehoer).toContain('class="gear-card"');
+    expect(zubehoer.match(/class="gear-card"/g)).toHaveLength(5);
     expect(zubehoer).not.toContain('Ratgeber:');
     expect(indexHtml).toContain(
       'name="google-site-verification" content="qvQoba0fqIVe060UDYl-ltFRo2lQi76GWaGBifwHYfY"',

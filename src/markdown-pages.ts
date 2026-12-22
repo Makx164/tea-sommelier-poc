@@ -98,7 +98,7 @@ Teelotse ist ein deutscher Teeratgeber. Die Seite zeigt die Daily Line, schlägt
 - [Slow Down](/tee/slow-down): Abendmischung der Daily Line.
 - [Finden](/finden): Moment, Geschmack und Koffein. Ein bis drei Sorten.
 - [Create](/create): Vorschau zum Zusammenstellen, noch ohne Bestellung.
-- [Zubehör](/zubehoer): Sieb, Kanne und weiteres Gerät. Kauf-Links sind Werbung.
+- [Zubehör](/zubehoer): Teesieb, Teekanne, Wasserkocher, Waage und Portionierungslöffel. Kauf-Links sind Werbung.
 - [Blog](/blog): Ratgeber und Sortenporträts.
 - [Über uns](/ueber-uns)
 - [Kontakt](/kontakt)
@@ -182,19 +182,20 @@ ${MIXER_TEXT.empty} ${MIXER_TEXT.sum} ${MIXER_TEXT.preview}
 const ACCESSORY_GUIDE: Record<string, string> = {
   teesieb: '/blog/teesieb-oder-teekanne',
   teekanne: '/blog/welche-teekanne-kaufen',
-  thermokanne: '/blog/thermoskanne-fuer-tee',
   wasserkocher: '/blog/wasserkocher-fuer-tee',
+  waage: '/blog/tee-richtig-aufgiessen',
+  portionierungsloeffel: '/blog/loser-tee-vorteile',
 };
 
 function zubehoerMarkdown(posts: readonly Post[]): string {
   const cards = ACCESSORIES.map((item) => {
-    const href = ACCESSORY_GUIDE[item.slug] ?? `/go/${item.slug}`;
-    return `- [${item.name}](${href}): ${item.line}`;
+    const href = ACCESSORY_GUIDE[item.slug] ?? (item.shopLink === false ? null : `/go/${item.slug}`);
+    return href ? `- [${item.name}](${href}): ${item.line}` : `- **${item.name}**: ${item.line}`;
   }).join('\n');
   const guides = posts.map((post) => `- [${post.title}](/blog/${post.slug})`).join('\n');
   return `# Zubehör
 
-Sieb, Kanne und weiteres Gerät für den Tee im Alltag. Die Kauf-Links sind Werbung.
+Die fünf wichtigsten Helfer für losen Tee im Alltag: Teesieb, Teekanne, Wasserkocher, Waage und Portionierungslöffel. Die Kauf-Links sind Werbung.
 
 ${cards}
 

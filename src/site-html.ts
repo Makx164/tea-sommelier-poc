@@ -1,3 +1,4 @@
+import { ACCESSORIES } from './accessories';
 import { formatDate, visiblePosts, type Post } from './blog';
 import { readPublisher } from './publisher';
 import { SITE } from './site-origin';
@@ -28,13 +29,13 @@ export const SECTION_META: Record<SectionId, { title: string; description: strin
   },
   zubehoer: {
     title: 'Zubehör – Teelotse',
-    description: 'Sieb, Kanne, Thermoskanne, Becher und Filter für den Tee im Alltag. Die Kauf-Links sind Werbung.',
+    description: 'Teesieb, Teekanne, Wasserkocher, Waage und Portionierungslöffel für losen Tee im Alltag. Die Kauf-Links sind Werbung.',
     path: '/zubehoer',
     label: 'Zubehör',
   },
   blog: {
     title: 'Blog – Teelotse',
-    description: 'Ratgeber zu Wasserkocher, Teekanne, Teedose, Matcha, Sieb und losem Tee, dazu Sencha, Earl Grey und Rooibos.',
+    description: 'Ratgeber zu losem Tee, Zubereitung, Wasserkocher, Teekanne, Teedose und Sieb, dazu Sencha, Earl Grey und Rooibos.',
     path: '/blog',
     label: 'Blog',
   },
@@ -116,16 +117,11 @@ export function sectionJsonLd(section: SectionId): unknown {
       '@type': 'ItemList',
       name: 'Zubehör',
       url: pageUrl('/zubehoer'),
-      itemListElement: [
-        'Teesieb',
-        'Teekanne',
-        'Thermoskanne',
-        'Teebecher und Teetasse',
-        'Teefilter',
-        'Wasserkocher',
-        'Waage',
-        'Bambusbesen',
-      ].map((name, index) => ({ '@type': 'ListItem', position: index + 1, name })),
+      itemListElement: ACCESSORIES.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+      })),
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
@@ -584,7 +580,7 @@ const LLMS_PAGES: readonly { label: string; path: string; line?: string }[] = [
   { label: 'Start', path: '/', line: 'Daily Line und Teefinder nach Moment, Geschmack und Koffein, dazu Zubehör und Blog.' },
   { label: 'Finden', path: '/finden', line: 'Ein bis drei Sorten aus Moment, Geschmack und Koffein.' },
   { label: 'Create', path: '/create' },
-  { label: 'Zubehör', path: '/zubehoer', line: 'Kanne, Sieb, Wasserkocher und weiteres Gerät, Shop-Links als Werbung.' },
+  { label: 'Zubehör', path: '/zubehoer', line: 'Teesieb, Teekanne, Wasserkocher, Waage und Portionierungslöffel für losen Tee, Shop-Links als Werbung.' },
   { label: 'Blog', path: '/blog', line: 'Ratgeber zu Zubereitung, Sorten und Zubehör.' },
   { label: 'Über uns', path: '/ueber-uns', line: 'Wer die Seite führt und wie die Empfehlungen entstehen.' },
   { label: 'Impressum', path: '/impressum' },

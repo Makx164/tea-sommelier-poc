@@ -1650,6 +1650,15 @@ a.gear-name:focus-visible {
   margin-left: auto;
 }
 
+.card-action-note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: right;
+}
+
 .tea-toggle,
 .card-action-guide {
   display: inline-flex;

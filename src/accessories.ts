@@ -4,6 +4,7 @@ export type Accessory = {
   slug: string;
   name: string;
   line: string;
+  shopLink?: boolean;
 };
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -14,12 +15,13 @@ const ICON_ARROW =
 const ICON_EXTERNAL =
   '<svg class="card-icon card-arrow-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5"/><path d="M6.25 5H11v4.75"/></svg>';
 
-/** Ratgeber, wo einer zur Karte existiert. Ohne Eintrag bleibt der Kauf-Link. */
+/** Ratgeber, wo einer zur Karte existiert. Ohne Kauf-Link steht ein kompakter Hinweis. */
 const GUIDE: Record<string, string> = {
   teesieb: '/blog/teesieb-oder-teekanne',
   teekanne: '/blog/welche-teekanne-kaufen',
-  thermokanne: '/blog/thermoskanne-fuer-tee',
   wasserkocher: '/blog/wasserkocher-fuer-tee',
+  waage: '/blog/tee-richtig-aufgiessen',
+  portionierungsloeffel: '/blog/loser-tee-vorteile',
 };
 
 export const ACCESSORIES: readonly Accessory[] = accessoryData;
@@ -47,7 +49,10 @@ export function accessoryCardsHtml(): string {
     const guideAction = guide
       ? `<a class="card-action-guide" href="${escapeHtml(guide)}"><span>Ratgeber</span>${ICON_ARROW}</a>`
       : '';
-    const shopAction = `<a class="card-action-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Zum Shop: ${name}"><span>Zum Shop</span>${ICON_EXTERNAL}</a>`;
+    const shopAction =
+      item.shopLink === false
+        ? '<span class="card-action-note">Edelstahl oder Holz · 2–3 g</span>'
+        : `<a class="card-action-shop" href="/go/${escapeHtml(item.slug)}" target="_blank" rel="sponsored noopener" aria-describedby="affiliate-hinweis" aria-label="Zum Shop: ${name}"><span>Zum Shop</span>${ICON_EXTERNAL}</a>`;
     return `          <article class="gear-card">${photo}<div class="gear-body">${title}<span class="gear-line">${escapeHtml(item.line)}</span><div class="card-actions">${guideAction}${shopAction}</div></div></article>`;
   });
   return `<div class="gear-grid">\n${cards.join('\n')}\n        </div>`;
