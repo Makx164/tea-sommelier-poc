@@ -55,6 +55,7 @@ describe('Teelotse', () => {
     expect(favicon).toContain('M0,-38 C15,-20 15,0 0,0');
     expect(favicon).toContain('fill="#D7DDD4"');
     expect(favicon).toContain('fill="#C8743A"');
+    expect(favicon).not.toContain('<rect');
     expect(favicon).not.toContain('x="100"');
     const head = renderHead({
       title: 'Teelotse',
