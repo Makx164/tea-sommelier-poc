@@ -47,7 +47,7 @@ In eine Thermoskanne kommt nur der fertige Aufguss, ohne das Sieb. Die Handgriff
 
 ## Dazu passt
 
-Sieb und Kanne stehen in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Geräte liegen unter [Zubehör](/zubehoer). Unter [Create](/create) stellst du bis zu fünf Sorten zusammen, noch ohne Bestellung. Den [Rooibos](/go/rooibos) selbst findest du über den Kauf-Link.
+Sieb und Kanne stehen in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Geräte liegen unter [Zubehör](/zubehoer). Für ein koffeinfreies Abendritual aus unserer Daily Line passt [Slow Down](/tee/slow-down) mit Kamille, Zitronenmelisse, Lavendel und Rosenblüten. Den [Rooibos](/go/rooibos) selbst findest du über den Kauf-Link.
 
 ## Häufige Fragen
 

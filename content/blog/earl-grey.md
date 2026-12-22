@@ -28,7 +28,7 @@ Earl Grey bleibt bei der Bergamotte. Im Datensatz ist er nicht als würzig marki
 
 Die Karte sagt „Enthält Koffein“. Im Datensatz steht die Stufe auf hoch, wie bei Assam, Ceylon und English Breakfast. Eine Menge in Milligramm steht auf der Karte nicht.
 
-Earl Grey passt unter [Finden](/finden) zu zwei Momenten. Bei Fokussierter Start, zusammen mit den malzigen Schwarztees, Sencha und Matcha. Und bei Erfrischen & Aktiv, neben den koffeinfreien Sorten Hibiskus, Pfefferminze und Zitronenverbene. Er ist dort der Tee mit Koffein neben einer sonst koffeinfreien Auswahl. Die Zubereitung bleibt 90–95 °C und 3 Min., egal für welchen Moment du ihn wählst.
+Earl Grey passt unter [Finden](/finden) zu zwei Momenten. Bei Fokussierter Start, zusammen mit den malzigen Schwarztees, Sencha und Mate. Und bei Erfrischen & Aktiv, neben den koffeinfreien Sorten Hibiskus, Pfefferminze und Zitronenverbene. Er ist dort der Tee mit Koffein neben einer sonst koffeinfreien Auswahl. Die Zubereitung bleibt 90–95 °C und 3 Min., egal für welchen Moment du ihn wählst.
 
 Fokussierter Start zählt als Morgen. Wer am Feierabend eine Tasse ohne Koffein sucht, nimmt nicht Earl Grey. [Rooibos](/go/rooibos) steht in der Liste für den Feierabend und ist koffeinfrei. Die sechs Momente und die Listen stehen in [Welche Teesorte passt zu welchem Moment](/blog/welche-teesorte-moment).
 
@@ -46,7 +46,7 @@ Ob die Blätter lose oder in einem Beutel liegen, ändert die Stufe nicht, wohl 
 
 ## Dazu passt
 
-Die übrigen Schwarztees und ihre Minuten stehen in [Tee zubereiten](/blog/tee-zubereiten). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Sieb und Kanne stehen in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Geräte liegen unter [Zubehör](/zubehoer), die Sorten findest du unter [Finden](/finden). Unter [Create](/create) stellst du bis zu fünf Sorten zusammen, noch ohne Bestellung. Den [Earl Grey](/go/earl-grey) selbst findest du über den Kauf-Link.
+Die übrigen Schwarztees und ihre Minuten stehen in [Tee zubereiten](/blog/tee-zubereiten). Die Stufe am Kocher steht in [Welcher Wasserkocher für Tee](/blog/wasserkocher-fuer-tee). Sieb und Kanne stehen in [Teesieb oder Teekanne mit Sieb](/blog/teesieb-oder-teekanne). Die Geräte liegen unter [Zubehör](/zubehoer), die Sorten findest du unter [Finden](/finden). Wenn du morgens eine grüne Zitrus-Alternative suchst, passt [First Light](/tee/first-light). Den [Earl Grey](/go/earl-grey) selbst findest du über den Kauf-Link.
 
 ## Häufige Fragen
 

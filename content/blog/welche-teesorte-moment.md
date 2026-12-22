@@ -1,7 +1,7 @@
 ---
 title: Welche Teesorte passt zu welchem Moment
 date: 2026-10-20
-updated: 2026-11-10
+updated: 2026-12-22
 description: "Sechs Momente auf Teelotse, die Sorten in jeder Liste und wie Geschmack und Koffein die Auswahl eingrenzen."
 draft: false
 ---
@@ -45,7 +45,7 @@ Such dir eine Sorte aus der Liste und nimm die Zahlen dieser Sorte. Dieselbe Sor
 
 ## Für den fokussierten Start
 
-Eine klare, kräftige Tasse zum Anfang des Tages. Vorn liegen Assam, Ceylon, Darjeeling First Flush, English Breakfast, Matcha, Mate und Sencha. Alle in dieser Liste enthalten Koffein.
+Eine klare, kräftige Tasse zum Anfang des Tages. Vorn liegen Assam, Ceylon, Darjeeling First Flush, English Breakfast, Mate und Sencha. Alle in dieser Liste enthalten Koffein. Aus unserer Daily Line passt für den Morgen [First Light](/tee/first-light) auf Basis von Sencha mit Zitrus und leichter Würze.
 
 ### Assam, Ceylon und English Breakfast
 
@@ -59,11 +59,11 @@ Malzig und voll, das Wasser fast kochend. [Assam](/go/assam) ist malzig und krä
 
 [Sencha](/go/sencha) ist grasig-herb, mit einer leicht meerigen Note: 70–80 °C, 60–90 Sek., 2 g auf 200 ml. Nicht mit kochendem Wasser aufgießen, sonst wird der Aufguss bitter. Im Datensatz steht das Koffein auf mittel. [Gunpowder](/go/gunpowder) ist zu Perlen gerollt, herb und etwas kräftiger: 80 °C, 2 Min., 2 g auf 200 ml, Koffein mittel. [Tie Guan Yin](/go/tie-guan-yin) ist ein leicht oxidierter Oolong mit Orchideennote, blumig und rund: 90–95 °C, 2–3 Min., 2,5 g auf 200 ml, Koffein mittel. Derselbe Oolong steht auch beim Feierabend.
 
-### Matcha und Mate
+### Mate
 
-[Matcha](/go/matcha) ist fein vermahlen, dicht grasig und umami, kräftiger als ein Aufguss: 75 °C, nicht ziehen lassen, 1–2 g auf etwa 70 ml. Das Pulver wird mitgetrunken. [Mate](/go/mate) ist geröstet, herb und leicht erdig: 70–80 °C, 4–5 Min., 3 g auf 200 ml. Traditionell nicht mit kochendem Wasser aufgießen. Beide stehen im Datensatz beim Koffein auf hoch.
+[Mate](/go/mate) ist geröstet, herb und leicht erdig: 70–80 °C, 4–5 Min., 3 g auf 200 ml. Traditionell nicht mit kochendem Wasser aufgießen. Im Datensatz steht Mate beim Koffein auf hoch.
 
-Passende Sorten nach Moment vorschlagen lassen: [Zum Teefinder](/finden).
+Passende Sorten nach Moment vorschlagen lassen: [Zum Teefinder](/finden). Wie drei feste Sorten den Tag morgens, mittags und abends begleiten, steht in [Tee als Alltags-Routine](/blog/tee-alltags-routine) mit [First Light](/tee/first-light), [Midday Pause](/tee/midday-pause) und [Slow Down](/tee/slow-down).
 
 ## Für den Feierabend
 

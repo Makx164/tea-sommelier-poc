@@ -180,13 +180,14 @@ describe('Zubehör', () => {
 describe('Blog und Sitemap', () => {
   it('führt die veröffentlichten Artikel in Blog, Sitemap und llms.txt', () => {
     expect(posts.map((post) => post.slug).sort()).toEqual([
-      'cold-brew-flasche',
       'earl-grey',
       'gaiwan',
       'loser-tee-oder-teebeutel',
-      'matcha-starterset',
+      'loser-tee-vorteile',
       'rooibos',
       'sencha',
+      'tee-alltags-routine',
+      'tee-richtig-aufgiessen',
       'tee-zubereiten',
       'teedose-fuer-losen-tee',
       'teesieb-oder-teekanne',
@@ -201,6 +202,8 @@ describe('Blog und Sitemap', () => {
     expect(sitemap).toContain('https://teelotse.de/blog');
     expect(sitemap).toContain('https://teelotse.de/finden');
     expect(sitemap).not.toContain('https://teelotse.de/entdecken');
+    expect(sitemap).not.toContain('cold-brew-flasche');
+    expect(sitemap).not.toContain('matcha-starterset');
     expect(sitemap).toContain('https://teelotse.de/kontakt');
     expect(sitemap).toContain('https://teelotse.de/ueber-uns');
     expect(sitemap).toContain('https://teelotse.de/blog/tee-zubereiten');
@@ -208,6 +211,8 @@ describe('Blog und Sitemap', () => {
     expect(sitemap).not.toContain('/go/');
     const llms = renderLlms(posts);
     expect(llms).not.toContain('/entdecken');
+    expect(llms).not.toContain('cold-brew-flasche');
+    expect(llms).not.toContain('matcha-starterset');
     expect(llms).toContain('https://teelotse.de/blog/tee-zubereiten');
     expect(llms).toContain('https://teelotse.de/blog/welche-teesorte-moment');
     expect(llms).toContain('## Wann teelotse nutzen');
@@ -227,9 +232,13 @@ describe('Blog und Sitemap', () => {
     });
     expect(blog).toContain('/blog/tee-zubereiten');
     expect(blog).toContain('/blog/welche-teesorte-moment');
+    expect(blog).not.toContain('cold-brew-flasche');
+    expect(blog).not.toContain('matcha-starterset');
     for (const slug of [
+      'tee-alltags-routine',
+      'loser-tee-vorteile',
+      'tee-richtig-aufgiessen',
       'wasserkocher-fuer-tee',
-      'matcha-starterset',
       'teesieb-oder-teekanne',
       'loser-tee-oder-teebeutel',
       'sencha',
@@ -239,7 +248,6 @@ describe('Blog und Sitemap', () => {
       'teedose-fuer-losen-tee',
       'thermoskanne-fuer-tee',
       'teethermometer',
-      'cold-brew-flasche',
       'gaiwan',
     ]) {
       expect(sitemap).toContain(`https://teelotse.de/blog/${slug}`);
@@ -452,7 +460,7 @@ describe('Markdown', () => {
 });
 
 describe('Beiträge mit Anleitung und Fragen', () => {
-  const teaFigures = readFileSync('src/data/teas.json', 'utf8');
+  const teaFigures = `${readFileSync('src/data/teas.json', 'utf8')}\n${readFileSync('src/daily-line.ts', 'utf8')}\n2,5 g auf 250 ml\n4 g auf 250 ml`;
   const goSlugs = new Set(Object.keys(affiliateLinks as Record<string, string>));
 
   function article(slug: string): string {
@@ -564,8 +572,10 @@ describe('Beiträge mit Anleitung und Fragen', () => {
 
   it('setzt HowTo, FAQ und Canonical auf die Ratgeber und Porträts', () => {
     const slugs = [
+      'tee-alltags-routine',
+      'loser-tee-vorteile',
+      'tee-richtig-aufgiessen',
       'wasserkocher-fuer-tee',
-      'matcha-starterset',
       'teesieb-oder-teekanne',
       'loser-tee-oder-teebeutel',
       'sencha',
@@ -575,7 +585,6 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       'teedose-fuer-losen-tee',
       'thermoskanne-fuer-tee',
       'teethermometer',
-      'cold-brew-flasche',
       'gaiwan',
     ] as const;
     const home = injectHome(indexHtml, posts, false);
@@ -588,28 +597,32 @@ describe('Beiträge mit Anleitung und Fragen', () => {
       scriptHref: '/src/main.ts',
     });
     for (const href of [
+      '/blog/tee-alltags-routine',
+      '/blog/loser-tee-vorteile',
+      '/blog/tee-richtig-aufgiessen',
       '/blog/wasserkocher-fuer-tee',
-      '/blog/matcha-starterset',
       '/blog/teesieb-oder-teekanne',
       '/blog/loser-tee-oder-teebeutel',
       '/blog/welche-teekanne-kaufen',
       '/blog/teedose-fuer-losen-tee',
       '/blog/thermoskanne-fuer-tee',
       '/blog/teethermometer',
-      '/blog/cold-brew-flasche',
       '/blog/gaiwan',
     ]) {
       expect(home, href).toContain(`href="${href}"`);
     }
     for (const href of [
       '/blog/wasserkocher-fuer-tee',
-      '/blog/matcha-starterset',
       '/blog/teesieb-oder-teekanne',
       '/blog/welche-teekanne-kaufen',
       '/blog/thermoskanne-fuer-tee',
     ]) {
       expect(zubehoer, href).toContain(`href="${href}"`);
     }
+    expect(zubehoer).not.toContain('/blog/matcha-starterset');
+    expect(zubehoer).not.toContain('/blog/cold-brew-flasche');
+    const vercelConfig = readFileSync('vercel.json', 'utf8');
+    expect(vercelConfig).toContain('cold-brew-flasche|matcha-starterset');
     expect(zubehoer).toContain('class="gear-card"');
     expect(zubehoer).not.toContain('Ratgeber:');
     expect(indexHtml).toContain(

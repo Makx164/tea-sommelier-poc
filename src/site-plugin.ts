@@ -21,6 +21,15 @@ import { renderBlendDocument, renderCartDocument, renderThanksDocument } from '.
 
 const SECTIONS: readonly SectionId[] = ['finden', 'create', 'zubehoer', 'blog'];
 
+const REDIRECTS: Record<string, string> = {
+  '/entdecken': '/finden',
+  '/entdecken.html': '/finden',
+  '/blog/cold-brew-flasche': '/blog',
+  '/blog/cold-brew-flasche.html': '/blog',
+  '/blog/matcha-starterset': '/blog',
+  '/blog/matcha-starterset.html': '/blog',
+};
+
 const CLEAN: Record<string, string> = {
   '/finden': '/finden.html',
   '/create': '/create.html',
@@ -68,9 +77,10 @@ export function sitePages(): Plugin {
         void serveApi(req, res).then((handled) => {
           if (handled) return;
           const path = normalize(req.url ?? '');
-          if (path === '/entdecken' || path === '/entdecken.html') {
+          const redirectTarget = REDIRECTS[path];
+          if (redirectTarget) {
             res.statusCode = 308;
-            res.setHeader('Location', '/finden');
+            res.setHeader('Location', redirectTarget);
             res.end();
             return;
           }
@@ -94,9 +104,10 @@ export function sitePages(): Plugin {
           if (handled) return;
           const url = req.url ?? '';
           const path = normalize(url);
-          if (path === '/entdecken' || path === '/entdecken.html') {
+          const redirectTarget = REDIRECTS[path];
+          if (redirectTarget) {
             res.statusCode = 308;
-            res.setHeader('Location', '/finden');
+            res.setHeader('Location', redirectTarget);
             res.end();
             return;
           }

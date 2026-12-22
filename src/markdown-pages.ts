@@ -184,7 +184,6 @@ const ACCESSORY_GUIDE: Record<string, string> = {
   teekanne: '/blog/welche-teekanne-kaufen',
   thermokanne: '/blog/thermoskanne-fuer-tee',
   wasserkocher: '/blog/wasserkocher-fuer-tee',
-  bambusbesen: '/blog/matcha-starterset',
 };
 
 function zubehoerMarkdown(posts: readonly Post[]): string {

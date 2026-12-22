@@ -15,7 +15,7 @@ Die Temperatur des Wassers ist die Zahl, die den Aufguss verändert, bevor die U
 
 Im Datensatz hat jede Sorte eine Temperatur und eine Ziehzeit. Die Karte zeigt beide als eine Zeile, zum Beispiel 70–80 °C und 60–90 Sek. bei [Sencha](/go/sencha). Eine Milligramm-Angabe zum Koffein steht daneben nicht. Die Temperatur ist der Teil, den du triffst, bevor die Blätter im Wasser liegen.
 
-Kochend ist nur dort richtig, wo 100 °C oder 95–100 °C steht. [Rooibos](/go/rooibos), [Kamillentee](/go/kamille), [Ingwertee](/go/ingwer) und [Apfel-Zimt-Tee](/go/apfel-zimt) gehören dazu. Sencha gehört nicht dazu. Für Sencha steht ausdrücklich: „Nicht mit kochendem Wasser aufgießen, sonst wird der Aufguss bitter.“ [Matcha](/go/matcha) liegt bei 75 °C. [Mate](/go/mate) bei 70–80 °C, mit dem Hinweis: „Traditionell nicht mit kochendem Wasser aufgießen.“
+Kochend ist nur dort richtig, wo 100 °C oder 95–100 °C steht. [Rooibos](/go/rooibos), [Kamillentee](/go/kamille), [Ingwertee](/go/ingwer), [Apfel-Zimt-Tee](/go/apfel-zimt) sowie [Midday Pause](/tee/midday-pause) und [Slow Down](/tee/slow-down) gehören dazu. Sencha gehört nicht dazu. Für Sencha steht ausdrücklich: „Nicht mit kochendem Wasser aufgießen, sonst wird der Aufguss bitter.“ Auch unsere Sencha-Mischung [First Light](/tee/first-light) liegt bei 75–80 °C. [Mate](/go/mate) liegt bei 70–80 °C, mit dem Hinweis: „Traditionell nicht mit kochendem Wasser aufgießen.“
 
 Ein Kocher mit Temperaturwahl trifft die Zahl. Auf der Zubehörkarte steht dazu: „Stellt das Wasser auf eine gewählte Temperatur.“ Ohne diese Wahl bleibt dir kochendes Wasser, und du wartest, bis es abgekühlt ist. Wie viele Minuten ein offener Kessel von selbst auf eine kühlere Stufe fällt, steht im Datensatz nicht. Dafür ist das Thermometer da: du hältst es ins Wasser und gießt, wenn die Anzeige auf der Stufe der Sorte steht.
 
@@ -36,8 +36,7 @@ Die Werte unten sind die aus dem Datensatz, für genau diese Tees. Sie sind kein
 Grün und fein, kühler als kochend:
 
 - [Sencha](/go/sencha) und [Mate](/go/mate): 70–80 °C
-- [Matcha](/go/matcha): 75 °C
-- [Bai Hao Yinzhen](/go/silver-needle): 75–80 °C
+- [First Light](/tee/first-light) und [Bai Hao Yinzhen](/go/silver-needle): 75–80 °C
 - [Gunpowder](/go/gunpowder) und [Jasmintee](/go/jasmin): 80 °C
 - [Genmaicha](/go/genmaicha) und [Bai Mu Dan](/go/bai-mu-dan): 80–85 °C
 - [Hojicha](/go/hojicha): 85–90 °C
@@ -66,7 +65,7 @@ Welches Gerät die Stufe am Kocher selbst setzt, steht in [Welcher Wasserkocher 
 
 ### Reicht ein Kocher ohne Temperaturwahl? {faq}
 
-Für Sorten mit 100 °C oder 95–100 °C ja. Für Sencha mit 70–80 °C und für Matcha mit 75 °C nein, wenn du die Zahl aus dem Datensatz treffen willst. Dann zeigt ein Thermometer, wann das Wasser auf der Stufe ist.
+Für Sorten mit 100 °C oder 95–100 °C ja. Für Sencha mit 70–80 °C und für First Light mit 75–80 °C nein, wenn du die Zahl sicher treffen willst. Dann zeigt ein Thermometer, wann das Wasser auf der Stufe ist.
 
 ### Liegt das Thermometer die ganze Ziehzeit in der Kanne? {faq}
 

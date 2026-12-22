@@ -2,8 +2,18 @@ import { initCartUi } from './cart-ui';
 import { initReveal } from './reveal';
 import { initWebMcp } from './webmcp';
 
-if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/entdecken') {
-  window.location.replace('/finden');
+if (typeof window !== 'undefined') {
+  const cleanPath = window.location.pathname.replace(/\/+$/, '');
+  if (cleanPath === '/entdecken' || cleanPath === '/entdecken.html') {
+    window.location.replace('/finden');
+  } else if (
+    cleanPath === '/blog/cold-brew-flasche' ||
+    cleanPath === '/blog/cold-brew-flasche.html' ||
+    cleanPath === '/blog/matcha-starterset' ||
+    cleanPath === '/blog/matcha-starterset.html'
+  ) {
+    window.location.replace('/blog');
+  }
 }
 
 /** Kopfzeile bleibt stehen und wird nach dem Scrollen kompakter. */
